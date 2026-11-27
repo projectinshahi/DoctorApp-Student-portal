@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/constant/app_size.dart';
-import '../../../core/theam /app_color.dart';
+import '../../../core/theam/app_color.dart';
 import '../../../repository/google_sign_in_provider.dart';
 import '../../../repository/refresh_api_provider.dart';
 import '../../../widget/app_loading_screen.dart';
@@ -68,8 +68,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       _busy = true;
       _error = null;
     });
-    final unavailable =
-        await context.read<GoogleSignInIntergration>().forgotPassword(email);
+    final unavailable = await context
+        .read<GoogleSignInIntergration>()
+        .forgotPassword(email);
     if (!mounted) return;
     if (unavailable != null) {
       setState(() {
@@ -105,14 +106,18 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     });
 
     final success = await viewModel.resetPassword(
-        _emailController.text.trim(), code, password);
+      _emailController.text.trim(),
+      code,
+      password,
+    );
     if (!mounted) return;
 
     final result = viewModel.authResult;
     if (!success || result == null) {
       setState(() {
         _busy = _signingIn = false;
-        _error = viewModel.refusal?.message ??
+        _error =
+            viewModel.refusal?.message ??
             viewModel.errorMessage ??
             'Could not reset the password. Please try again.';
       });
@@ -230,7 +235,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     _codeSent
                         ? 'If an account exists for ${_emailController.text.trim()}, we sent it a 6-digit code. Enter it with your new password.'
                         : 'Enter your email and we will send you a code to set a new password.',
-                    style: TextStyle(fontSize: 15.sp, color: AppColor.Textcolor),
+                    style: TextStyle(
+                      fontSize: 15.sp,
+                      color: AppColor.Textcolor,
+                    ),
                   ),
                   SizedBox(height: 32.h),
 
@@ -258,11 +266,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       hint: 'New password (8+ characters)',
                       obscure: _obscurePassword,
                       suffix: IconButton(
-                        icon: Icon(_obscurePassword
-                            ? Icons.visibility_off
-                            : Icons.visibility),
-                        onPressed: () =>
-                            setState(() => _obscurePassword = !_obscurePassword),
+                        icon: Icon(
+                          _obscurePassword
+                              ? Icons.visibility_off
+                              : Icons.visibility,
+                        ),
+                        onPressed: () => setState(
+                          () => _obscurePassword = !_obscurePassword,
+                        ),
                       ),
                     ),
                   ],
@@ -271,7 +282,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     SizedBox(height: 8.h),
                     Text(
                       _error!,
-                      style: TextStyle(fontSize: 14.sp, color: Colors.red.shade700),
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        color: Colors.red.shade700,
+                      ),
                     ),
                   ],
 
@@ -286,7 +300,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       child: TextButton(
                         onPressed: canResend ? _sendCode : null,
                         child: Text(
-                          canResend ? 'Resend code' : 'Resend code in ${_secondsLeft}s',
+                          canResend
+                              ? 'Resend code'
+                              : 'Resend code in ${_secondsLeft}s',
                           style: TextStyle(
                             fontSize: 15.sp,
                             color: canResend ? AppColor.Textcolor : Colors.grey,
@@ -299,12 +315,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         onPressed: _busy
                             ? null
                             : () => setState(() {
-                                  _codeSent = false;
-                                  _error = null;
-                                }),
+                                _codeSent = false;
+                                _error = null;
+                              }),
                         child: Text(
                           'Use a different email',
-                          style: TextStyle(fontSize: 15.sp, color: AppColor.Textcolor),
+                          style: TextStyle(
+                            fontSize: 15.sp,
+                            color: AppColor.Textcolor,
+                          ),
                         ),
                       ),
                     ),

@@ -1,4 +1,3 @@
-
 import 'package:dr_app/repository/course_get_provider.dart';
 import 'package:dr_app/repository/daily_quiz_provider.dart';
 import 'package:dr_app/repository/google_sign_in_provider.dart';
@@ -23,7 +22,7 @@ import 'repository/notification_feed_provider.dart';
 import 'repository/plan_access_provider.dart';
 import 'repository/settings_provider.dart';
 import 'services/notification_service.dart';
-import 'core/theam /app_theme.dart';
+import 'core/theam/app_theme.dart';
 import 'core/utils/app_navigator.dart';
 import 'core/utils/refresh_on_visible.dart';
 import 'widget/integrity_gate.dart';
@@ -67,14 +66,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => GoogleSignInIntergration()),
         ChangeNotifierProvider(create: (_) => CourseListGetProvider()),
-        ChangeNotifierProvider(create: (_)=> SelectionProvider()),
+        ChangeNotifierProvider(create: (_) => SelectionProvider()),
         ChangeNotifierProvider(create: (_) => AuthProvider()),
-       ChangeNotifierProvider(create: (_) => ProfileProvider()),
+        ChangeNotifierProvider(create: (_) => ProfileProvider()),
         ChangeNotifierProvider(create: (_) => PlanProvider()),
         ChangeNotifierProvider(create: (_) => SelectionContentProvider()),
         ChangeNotifierProvider(create: (_) => SavedProvider()),
@@ -90,13 +88,13 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => PlanAccessProvider()),
         // The home card's read-only summary. Separate from the quiz provider
         // on purpose: this one never starts the day's attempt.
-        ChangeNotifierProvider(create: (_) => HomeSummaryProvider())
+        ChangeNotifierProvider(create: (_) => HomeSummaryProvider()),
       ],
       child: ScreenUtilInit(
-          designSize: const Size(440, 956), // Figma design size
-          minTextAdapt: true,
-          splitScreenMode: true,
-        builder: (context, child){
+        designSize: const Size(440, 956), // Figma design size
+        minTextAdapt: true,
+        splitScreenMode: true,
+        builder: (context, child) {
           return MaterialApp(
             // Screens mix in RefreshOnVisible to refetch when they appear.
             // Without this line that mixin is silently inert.
@@ -104,23 +102,22 @@ class MyApp extends StatelessWidget {
             // Lets the session watcher reset the stack from outside any
             // screen — see AuthGate.
             navigatorKey: navigatorKey,
-              title: "Dr. SKM's Academy",
-              debugShowCheckedModeBanner: false,
-              // One theme for every screen. Without it, anything a screen
-              // did not style itself fell back to Flutter's blue and purple
-              // — which is how the course picker ended up grey and black.
-              theme: AppTheme.light,
-              // Wrapped here, not per screen: `builder` sits above the
-              // Navigator, so every route — dialogs, the video player and the
-              // quiz included — is blocked by this one switch.
-              builder: (context, child) => ScreenshotGuard(child: child!),
-              // Before AuthGate on purpose: a compromised device must not
-              // reach a sign-in form, because the credentials it collects are
-              // the next thing to be read out of memory.
-              home: const IntegrityGate(child: AuthGate())
+            title: "Dr. SKM's Academy",
+            debugShowCheckedModeBanner: false,
+            // One theme for every screen. Without it, anything a screen
+            // did not style itself fell back to Flutter's blue and purple
+            // — which is how the course picker ended up grey and black.
+            theme: AppTheme.light,
+            // Wrapped here, not per screen: `builder` sits above the
+            // Navigator, so every route — dialogs, the video player and the
+            // quiz included — is blocked by this one switch.
+            builder: (context, child) => ScreenshotGuard(child: child!),
+            // Before AuthGate on purpose: a compromised device must not
+            // reach a sign-in form, because the credentials it collects are
+            // the next thing to be read out of memory.
+            home: const IntegrityGate(child: AuthGate()),
           );
-        }
-
+        },
       ),
     );
   }

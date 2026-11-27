@@ -18,7 +18,7 @@ import '../repository/plan_access_provider.dart';
 import '../repository/profile_provider.dart';
 import '../repository/refresh_api_provider.dart';
 import '../repository/selection_content_provider.dart';
-import '../core/theam /app_color.dart';
+import '../core/theam/app_color.dart';
 import '../models/selection_content_model.dart';
 import '../core/utils/website.dart';
 
@@ -32,12 +32,14 @@ bool learningPlanInactive({
   SelectionContentModel? content,
 }) {
   final subscription = profile?.subscriptionInfo;
-  final access = profile?.selectedCourse?.accessType ?? content?.course?.accessType;
+  final access =
+      profile?.selectedCourse?.accessType ?? content?.course?.accessType;
 
   // Nothing loaded yet.
   if (subscription == null && content == null) return false;
 
-  final premium = subscription?.isPremiumCourse ??
+  final premium =
+      subscription?.isPremiumCourse ??
       (access != null && access.toLowerCase() != 'free');
   final paid = subscription?.hasPaid ?? content?.hasPaid ?? false;
 
@@ -72,8 +74,11 @@ class LearningPlanGate extends StatelessWidget {
           children: [
             // Swallows taps meant for home while it is up: the card has to
             // be answered or closed, not tapped around.
-            ModalBarrier(dismissible: onClose != null, onDismiss: onClose,
-                color: const Color(0xB3000000)),
+            ModalBarrier(
+              dismissible: onClose != null,
+              onDismiss: onClose,
+              color: const Color(0xB3000000),
+            ),
             Center(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(horizontal: 26.w, vertical: 32.h),
@@ -114,17 +119,21 @@ class PlanRequiredNotice extends StatelessWidget {
                 color: AppColor.buttoncolor.withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.lock_outline_rounded,
-                  size: 27.sp, color: AppColor.buttoncolor),
+              child: Icon(
+                Icons.lock_outline_rounded,
+                size: 27.sp,
+                color: AppColor.buttoncolor,
+              ),
             ),
             SizedBox(height: 16.h),
             Text(
               '$feature is not in your plan',
               textAlign: TextAlign.center,
               style: TextStyle(
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w800,
-                  color: const Color(0xFF1F2418)),
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w800,
+                color: const Color(0xFF1F2418),
+              ),
             ),
             SizedBox(height: 9.h),
             Text(
@@ -132,7 +141,10 @@ class PlanRequiredNotice extends StatelessWidget {
               'straight after.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                  fontSize: 13.sp, height: 1.55, color: Colors.grey.shade700),
+                fontSize: 13.sp,
+                height: 1.55,
+                color: Colors.grey.shade700,
+              ),
             ),
             SizedBox(height: 20.h),
             ElevatedButton.icon(
@@ -143,12 +155,14 @@ class PlanRequiredNotice extends StatelessWidget {
                 elevation: 0,
                 padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 13.h),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14.r)),
+                  borderRadius: BorderRadius.circular(14.r),
+                ),
               ),
               icon: Icon(Icons.open_in_new_rounded, size: 17.sp),
-              label: Text('Explore plans',
-                  style:
-                      TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700)),
+              label: Text(
+                'Explore plans',
+                style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700),
+              ),
             ),
           ],
         ),
@@ -163,8 +177,10 @@ class PlanRequiredNotice extends StatelessWidget {
 /// Shown before the lesson is opened rather than after: the server refuses it
 /// with a 403, and a student who taps a padlock is owed the reason and the
 /// way out, not an error screen.
-Future<void> showPlanRequiredDialog(BuildContext context,
-    {String? lessonTitle}) async {
+Future<void> showPlanRequiredDialog(
+  BuildContext context, {
+  String? lessonTitle,
+}) async {
   // A visitor has no account to put a plan on. Asking them to sign in first
   // covers every padlock at once, rather than a branch at each one.
   if (DemoMode.active) {
@@ -176,36 +192,44 @@ Future<void> showPlanRequiredDialog(BuildContext context,
       backgroundColor: const Color(0xFFEDF6D8),
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22.r)),
-      icon: Icon(Icons.lock_outline_rounded,
-          size: 30.sp, color: AppColor.buttoncolor),
+      icon: Icon(
+        Icons.lock_outline_rounded,
+        size: 30.sp,
+        color: AppColor.buttoncolor,
+      ),
       title: Text(
         'Your learning plan is not active',
         textAlign: TextAlign.center,
         style: TextStyle(
-            fontSize: 17.sp,
-            fontWeight: FontWeight.w800,
-            color: Colors.black87),
+          fontSize: 17.sp,
+          fontWeight: FontWeight.w800,
+          color: Colors.black87,
+        ),
       ),
       content: Text(
         lessonTitle == null || lessonTitle.isEmpty
             ? 'This one is premium. Plans are bought on our website, and your '
-                'access appears here straight after.'
+                  'access appears here straight after.'
             : '$lessonTitle is premium. Plans are bought on our website, and '
-                'your access appears here straight after.',
+                  'your access appears here straight after.',
         textAlign: TextAlign.center,
         style: TextStyle(
-            fontSize: 13.sp,
-            height: 1.5,
-            color: Colors.black.withValues(alpha: 0.72)),
+          fontSize: 13.sp,
+          height: 1.5,
+          color: Colors.black.withValues(alpha: 0.72),
+        ),
       ),
       actionsAlignment: MainAxisAlignment.center,
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dialogContext, false),
-          child: Text('Not now',
-              style: TextStyle(
-                  fontSize: 13.sp,
-                  color: Colors.black.withValues(alpha: 0.6))),
+          child: Text(
+            'Not now',
+            style: TextStyle(
+              fontSize: 13.sp,
+              color: Colors.black.withValues(alpha: 0.6),
+            ),
+          ),
         ),
         ElevatedButton(
           onPressed: () => Navigator.pop(dialogContext, true),
@@ -215,10 +239,13 @@ Future<void> showPlanRequiredDialog(BuildContext context,
             elevation: 0,
             padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 12.h),
             shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(22.r)),
+              borderRadius: BorderRadius.circular(22.r),
+            ),
           ),
-          child: Text('Explore plans',
-              style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700)),
+          child: Text(
+            'Explore plans',
+            style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700),
+          ),
         ),
       ],
     ),
@@ -242,33 +269,41 @@ Future<void> showRenewPlanDialog(BuildContext context, {int? daysLeft}) async {
       backgroundColor: const Color(0xFFEDF6D8),
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22.r)),
-      icon: Icon(Icons.schedule_rounded,
-          size: 30.sp, color: const Color(0xFF8A5B18)),
+      icon: Icon(
+        Icons.schedule_rounded,
+        size: 30.sp,
+        color: const Color(0xFF8A5B18),
+      ),
       title: Text(
         daysLeft == null ? 'Your plan is ending soon' : planEndsLabel(daysLeft),
         textAlign: TextAlign.center,
         style: TextStyle(
-            fontSize: 17.sp,
-            fontWeight: FontWeight.w800,
-            color: Colors.black87),
+          fontSize: 17.sp,
+          fontWeight: FontWeight.w800,
+          color: Colors.black87,
+        ),
       ),
       content: Text(
         'Renew on our website to keep your lessons, tests and rapid recall '
         'without a break.',
         textAlign: TextAlign.center,
         style: TextStyle(
-            fontSize: 13.sp,
-            height: 1.5,
-            color: Colors.black.withValues(alpha: 0.72)),
+          fontSize: 13.sp,
+          height: 1.5,
+          color: Colors.black.withValues(alpha: 0.72),
+        ),
       ),
       actionsAlignment: MainAxisAlignment.center,
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dialogContext, false),
-          child: Text('Not now',
-              style: TextStyle(
-                  fontSize: 13.sp,
-                  color: Colors.black.withValues(alpha: 0.6))),
+          child: Text(
+            'Not now',
+            style: TextStyle(
+              fontSize: 13.sp,
+              color: Colors.black.withValues(alpha: 0.6),
+            ),
+          ),
         ),
         ElevatedButton(
           onPressed: () => Navigator.pop(dialogContext, true),
@@ -278,10 +313,13 @@ Future<void> showRenewPlanDialog(BuildContext context, {int? daysLeft}) async {
             elevation: 0,
             padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 12.h),
             shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(22.r)),
+              borderRadius: BorderRadius.circular(22.r),
+            ),
           ),
-          child: Text('Explore plans',
-              style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700)),
+          child: Text(
+            'Explore plans',
+            style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700),
+          ),
         ),
       ],
     ),
@@ -379,10 +417,8 @@ class _LearningPlanCardState extends State<LearningPlanCard>
       // subscription block, and the course tree's own paid flag. Together,
       // not one after the other: they are independent calls of a second or
       // two each, and waiting them out in turn doubled every attempt.
-      refresh: () => Future.wait([
-        profiles.loadProfile(),
-        contents.loadContent(),
-      ]),
+      refresh: () =>
+          Future.wait([profiles.loadProfile(), contents.loadContent()]),
       active: () => !learningPlanInactive(
         profile: profiles.profile,
         content: contents.content,
@@ -402,7 +438,11 @@ class _LearningPlanCardState extends State<LearningPlanCard>
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.fromLTRB(
-          26.w, widget.onClose == null ? 30.h : 14.h, 26.w, 22.h),
+        26.w,
+        widget.onClose == null ? 30.h : 14.h,
+        26.w,
+        22.h,
+      ),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(28.r),
@@ -426,8 +466,11 @@ class _LearningPlanCardState extends State<LearningPlanCard>
                 // thing between the student and the free half of the course.
                 child: Padding(
                   padding: EdgeInsets.only(left: 12.w, bottom: 4.h),
-                  child: Icon(Icons.close_rounded,
-                      size: 22.sp, color: Colors.grey.shade500),
+                  child: Icon(
+                    Icons.close_rounded,
+                    size: 22.sp,
+                    color: Colors.grey.shade500,
+                  ),
                 ),
               ),
             ),
@@ -439,8 +482,11 @@ class _LearningPlanCardState extends State<LearningPlanCard>
               color: AppColor.buttoncolor.withValues(alpha: 0.12),
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.lock_outline_rounded,
-                size: 30.sp, color: AppColor.buttoncolor),
+            child: Icon(
+              Icons.lock_outline_rounded,
+              size: 30.sp,
+              color: AppColor.buttoncolor,
+            ),
           ),
           SizedBox(height: 18.h),
           Text(
@@ -482,12 +528,14 @@ class _LearningPlanCardState extends State<LearningPlanCard>
                 foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14.r)),
+                  borderRadius: BorderRadius.circular(14.r),
+                ),
               ),
               icon: Icon(Icons.open_in_new_rounded, size: 18.sp),
-              label: Text('Explore plans',
-                  style: TextStyle(
-                      fontSize: 15.sp, fontWeight: FontWeight.w700)),
+              label: Text(
+                'Explore plans',
+                style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w700),
+              ),
             ),
           ),
           SizedBox(height: 6.h),
@@ -501,14 +549,19 @@ class _LearningPlanCardState extends State<LearningPlanCard>
                     width: 14.w,
                     height: 14.w,
                     child: CircularProgressIndicator(
-                        strokeWidth: 2, color: AppColor.buttoncolor),
+                      strokeWidth: 2,
+                      color: AppColor.buttoncolor,
+                    ),
                   ),
                   SizedBox(width: 10.w),
-                  Text('Checking your payment…',
-                      style: TextStyle(
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w600,
-                          color: AppColor.buttoncolor)),
+                  Text(
+                    'Checking your payment…',
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w600,
+                      color: AppColor.buttoncolor,
+                    ),
+                  ),
                 ],
               ),
             )
@@ -518,9 +571,10 @@ class _LearningPlanCardState extends State<LearningPlanCard>
               child: Text(
                 "I've already paid — check again",
                 style: TextStyle(
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w700,
-                    color: AppColor.buttoncolor),
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w700,
+                  color: AppColor.buttoncolor,
+                ),
               ),
             ),
           // Said once a check has actually come back empty, so it cannot be
@@ -534,9 +588,10 @@ class _LearningPlanCardState extends State<LearningPlanCard>
                 'email address.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                    fontSize: 11.5.sp,
-                    height: 1.5,
-                    color: Colors.grey.shade600),
+                  fontSize: 11.5.sp,
+                  height: 1.5,
+                  color: Colors.grey.shade600,
+                ),
               ),
             ),
           // The one way past this that is not buying: signing in as somebody
@@ -546,9 +601,10 @@ class _LearningPlanCardState extends State<LearningPlanCard>
             child: Text(
               'Sign out',
               style: TextStyle(
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.grey.shade600),
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w600,
+                color: Colors.grey.shade600,
+              ),
             ),
           ),
         ],

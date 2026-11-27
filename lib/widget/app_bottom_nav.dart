@@ -13,7 +13,7 @@
 // scale with the page.
 import 'package:flutter/material.dart';
 
-import '../core/theam /app_color.dart';
+import '../core/theam/app_color.dart';
 
 class AppBottomNav extends StatelessWidget {
   /// 0 Home · 1 QBank · 2 Tests · 3 AI Videos · 4 Recall.
@@ -44,7 +44,11 @@ class AppBottomNav extends StatelessWidget {
       // sees is the one between the bar and whatever is below it, not the
       // one to an edge hidden behind the buttons.
       padding: EdgeInsets.fromLTRB(
-          16, 0, 16, 12 + MediaQuery.viewPaddingOf(context).bottom),
+        16,
+        0,
+        16,
+        12 + MediaQuery.viewPaddingOf(context).bottom,
+      ),
       child: Container(
         height: 68,
         padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -91,8 +95,9 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tint =
-        isSelected ? Colors.white : Colors.white.withValues(alpha: 0.55);
+    final tint = isSelected
+        ? Colors.white
+        : Colors.white.withValues(alpha: 0.55);
 
     // Expanded so five items divide whatever width there is, instead of each
     // taking its natural size and running off the end — "AI Videos" at 18.sp

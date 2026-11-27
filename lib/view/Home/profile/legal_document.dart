@@ -17,7 +17,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../core/theam /app_color.dart';
+import '../../../core/theam/app_color.dart';
 import 'legal_text.dart';
 
 /// One point. An icon, a heading, and two or three lines — a point that needs
@@ -69,8 +69,11 @@ class LegalScaffold extends StatelessWidget {
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.maybePop(context),
-          icon: Icon(Icons.chevron_left_rounded,
-              size: 30.sp, color: Colors.white),
+          icon: Icon(
+            Icons.chevron_left_rounded,
+            size: 30.sp,
+            color: Colors.white,
+          ),
         ),
       ),
       body: ListView(
@@ -125,7 +128,11 @@ class _Header extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(
-          22.w, MediaQuery.of(context).padding.top + 62.h, 22.w, 28.h),
+        22.w,
+        MediaQuery.of(context).padding.top + 62.h,
+        22.w,
+        28.h,
+      ),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
@@ -140,19 +147,25 @@ class _Header extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title,
-              style: TextStyle(
-                  fontSize: 26.sp,
-                  fontWeight: FontWeight.w800,
-                  height: 1.2,
-                  letterSpacing: -0.3,
-                  color: Colors.white)),
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: 26.sp,
+              fontWeight: FontWeight.w800,
+              height: 1.2,
+              letterSpacing: -0.3,
+              color: Colors.white,
+            ),
+          ),
           SizedBox(height: 9.h),
-          Text(subtitle,
-              style: TextStyle(
-                  fontSize: 13.sp,
-                  height: 1.55,
-                  color: Colors.white.withValues(alpha: 0.88))),
+          Text(
+            subtitle,
+            style: TextStyle(
+              fontSize: 13.sp,
+              height: 1.55,
+              color: Colors.white.withValues(alpha: 0.88),
+            ),
+          ),
           SizedBox(height: 16.h),
           Row(
             children: [
@@ -212,30 +225,38 @@ class _PointCard extends StatelessWidget {
                     // The number sits with the title rather than in a badge of
                     // its own: it orders the points without competing with
                     // the icon for attention.
-                    Text('${number.toString().padLeft(2, '0')}  ',
-                        style: TextStyle(
-                            fontSize: 11.5.sp,
-                            fontWeight: FontWeight.w800,
-                            height: 1.6,
-                            letterSpacing: 0.5,
-                            color: AppColor.buttoncolor
-                                .withValues(alpha: 0.75))),
+                    Text(
+                      '${number.toString().padLeft(2, '0')}  ',
+                      style: TextStyle(
+                        fontSize: 11.5.sp,
+                        fontWeight: FontWeight.w800,
+                        height: 1.6,
+                        letterSpacing: 0.5,
+                        color: AppColor.buttoncolor.withValues(alpha: 0.75),
+                      ),
+                    ),
                     Expanded(
-                      child: Text(point.title,
-                          style: TextStyle(
-                              fontSize: 14.5.sp,
-                              fontWeight: FontWeight.w800,
-                              height: 1.3,
-                              color: Colors.black87)),
+                      child: Text(
+                        point.title,
+                        style: TextStyle(
+                          fontSize: 14.5.sp,
+                          fontWeight: FontWeight.w800,
+                          height: 1.3,
+                          color: Colors.black87,
+                        ),
+                      ),
                     ),
                   ],
                 ),
                 SizedBox(height: 7.h),
-                Text(point.body,
-                    style: TextStyle(
-                        fontSize: 13.sp,
-                        height: 1.6,
-                        color: Colors.grey.shade700)),
+                Text(
+                  point.body,
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    height: 1.6,
+                    color: Colors.grey.shade700,
+                  ),
+                ),
               ],
             ),
           ),
@@ -258,22 +279,27 @@ class _Agreement extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColor.buttoncolor.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(20.r),
-        border:
-            Border.all(color: AppColor.buttoncolor.withValues(alpha: 0.26)),
+        border: Border.all(color: AppColor.buttoncolor.withValues(alpha: 0.26)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.verified_user_outlined,
-              size: 19.sp, color: AppColor.buttoncolor),
+          Icon(
+            Icons.verified_user_outlined,
+            size: 19.sp,
+            color: AppColor.buttoncolor,
+          ),
           SizedBox(width: 12.w),
           Expanded(
-            child: Text(text,
-                style: TextStyle(
-                    fontSize: 13.sp,
-                    height: 1.55,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF3D4A2C))),
+            child: Text(
+              text,
+              style: TextStyle(
+                fontSize: 13.sp,
+                height: 1.55,
+                fontWeight: FontWeight.w700,
+                color: const Color(0xFF3D4A2C),
+              ),
+            ),
           ),
         ],
       ),
@@ -298,18 +324,24 @@ class _Contact extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Questions about this?',
-              style: TextStyle(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w800,
-                  color: Colors.black87)),
+          Text(
+            'Questions about this?',
+            style: TextStyle(
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w800,
+              color: Colors.black87,
+            ),
+          ),
           SizedBox(height: 12.h),
           _ContactRow(
-              icon: Icons.business_outlined,
-              value: LegalDetails.companyName),
+            icon: Icons.business_outlined,
+            value: LegalDetails.companyName,
+          ),
           _ContactRow(icon: Icons.mail_outline_rounded, value: email),
           _ContactRow(
-              icon: Icons.language_rounded, value: LegalDetails.website),
+            icon: Icons.language_rounded,
+            value: LegalDetails.website,
+          ),
         ],
       ),
     );
@@ -324,19 +356,20 @@ class _ContactRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: EdgeInsets.only(bottom: 11.h),
-        child: Row(
-          children: [
-            Icon(icon, size: 16.sp, color: Colors.grey.shade500),
-            SizedBox(width: 11.w),
-            Expanded(
-              child: Text(value,
-                  style: TextStyle(
-                      fontSize: 13.sp, color: Colors.grey.shade800)),
-            ),
-          ],
+    padding: EdgeInsets.only(bottom: 11.h),
+    child: Row(
+      children: [
+        Icon(icon, size: 16.sp, color: Colors.grey.shade500),
+        SizedBox(width: 11.w),
+        Expanded(
+          child: Text(
+            value,
+            style: TextStyle(fontSize: 13.sp, color: Colors.grey.shade800),
+          ),
         ),
-      );
+      ],
+    ),
+  );
 }
 
 class _Pill extends StatelessWidget {
@@ -346,17 +379,20 @@ class _Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.20),
-          borderRadius: BorderRadius.circular(20.r),
-        ),
-        child: Text(text,
-            style: TextStyle(
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w700,
-                color: Colors.white)),
-      );
+    padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+    decoration: BoxDecoration(
+      color: Colors.white.withValues(alpha: 0.20),
+      borderRadius: BorderRadius.circular(20.r),
+    ),
+    child: Text(
+      text,
+      style: TextStyle(
+        fontSize: 11.sp,
+        fontWeight: FontWeight.w700,
+        color: Colors.white,
+      ),
+    ),
+  );
 }
 
 class LegalDraftBanner extends StatelessWidget {
@@ -372,18 +408,22 @@ class LegalDraftBanner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Icons.info_outline_rounded,
-              size: 17.sp, color: const Color(0xFF9A6B18)),
+          Icon(
+            Icons.info_outline_rounded,
+            size: 17.sp,
+            color: const Color(0xFF9A6B18),
+          ),
           SizedBox(width: 9.w),
           Expanded(
             child: Text(
               'The company name, contact details and date are still to be '
               'filled in before release.',
               style: TextStyle(
-                  fontSize: 11.5.sp,
-                  height: 1.4,
-                  fontWeight: FontWeight.w600,
-                  color: const Color(0xFF8A5B18)),
+                fontSize: 11.5.sp,
+                height: 1.4,
+                fontWeight: FontWeight.w600,
+                color: const Color(0xFF8A5B18),
+              ),
             ),
           ),
         ],

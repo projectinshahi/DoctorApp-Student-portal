@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:dr_app/View_model/Course_get_model.dart';
 import 'package:dr_app/View_model/profile_model.dart';
-import 'package:dr_app/core/theam%20/app_color.dart';
+import 'package:dr_app/core/theam/app_color.dart';
 import 'package:dr_app/repository/course_get_provider.dart';
 import 'package:dr_app/repository/profile_provider.dart';
 import 'package:dr_app/repository/selection_provider.dart';
@@ -29,8 +29,18 @@ class _Courses extends CourseListGetProvider {
         'status': 'published',
         'accessType': 'premium',
         'courseTypes': [
-          {'id': 36, 'title': 'Kuwait Prometric Exam', 'status': 'published', 'accessType': 'premium'},
-          {'id': 37, 'title': 'DHA Exam', 'status': 'published', 'accessType': 'premium'},
+          {
+            'id': 36,
+            'title': 'Kuwait Prometric Exam',
+            'status': 'published',
+            'accessType': 'premium',
+          },
+          {
+            'id': 37,
+            'title': 'DHA Exam',
+            'status': 'published',
+            'accessType': 'premium',
+          },
         ],
       }),
     ];
@@ -78,14 +88,18 @@ void main() {
         providers: [
           ChangeNotifierProvider<ProfileProvider>.value(value: profile),
           ChangeNotifierProvider<CourseListGetProvider>(
-              create: (_) => _Courses()),
+            create: (_) => _Courses(),
+          ),
           ChangeNotifierProvider<SelectionProvider>.value(value: selection),
         ],
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder: (context, _) => const MaterialApp(
             home: ExamSelectionScreen(
-                accessToken: '', refreshToken: '', deviceId: ''),
+              accessToken: '',
+              refreshToken: '',
+              deviceId: '',
+            ),
           ),
         ),
       ),
@@ -94,16 +108,21 @@ void main() {
     return selection;
   }
 
-  testWidgets('the current course is marked, and Done on it saves nothing',
-      (tester) async {
+  testWidgets('the current course is marked, and Done on it saves nothing', (
+    tester,
+  ) async {
     final selection = await pump(tester);
 
     expect(find.text('Current'), findsOneWidget);
     // On the Kuwait row, which starts out ticked.
     final kuwaitRow = find.ancestor(
-        of: find.text('Kuwait Prometric Exam'), matching: find.byType(Row));
-    expect(find.descendant(of: kuwaitRow.first, matching: find.text('Current')),
-        findsOneWidget);
+      of: find.text('Kuwait Prometric Exam'),
+      matching: find.byType(Row),
+    );
+    expect(
+      find.descendant(of: kuwaitRow.first, matching: find.text('Current')),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
@@ -111,8 +130,9 @@ void main() {
     expect(selection.savedType, isNull);
   });
 
-  testWidgets('a new course is confirmed first, and saving keeps it green',
-      (tester) async {
+  testWidgets('a new course is confirmed first, and saving keeps it green', (
+    tester,
+  ) async {
     final selection = await pump(tester);
 
     await tester.tap(find.text('DHA Exam'));
@@ -122,8 +142,10 @@ void main() {
 
     // Asked, naming both courses.
     expect(find.text('Change your course?'), findsOneWidget);
-    expect(find.textContaining('Kuwait Prometric Exam', findRichText: true),
-        findsWidgets);
+    expect(
+      find.textContaining('Kuwait Prometric Exam', findRichText: true),
+      findsWidgets,
+    );
 
     // Keeping the current course saves nothing.
     await tester.tap(find.text('Keep current course'));
@@ -138,14 +160,20 @@ void main() {
     expect(selection.savedType, 37);
     // Saving: the button stays green, with a white spinner on it.
     await tester.pump(const Duration(milliseconds: 500)); // dialog gone
-    final button = tester.widget<ElevatedButton>(find.ancestor(
+    final button = tester.widget<ElevatedButton>(
+      find.ancestor(
         of: find.byType(CircularProgressIndicator),
-        matching: find.byType(ElevatedButton)));
+        matching: find.byType(ElevatedButton),
+      ),
+    );
     expect(button.onPressed, isNull);
-    expect(button.style!.backgroundColor!.resolve({WidgetState.disabled}),
-        AppColor.buttoncolor);
+    expect(
+      button.style!.backgroundColor!.resolve({WidgetState.disabled}),
+      AppColor.buttoncolor,
+    );
     final spinner = tester.widget<CircularProgressIndicator>(
-        find.byType(CircularProgressIndicator));
+      find.byType(CircularProgressIndicator),
+    );
     expect(spinner.color, Colors.white);
   });
 }

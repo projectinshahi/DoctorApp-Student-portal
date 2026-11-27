@@ -15,7 +15,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../core/theam /app_color.dart';
+import '../../core/theam/app_color.dart';
 import '../../widget/app_logo.dart';
 
 class AnimatedSplash extends StatefulWidget {
@@ -49,24 +49,31 @@ class _AnimatedSplashState extends State<AnimatedSplash>
 
   /// The mark: up from slightly small, settling rather than bouncing.
   late final Animation<double> _markScale = Tween<double>(begin: 0.82, end: 1)
-      .animate(CurvedAnimation(
+      .animate(
+        CurvedAnimation(
           parent: _controller,
-          curve: const Interval(0, 0.7, curve: Curves.easeOutBack)));
+          curve: const Interval(0, 0.7, curve: Curves.easeOutBack),
+        ),
+      );
 
   late final Animation<double> _markFade = CurvedAnimation(
-      parent: _controller, curve: const Interval(0, 0.45, curve: Curves.easeOut));
+    parent: _controller,
+    curve: const Interval(0, 0.45, curve: Curves.easeOut),
+  );
 
   /// The wordmark, a beat behind, rising a little as it arrives.
   late final Animation<double> _textFade = CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0.35, 1, curve: Curves.easeOut));
+    parent: _controller,
+    curve: const Interval(0.35, 1, curve: Curves.easeOut),
+  );
 
-  late final Animation<Offset> _textRise = Tween<Offset>(
-    begin: const Offset(0, 0.35),
-    end: Offset.zero,
-  ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0.35, 1, curve: Curves.easeOutCubic)));
+  late final Animation<Offset> _textRise =
+      Tween<Offset>(begin: const Offset(0, 0.35), end: Offset.zero).animate(
+        CurvedAnimation(
+          parent: _controller,
+          curve: const Interval(0.35, 1, curve: Curves.easeOutCubic),
+        ),
+      );
 
   @override
   void dispose() {
@@ -123,7 +130,9 @@ class _AnimatedSplashState extends State<AnimatedSplash>
                           Text(
                             widget.message!,
                             style: TextStyle(
-                                fontSize: 12.sp, color: Colors.grey.shade600),
+                              fontSize: 12.sp,
+                              color: Colors.grey.shade600,
+                            ),
                           ),
                         ],
                       ],

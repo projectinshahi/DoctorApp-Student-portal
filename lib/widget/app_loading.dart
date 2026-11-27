@@ -12,7 +12,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../core/theam /app_color.dart';
+import '../core/theam/app_color.dart';
 
 class AppLoading extends StatelessWidget {
   /// Fixed height for an inline slot — a card, a row, a comment list. Null

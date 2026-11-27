@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../widget/app_refresh.dart';
 
-import '../../core/theam /app_color.dart';
+import '../../core/theam/app_color.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../repository/refresh_api_provider.dart';
@@ -65,7 +65,9 @@ class _ExamSelectionScreenState extends State<ExamSelectionScreen> {
       final type = profile!.selectedCourseType;
       _currentCourseId = course.id;
       _currentCourseTypeId = type?.id;
-      _currentTitle = type == null ? course.title : '${course.title} — ${type.title}';
+      _currentTitle = type == null
+          ? course.title
+          : '${course.title} — ${type.title}';
       if (type == null) {
         selectedCourseId = course.id;
         selectedCourseTitle = course.title;
@@ -108,7 +110,10 @@ class _ExamSelectionScreenState extends State<ExamSelectionScreen> {
     debugPrint('Selected course -> id: ${course.id}, title: "${course.title}"');
   }
 
-  void _selectCourseType(CourseListGetModel parentCourse, CourseType courseType) {
+  void _selectCourseType(
+    CourseListGetModel parentCourse,
+    CourseType courseType,
+  ) {
     setState(() {
       selectedCourseTypeId = courseType.id;
       selectedCourseTypeTitle = courseType.title;
@@ -121,7 +126,7 @@ class _ExamSelectionScreenState extends State<ExamSelectionScreen> {
 
     debugPrint(
       'Selected exam type -> id: ${courseType.id}, title: "${courseType.title}" '
-          '(under course id: ${parentCourse.id}, title: "${parentCourse.title}")',
+      '(under course id: ${parentCourse.id}, title: "${parentCourse.title}")',
     );
   }
 
@@ -133,7 +138,8 @@ class _ExamSelectionScreenState extends State<ExamSelectionScreen> {
       _hasCurrent &&
       (selectedCourseTypeId != null
           ? selectedCourseTypeId == _currentCourseTypeId
-          : selectedCourseId == _currentCourseId && _currentCourseTypeId == null);
+          : selectedCourseId == _currentCourseId &&
+                _currentCourseTypeId == null);
 
   String get _selectedTitle => selectedCourseTypeId != null
       ? '$selectedParentCourseTitle — $selectedCourseTypeTitle'
@@ -147,29 +153,42 @@ class _ExamSelectionScreenState extends State<ExamSelectionScreen> {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: AppColor.Screenbackground,
         surfaceTintColor: Colors.transparent,
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
-        icon: Icon(Icons.swap_horiz_rounded,
-            size: 30.sp, color: AppColor.buttoncolor),
-        title: Text('Change your course?',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.w800)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        icon: Icon(
+          Icons.swap_horiz_rounded,
+          size: 30.sp,
+          color: AppColor.buttoncolor,
+        ),
+        title: Text(
+          'Change your course?',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.w800),
+        ),
         content: Text.rich(
           TextSpan(
             style: TextStyle(
-                fontSize: 13.sp, height: 1.5, color: Colors.grey.shade700),
+              fontSize: 13.sp,
+              height: 1.5,
+              color: Colors.grey.shade700,
+            ),
             children: [
               const TextSpan(text: 'From '),
               TextSpan(
-                  text: _currentTitle,
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
+                text: _currentTitle,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
               const TextSpan(text: ' to '),
               TextSpan(
-                  text: _selectedTitle,
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
+                text: _selectedTitle,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
               const TextSpan(
-                  text: '.\n\nHome, QBank, AI Videos and Rapid Recall will '
-                      'show the new course.'),
+                text:
+                    '.\n\nHome, QBank, AI Videos and Rapid Recall will '
+                    'show the new course.',
+              ),
             ],
           ),
           textAlign: TextAlign.center,
@@ -186,22 +205,27 @@ class _ExamSelectionScreenState extends State<ExamSelectionScreen> {
                 foregroundColor: AppColor.Buttontextcolor,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(26.r)),
+                  borderRadius: BorderRadius.circular(26.r),
+                ),
               ),
-              child: Text('Change course',
-                  style:
-                      TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700)),
+              child: Text(
+                'Change course',
+                style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700),
+              ),
             ),
           ),
           SizedBox(
             width: double.infinity,
             child: TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
-              child: Text('Keep current course',
-                  style: TextStyle(
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.grey.shade700)),
+              child: Text(
+                'Keep current course',
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.grey.shade700,
+                ),
+              ),
             ),
           ),
         ],
@@ -234,11 +258,13 @@ class _ExamSelectionScreenState extends State<ExamSelectionScreen> {
       debugPrint(
         'Saving selection -> Course id: $selectedCourseId, title: "$selectedCourseTitle"',
       );
-      success = await selectionProvider.selectCourse(courseId: selectedCourseId);
+      success = await selectionProvider.selectCourse(
+        courseId: selectedCourseId,
+      );
     } else {
       debugPrint(
         'Saving selection -> Exam type id: $selectedCourseTypeId, title: "$selectedCourseTypeTitle" '
-            '(parent course id: $selectedParentCourseId, title: "$selectedParentCourseTitle")',
+        '(parent course id: $selectedParentCourseId, title: "$selectedParentCourseTitle")',
       );
       success = await selectionProvider.selectCourse(
         courseId: selectedParentCourseId,
@@ -280,7 +306,9 @@ class _ExamSelectionScreenState extends State<ExamSelectionScreen> {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(selectionProvider.errorMessage ?? 'Failed to save selection'),
+          content: Text(
+            selectionProvider.errorMessage ?? 'Failed to save selection',
+          ),
           backgroundColor: _kDanger,
         ),
       );
@@ -341,24 +369,27 @@ class _ExamSelectionScreenState extends State<ExamSelectionScreen> {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(24),
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 8,
+                      ),
                     ),
                     child: selectionProvider.isSaving
                         ? SizedBox(
-                      width: 18.w,
-                      height: 18.h,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Colors.white,
-                      ),
-                    )
+                            width: 18.w,
+                            height: 18.h,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
                         : Text(
-                      "Done",
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16.sp,
-                      ),
-                    ),
+                            "Done",
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16.sp,
+                            ),
+                          ),
                   );
                 },
               ),
@@ -400,8 +431,11 @@ class _ExamSelectionScreenState extends State<ExamSelectionScreen> {
             // CHANGED: filter out courses that have zero published course types
             // AND are not standalone-published themselves, so nothing empty shows.
             final visibleCourses = provider.courses.where((course) {
-              final hasPublishedTypes = _publishedCourseTypes(course).isNotEmpty;
-              final courseItself = course.courseTypes.isEmpty && _isPublished(course);
+              final hasPublishedTypes = _publishedCourseTypes(
+                course,
+              ).isNotEmpty;
+              final courseItself =
+                  course.courseTypes.isEmpty && _isPublished(course);
               return hasPublishedTypes || courseItself;
             }).toList();
 
@@ -420,7 +454,7 @@ class _ExamSelectionScreenState extends State<ExamSelectionScreen> {
             return AppRefresh(
               onRefresh: () => provider.fetchCourses(),
               child: ListView.builder(
-                  physics: const AlwaysScrollableScrollPhysics(),
+                physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
                 itemCount: visibleCourses.length,
                 itemBuilder: (context, index) {
@@ -589,20 +623,20 @@ class _CurrentBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
-        decoration: BoxDecoration(
-          color: AppColor.buttoncolor.withValues(alpha: 0.15),
-          borderRadius: BorderRadius.circular(8.r),
-        ),
-        child: Text(
-          'Current',
-          style: TextStyle(
-            fontSize: 11.sp,
-            fontWeight: FontWeight.w700,
-            color: AppColor.buttoncolor,
-          ),
-        ),
-      );
+    padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+    decoration: BoxDecoration(
+      color: AppColor.buttoncolor.withValues(alpha: 0.15),
+      borderRadius: BorderRadius.circular(8.r),
+    ),
+    child: Text(
+      'Current',
+      style: TextStyle(
+        fontSize: 11.sp,
+        fontWeight: FontWeight.w700,
+        color: AppColor.buttoncolor,
+      ),
+    ),
+  );
 }
 
 class _SelectionCircle extends StatelessWidget {
