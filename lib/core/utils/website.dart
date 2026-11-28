@@ -11,7 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../widget/app_snackbar.dart';
 
-const String websiteUrl = 'https://skms-frontend.vercel.app/';
+const String websiteUrl = 'https://drskmacademy.com/';
 
 /// Swapped in tests, which have no browser to open.
 @visibleForTesting

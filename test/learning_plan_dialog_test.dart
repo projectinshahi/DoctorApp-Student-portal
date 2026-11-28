@@ -259,7 +259,7 @@ void main() {
   });
 
   test('the website is the one place plans are sold', () {
-    expect(websiteUrl, 'https://skms-frontend.vercel.app/');
+    expect(websiteUrl, 'https://drskmacademy.com/');
   });
 }
 
