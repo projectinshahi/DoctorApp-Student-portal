@@ -13,7 +13,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/constant/local_storage.dart';
-import '../../../core/theam /app_color.dart';
+import '../../../core/theam/app_color.dart';
 import '../../../models/notification_model.dart';
 import '../../../models/selection_content_model.dart';
 import '../../../repository/notification_feed_provider.dart';
@@ -43,10 +43,12 @@ class NotificationsScreen extends StatefulWidget {
   static Future<void> open(BuildContext context) {
     final navigator = Navigator.of(context);
     navigator.popUntil((route) => route.settings.name != routeName);
-    return navigator.push(MaterialPageRoute(
-      settings: const RouteSettings(name: routeName),
-      builder: (_) => const NotificationsScreen(),
-    ));
+    return navigator.push(
+      MaterialPageRoute(
+        settings: const RouteSettings(name: routeName),
+        builder: (_) => const NotificationsScreen(),
+      ),
+    );
   }
 
   @override
@@ -83,7 +85,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       body = AppRefresh.fill(
         onRefresh: feed.load,
         child: _Message(
-          text: feed.errorMessage ??
+          text:
+              feed.errorMessage ??
               'Nothing yet. New tests, lessons and quizzes for your course '
                   'will show up here.',
         ),
@@ -118,22 +121,29 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         toolbarHeight: 72.h,
         leading: IconButton(
           onPressed: () => Navigator.maybePop(context),
-          icon: Icon(Icons.chevron_left_rounded,
-              size: 30.sp, color: Colors.black),
+          icon: Icon(
+            Icons.chevron_left_rounded,
+            size: 30.sp,
+            color: Colors.black,
+          ),
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Notifications',
-                style: TextStyle(
-                    fontSize: 19.sp,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.black87)),
+            Text(
+              'Notifications',
+              style: TextStyle(
+                fontSize: 19.sp,
+                fontWeight: FontWeight.w800,
+                color: Colors.black87,
+              ),
+            ),
             SizedBox(height: 2.h),
-            Text('Check your notifications',
-                style:
-                    TextStyle(fontSize: 12.5.sp, color: Colors.grey.shade600)),
+            Text(
+              'Check your notifications',
+              style: TextStyle(fontSize: 12.5.sp, color: Colors.grey.shade600),
+            ),
           ],
         ),
       ),
@@ -163,8 +173,10 @@ class _LoadMoreState extends State<_LoadMore> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      Padding(padding: EdgeInsets.symmetric(vertical: 16.h), child: const AppLoading());
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.symmetric(vertical: 16.h),
+    child: const AppLoading(),
+  );
 }
 
 class _NotificationCard extends StatelessWidget {
@@ -205,8 +217,8 @@ class _NotificationCard extends StatelessWidget {
                     ? Colors.grey.shade500
                     // Amber for the one row with a deadline on it.
                     : item.type == 'subscription_expiring'
-                        ? const Color(0xFF8A5B18)
-                        : AppColor.buttoncolor,
+                    ? const Color(0xFF8A5B18)
+                    : AppColor.buttoncolor,
               ),
             ),
             SizedBox(width: 14.w),
@@ -234,7 +246,9 @@ class _NotificationCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 13.sp,
                         height: 1.4,
-                        color: read ? Colors.grey.shade500 : Colors.grey.shade700,
+                        color: read
+                            ? Colors.grey.shade500
+                            : Colors.grey.shade700,
                       ),
                     ),
                   ],
@@ -284,7 +298,11 @@ class _NotificationsSkeleton extends StatelessWidget {
           child: Row(
             children: [
               WaveBar(
-                  width: 46.w, height: 46.w, radius: 23.w, lift: lift(index)),
+                width: 46.w,
+                height: 46.w,
+                radius: 23.w,
+                lift: lift(index),
+              ),
               SizedBox(width: 14.w),
               Expanded(
                 child: Column(
@@ -311,32 +329,35 @@ class _Message extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 36.w),
-          child: Text(
-            text,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-                fontSize: 13.sp, height: 1.5, color: Colors.grey.shade600),
-          ),
+    child: Padding(
+      padding: EdgeInsets.symmetric(horizontal: 36.w),
+      child: Text(
+        text,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: 13.sp,
+          height: 1.5,
+          color: Colors.grey.shade600,
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// What a row looks like, by type. An unknown type still draws: types are
 /// added on the server without an app release.
 IconData iconFor(String type) => switch (type) {
-      'new_course' => Icons.auto_stories_rounded,
-      'course_join' => Icons.celebration_rounded,
-      'new_test' => Icons.description_outlined,
-      'new_quiz' => Icons.help_outline_rounded,
-      'new_lesson' => Icons.play_circle_outline_rounded,
-      'new_rapid_recall' => Icons.style_outlined,
-      'new_questions' => Icons.quiz_outlined,
-      'admin_message' => Icons.campaign_outlined,
-      'subscription_expiring' => Icons.schedule_rounded,
-      _ => Icons.notifications_none_rounded,
-    };
+  'new_course' => Icons.auto_stories_rounded,
+  'course_join' => Icons.celebration_rounded,
+  'new_test' => Icons.description_outlined,
+  'new_quiz' => Icons.help_outline_rounded,
+  'new_lesson' => Icons.play_circle_outline_rounded,
+  'new_rapid_recall' => Icons.style_outlined,
+  'new_questions' => Icons.quiz_outlined,
+  'admin_message' => Icons.campaign_outlined,
+  'subscription_expiring' => Icons.schedule_rounded,
+  _ => Icons.notifications_none_rounded,
+};
 
 /// Where a notification leads.
 enum NotificationAction {
@@ -367,27 +388,43 @@ class NotificationTarget {
 /// Read from the row's own data map — every value a string, ids included,
 /// because FCM refuses a message with a number in it.
 NotificationTarget targetOf(NotificationItem item) => switch (item.type) {
-      'new_course' => const NotificationTarget(NotificationAction.courseList),
-      'course_join' => NotificationTarget(
-          NotificationAction.selectedCourse, item.idFrom('courseId')),
-      'new_test' =>
-        NotificationTarget(NotificationAction.tests, item.idFrom('testId')),
-      'new_lesson' =>
-        NotificationTarget(NotificationAction.lesson, item.idFrom('lessonId')),
-      'new_quiz' =>
-        NotificationTarget(NotificationAction.quiz, item.idFrom('lessonId')),
-      'new_rapid_recall' => NotificationTarget(
-          NotificationAction.rapidRecall, item.idFrom('rapidRecallId')),
-      'new_questions' => NotificationTarget(
-          NotificationAction.questionBank, item.idFrom('subjectId')),
-      'subscription_expiring' => NotificationTarget(
-          NotificationAction.subscription, item.idFrom('courseId')),
-      _ => const NotificationTarget(NotificationAction.none),
-    };
+  'new_course' => const NotificationTarget(NotificationAction.courseList),
+  'course_join' => NotificationTarget(
+    NotificationAction.selectedCourse,
+    item.idFrom('courseId'),
+  ),
+  'new_test' => NotificationTarget(
+    NotificationAction.tests,
+    item.idFrom('testId'),
+  ),
+  'new_lesson' => NotificationTarget(
+    NotificationAction.lesson,
+    item.idFrom('lessonId'),
+  ),
+  'new_quiz' => NotificationTarget(
+    NotificationAction.quiz,
+    item.idFrom('lessonId'),
+  ),
+  'new_rapid_recall' => NotificationTarget(
+    NotificationAction.rapidRecall,
+    item.idFrom('rapidRecallId'),
+  ),
+  'new_questions' => NotificationTarget(
+    NotificationAction.questionBank,
+    item.idFrom('subjectId'),
+  ),
+  'subscription_expiring' => NotificationTarget(
+    NotificationAction.subscription,
+    item.idFrom('courseId'),
+  ),
+  _ => const NotificationTarget(NotificationAction.none),
+};
 
 /// Opens what a row names.
 Future<void> openNotification(
-    BuildContext context, NotificationItem item) async {
+  BuildContext context,
+  NotificationItem item,
+) async {
   final target = targetOf(item);
 
   switch (target.action) {
@@ -398,8 +435,11 @@ Future<void> openNotification(
       // The app shows one course at a time — the selected one, which is home.
       // A notification about another course opens the picker rather than
       // switching what the whole app shows without asking.
-      final selected =
-          context.read<SelectionContentProvider>().content?.course?.id;
+      final selected = context
+          .read<SelectionContentProvider>()
+          .content
+          ?.course
+          ?.id;
       if (target.id != null && target.id == selected) {
         Navigator.of(context).popUntil((route) => route.isFirst);
       } else {
@@ -448,18 +488,18 @@ Future<void> openNotification(
       // reminder left unread for three days would otherwise still say three
       // days. The row's own number is the fallback for a plan not loaded yet.
       final live = context.read<PlanAccessProvider>().daysLeftOnPlan;
-      await showRenewPlanDialog(context,
-          daysLeft: live ?? item.idFrom('daysLeft'));
+      await showRenewPlanDialog(
+        context,
+        daysLeft: live ?? item.idFrom('daysLeft'),
+      );
 
     case NotificationAction.none:
       break; // An announcement: it has been read by being on screen.
   }
 }
 
-void _push(BuildContext context, Widget screen) => Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => screen),
-    );
+void _push(BuildContext context, Widget screen) =>
+    Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
 
 /// The lesson with this id in the course tree the app already holds. Null
 /// when it is not in the student's course — locked, moved, or unpublished.

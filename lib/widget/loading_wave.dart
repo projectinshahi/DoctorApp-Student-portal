@@ -11,7 +11,7 @@
 // controllers per bar drift out of step and cost a ticker each.
 import 'package:flutter/material.dart';
 
-import '../core/theam /app_color.dart';
+import '../core/theam/app_color.dart';
 
 class LoadingWave extends StatefulWidget {
   /// How many steps the wave has. Pass the number of bars being drawn so the
@@ -21,7 +21,7 @@ class LoadingWave extends StatefulWidget {
   /// Builds the skeleton. `lift(i)` is 0 at rest and 1 at the peak of the
   /// wave for step `i` — feed it to [WaveBar].
   final Widget Function(BuildContext context, double Function(int) lift)
-      builder;
+  builder;
 
   /// One full pass of the wave.
   ///
@@ -69,9 +69,9 @@ class _LoadingWaveState extends State<LoadingWave>
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-        animation: _controller,
-        builder: (context, _) => widget.builder(context, _lift),
-      );
+    animation: _controller,
+    builder: (context, _) => widget.builder(context, _lift),
+  );
 }
 
 /// One block of a skeleton, brightening as the wave passes through it.

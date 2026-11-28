@@ -9,7 +9,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../core/theam /app_color.dart';
+import '../core/theam/app_color.dart';
 import '../view/Authendication/login/login_screen.dart';
 
 Future<void> showSignInRequired(BuildContext context, {String? what}) async {
@@ -19,33 +19,44 @@ Future<void> showSignInRequired(BuildContext context, {String? what}) async {
       backgroundColor: const Color(0xFFEDF6D8),
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22.r)),
-      icon: Icon(Icons.person_outline_rounded,
-          size: 30.sp, color: AppColor.buttoncolor),
+      icon: Icon(
+        Icons.person_outline_rounded,
+        size: 30.sp,
+        color: AppColor.buttoncolor,
+      ),
       title: Text(
         'Sign in to continue',
         textAlign: TextAlign.center,
         style: TextStyle(
-            fontSize: 17.sp, fontWeight: FontWeight.w800, color: Colors.black87),
+          fontSize: 17.sp,
+          fontWeight: FontWeight.w800,
+          color: Colors.black87,
+        ),
       ),
       content: Text(
         what == null
             ? 'You are looking at a sample. Sign in to open your own course, '
-                'with your lessons, tests and progress.'
+                  'with your lessons, tests and progress.'
             : 'Sign in to $what. What you are seeing now is a sample of the '
-                'app.',
+                  'app.',
         textAlign: TextAlign.center,
         style: TextStyle(
-            fontSize: 13.sp,
-            height: 1.5,
-            color: Colors.black.withValues(alpha: 0.72)),
+          fontSize: 13.sp,
+          height: 1.5,
+          color: Colors.black.withValues(alpha: 0.72),
+        ),
       ),
       actionsAlignment: MainAxisAlignment.center,
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dialogContext, false),
-          child: Text('Keep looking',
-              style: TextStyle(
-                  fontSize: 13.sp, color: Colors.black.withValues(alpha: 0.6))),
+          child: Text(
+            'Keep looking',
+            style: TextStyle(
+              fontSize: 13.sp,
+              color: Colors.black.withValues(alpha: 0.6),
+            ),
+          ),
         ),
         ElevatedButton(
           onPressed: () => Navigator.pop(dialogContext, true),
@@ -55,10 +66,13 @@ Future<void> showSignInRequired(BuildContext context, {String? what}) async {
             elevation: 0,
             padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 12.h),
             shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(22.r)),
+              borderRadius: BorderRadius.circular(22.r),
+            ),
           ),
-          child: Text('Sign in',
-              style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700)),
+          child: Text(
+            'Sign in',
+            style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700),
+          ),
         ),
       ],
     ),

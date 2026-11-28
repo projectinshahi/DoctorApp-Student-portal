@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/constant/app_size.dart';
-import '../../../core/theam /app_color.dart';
+import '../../../core/theam/app_color.dart';
 import '../../../repository/google_sign_in_provider.dart';
 import '../../../repository/refresh_api_provider.dart';
 import '../../../widget/app_loading_screen.dart';
@@ -80,9 +80,9 @@ class _OtpScreenState extends State<OtpScreen> {
     _codeController.clear();
     setState(() => _error = null);
     _startTimer();
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('A new code is on its way.')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('A new code is on its way.')));
   }
 
   Future<void> _verify() async {
@@ -123,7 +123,8 @@ class _OtpScreenState extends State<OtpScreen> {
       // this screen is where they do it.
       setState(() {
         _verifying = false;
-        _error = viewModel.refusal?.message ??
+        _error =
+            viewModel.refusal?.message ??
             viewModel.errorMessage ??
             'Could not verify the code. Please try again.';
       });
@@ -167,7 +168,9 @@ class _OtpScreenState extends State<OtpScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    widget.isLogin ? 'Enter your login code' : 'Verify your email',
+                    widget.isLogin
+                        ? 'Enter your login code'
+                        : 'Verify your email',
                     style: TextStyle(
                       fontSize: 24.sp,
                       fontWeight: FontWeight.w600,
@@ -184,21 +187,26 @@ class _OtpScreenState extends State<OtpScreen> {
                         TextSpan(
                           text: widget.email,
                           style: TextStyle(
-                              fontWeight: widget.isLogin
-                                  ? FontWeight.w600
-                                  : FontWeight.normal),
+                            fontWeight: widget.isLogin
+                                ? FontWeight.w600
+                                : FontWeight.normal,
+                          ),
                         ),
                       ],
                     ),
-                    style: TextStyle(fontSize: 15.sp, color: AppColor.Textcolor),
+                    style: TextStyle(
+                      fontSize: 15.sp,
+                      color: AppColor.Textcolor,
+                    ),
                   ),
                   if (widget.isLogin)
                     TextButton(
                       onPressed: () => Navigator.pop(context),
                       style: TextButton.styleFrom(
-                          padding: EdgeInsets.zero,
-                          minimumSize: Size(0, 36.h),
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+                        padding: EdgeInsets.zero,
+                        minimumSize: Size(0, 36.h),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
                       child: Text(
                         'Not you? Change email',
                         style: TextStyle(
@@ -217,7 +225,9 @@ class _OtpScreenState extends State<OtpScreen> {
                       borderRadius: BorderRadius.circular(12.r),
                       color: AppColor.Screenbackground,
                       border: Border.all(
-                        color: _error == null ? Colors.grey : Colors.red.shade400,
+                        color: _error == null
+                            ? Colors.grey
+                            : Colors.red.shade400,
                         width: 1,
                       ),
                     ),
@@ -255,7 +265,10 @@ class _OtpScreenState extends State<OtpScreen> {
                     SizedBox(height: 8.h),
                     Text(
                       _error!,
-                      style: TextStyle(fontSize: 14.sp, color: Colors.red.shade700),
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        color: Colors.red.shade700,
+                      ),
                     ),
                   ],
 

@@ -1,5 +1,5 @@
 import '../../../widget/app_logo.dart';
-import 'package:dr_app/core/theam%20/app_color.dart';
+import 'package:dr_app/core/theam/app_color.dart';
 import 'package:dr_app/view/Authendication/login/Sign_in_screen.dart';
 import 'package:dr_app/view/Authendication/login/sign-up_screen.dart';
 import 'package:flutter/material.dart';
@@ -23,27 +23,23 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 
-
-
     return Scaffold(
       backgroundColor: AppColor.Screenbackground,
       body: SafeArea(
         child: Padding(
-          padding:  EdgeInsets.symmetric(
+          padding: EdgeInsets.symmetric(
             horizontal: AppSize.screenHorizontal.w,
             vertical: AppSize.screenVertical.h,
           ),
           child: Column(
             children: [
-
               SizedBox(height: size.height * .20),
 
               Container(
-               // width: 234.w,
+                // width: 234.w,
                 //color: Colors.yellow,
                 child: Column(
                   children: [
-
                     AppLogo(size: 150.w),
 
                     SizedBox(height: 20.h),
@@ -53,8 +49,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         fontSize: 31.sp,
                         fontWeight: FontWeight.w400,
                       ),
-                    )
-
+                    ),
                   ],
                 ),
               ),
@@ -78,31 +73,39 @@ class _LoginScreenState extends State<LoginScreen> {
                           width: double.infinity,
                           margin: EdgeInsets.only(bottom: 14.h),
                           padding: EdgeInsets.symmetric(
-                              horizontal: 14.w, vertical: 12.h),
+                            horizontal: 14.w,
+                            vertical: 12.h,
+                          ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE8A33D)
-                                .withValues(alpha: 0.12),
+                            color: const Color(
+                              0xFFE8A33D,
+                            ).withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(12.r),
                             border: Border.all(
-                                color: const Color(0xFFE8A33D)
-                                    .withValues(alpha: 0.35)),
+                              color: const Color(
+                                0xFFE8A33D,
+                              ).withValues(alpha: 0.35),
+                            ),
                           ),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Icon(Icons.info_outline_rounded,
-                                  size: 16.sp,
-                                  color: const Color(0xFF8A5B18)),
+                              Icon(
+                                Icons.info_outline_rounded,
+                                size: 16.sp,
+                                color: const Color(0xFF8A5B18),
+                              ),
                               SizedBox(width: 9.w),
                               Expanded(
                                 child: Text(
                                   // The server's wording, unchanged.
                                   message,
                                   style: TextStyle(
-                                      fontSize: 12.sp,
-                                      height: 1.4,
-                                      fontWeight: FontWeight.w600,
-                                      color: const Color(0xFF8A5B18)),
+                                    fontSize: 12.sp,
+                                    height: 1.4,
+                                    fontWeight: FontWeight.w600,
+                                    color: const Color(0xFF8A5B18),
+                                  ),
                                 ),
                               ),
                             ],
@@ -133,7 +136,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         },
                         child: Text(
                           "Sign up with E.mail",
-                          style: TextStyle(fontSize: 16.sp, color: AppColor.Buttontextcolor),
+                          style: TextStyle(
+                            fontSize: 16.sp,
+                            color: AppColor.Buttontextcolor,
+                          ),
                         ),
                       ),
                     ),
@@ -160,7 +166,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         },
                         child: Text(
                           "Already have an account? Log in",
-                          style: TextStyle(fontSize: 16.sp, color: AppColor.Buttontextcolor),
+                          style: TextStyle(
+                            fontSize: 16.sp,
+                            color: AppColor.Buttontextcolor,
+                          ),
                         ),
                       ),
                     ),
@@ -182,7 +191,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
               SizedBox(height: 15.h),
             ],
-          )
+          ),
         ),
       ),
     );

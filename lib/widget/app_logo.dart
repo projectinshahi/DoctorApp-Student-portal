@@ -8,7 +8,7 @@
 // fallback written again.
 import 'package:flutter/material.dart';
 
-import '../core/theam /app_color.dart';
+import '../core/theam/app_color.dart';
 
 class AppLogo extends StatelessWidget {
   /// Width and height. The badge is round, so this is its diameter.
@@ -37,8 +37,11 @@ class AppLogo extends StatelessWidget {
           // developer sees.
           errorBuilder: (context, _, __) => Container(
             color: AppColor.buttoncolor,
-            child: Icon(Icons.menu_book_rounded,
-                size: size * 0.42, color: Colors.white),
+            child: Icon(
+              Icons.menu_book_rounded,
+              size: size * 0.42,
+              color: Colors.white,
+            ),
           ),
         ),
       ),

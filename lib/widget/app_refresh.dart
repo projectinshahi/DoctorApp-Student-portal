@@ -9,7 +9,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../core/theam /app_color.dart';
+import '../core/theam/app_color.dart';
 
 class AppRefresh extends StatelessWidget {
   final Future<void> Function() onRefresh;
@@ -22,15 +22,17 @@ class AppRefresh extends StatelessWidget {
   final bool _fill;
 
   const AppRefresh({super.key, required this.onRefresh, required this.child})
-      : _fill = false;
+    : _fill = false;
 
   /// For a child that does not scroll at all — an empty shelf, an error.
   ///
   /// Those are the screens a pull cannot otherwise reach, and the ones a
   /// student is most likely to try it on.
-  const AppRefresh.fill(
-      {super.key, required this.onRefresh, required this.child})
-      : _fill = true;
+  const AppRefresh.fill({
+    super.key,
+    required this.onRefresh,
+    required this.child,
+  }) : _fill = true;
 
   @override
   Widget build(BuildContext context) {
@@ -46,8 +48,7 @@ class AppRefresh extends StatelessWidget {
               builder: (context, constraints) => SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 child: ConstrainedBox(
-                  constraints:
-                      BoxConstraints(minHeight: constraints.maxHeight),
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: child,
                 ),
               ),

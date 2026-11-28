@@ -1,5 +1,3 @@
-
-
 import 'dart:io';
 import 'package:flutter/material.dart';
 
@@ -21,13 +19,12 @@ import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/constant/app_size.dart';
-import '../../../core/theam /app_color.dart';
+import '../../../core/theam/app_color.dart';
 import '../../../repository/profile_provider.dart';
 import '../../../repository/refresh_api_provider.dart';
 import '../../../widget/app_loading.dart';
 import '../Qbank/bookmarks_screen.dart';
 import '../../../core/utils/refresh_on_visible.dart';
-
 
 const Color _kDanger = Color(0xFFD65745);
 
@@ -38,7 +35,8 @@ class ProfileScreen extends StatefulWidget {
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<ProfileScreen> {
+class _ProfileScreenState extends State<ProfileScreen>
+    with RefreshOnVisible<ProfileScreen> {
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
   bool _fieldsInitialized = false;
@@ -113,9 +111,10 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
               title: Text(
                 "Edit profile",
                 style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 17.sp,
-                    color: AppColor.Textcolor),
+                  fontWeight: FontWeight.w700,
+                  fontSize: 17.sp,
+                  color: AppColor.Textcolor,
+                ),
               ),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -127,27 +126,36 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
                     Container(
                       width: double.infinity,
                       padding: EdgeInsets.symmetric(
-                          horizontal: 12.w, vertical: 10.h),
+                        horizontal: 12.w,
+                        vertical: 10.h,
+                      ),
                       decoration: BoxDecoration(
                         color: const Color(0xFFD65745).withValues(alpha: 0.10),
                         borderRadius: BorderRadius.circular(10.r),
                         border: Border.all(
-                            color: const Color(0xFFD65745).withValues(alpha: 0.35)),
+                          color: const Color(
+                            0xFFD65745,
+                          ).withValues(alpha: 0.35),
+                        ),
                       ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(Icons.error_outline_rounded,
-                              size: 15.sp, color: const Color(0xFFB03A2B)),
+                          Icon(
+                            Icons.error_outline_rounded,
+                            size: 15.sp,
+                            color: const Color(0xFFB03A2B),
+                          ),
                           SizedBox(width: 8.w),
                           Expanded(
                             child: Text(
                               provider.errorMessage!,
                               style: TextStyle(
-                                  color: const Color(0xFFB03A2B),
-                                  fontSize: 12.sp,
-                                  height: 1.35,
-                                  fontWeight: FontWeight.w600),
+                                color: const Color(0xFFB03A2B),
+                                fontSize: 12.sp,
+                                height: 1.35,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ],
@@ -189,42 +197,48 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
                   onPressed: provider.isSaving
                       ? null
                       : () => Navigator.pop(dialogContext),
-                  child: Text("Cancel",
-                      style: TextStyle(
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.grey.shade700)),
+                  child: Text(
+                    "Cancel",
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.grey.shade700,
+                    ),
+                  ),
                 ),
                 ElevatedButton(
                   onPressed: provider.isSaving
                       ? null
                       : () async {
-                    final success = await provider.saveProfile(
-                      name: _nameController.text.trim(),
-                      phone: _phoneController.text.trim(),
-                    );
-                    setDialogState(() {}); // reflect isSaving/errorMessage changes
-                    if (success && dialogContext.mounted) {
-                      Navigator.pop(dialogContext);
-                    }
-                  },
+                          final success = await provider.saveProfile(
+                            name: _nameController.text.trim(),
+                            phone: _phoneController.text.trim(),
+                          );
+                          setDialogState(
+                            () {},
+                          ); // reflect isSaving/errorMessage changes
+                          if (success && dialogContext.mounted) {
+                            Navigator.pop(dialogContext);
+                          }
+                        },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColor.buttoncolor,
                     foregroundColor: AppColor.Buttontextcolor,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(22.r)),
+                      borderRadius: BorderRadius.circular(22.r),
+                    ),
                     padding: EdgeInsets.symmetric(horizontal: 22.w),
                   ),
                   child: provider.isSaving
                       ? SizedBox(
-                    width: 16.w,
-                    height: 16.w,
-                    child: const CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
-                  )
+                          width: 16.w,
+                          height: 16.w,
+                          child: const CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
                       : const Text("Save"),
                 ),
               ],
@@ -281,19 +295,26 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
         backgroundColor: AppColor.Screenbackground,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16.r)),
+          borderRadius: BorderRadius.circular(16.r),
+        ),
         icon: Icon(Icons.logout_rounded, size: 30.sp, color: _kDanger),
-        title: Text("Log out?",
-            textAlign: TextAlign.center,
-            style: TextStyle(
-                fontSize: 17.sp,
-                fontWeight: FontWeight.w800,
-                color: AppColor.Textcolor)),
+        title: Text(
+          "Log out?",
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 17.sp,
+            fontWeight: FontWeight.w800,
+            color: AppColor.Textcolor,
+          ),
+        ),
         content: Text(
           "You'll need to sign in again to reach your course.",
           textAlign: TextAlign.center,
           style: TextStyle(
-              fontSize: 13.sp, height: 1.45, color: Colors.grey.shade700),
+            fontSize: 13.sp,
+            height: 1.45,
+            color: Colors.grey.shade700,
+          ),
         ),
         actionsAlignment: MainAxisAlignment.center,
         actions: [
@@ -307,22 +328,27 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
                 foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(26.r)),
+                  borderRadius: BorderRadius.circular(26.r),
+                ),
               ),
-              child: Text("Log out",
-                  style:
-                      TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700)),
+              child: Text(
+                "Log out",
+                style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700),
+              ),
             ),
           ),
           SizedBox(
             width: double.infinity,
             child: TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
-              child: Text("Stay signed in",
-                  style: TextStyle(
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.grey.shade700)),
+              child: Text(
+                "Stay signed in",
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.grey.shade700,
+                ),
+              ),
             ),
           ),
         ],
@@ -374,7 +400,7 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
             return AppRefresh(
               onRefresh: onRefresh,
               child: SingleChildScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
+                physics: const AlwaysScrollableScrollPhysics(),
                 padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 24.h),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -408,7 +434,10 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
                     // ── Avatar + name + email card ──
                     Container(
                       width: double.infinity,
-                      padding: EdgeInsets.symmetric(vertical: 28.h, horizontal: 16.w),
+                      padding: EdgeInsets.symmetric(
+                        vertical: 28.h,
+                        horizontal: 16.w,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColor.buttoncolor,
                         borderRadius: BorderRadius.circular(20.r),
@@ -419,11 +448,13 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
                             children: [
                               GestureDetector(
                                 onTap: DemoMode.active
-                                    ? () => showSignInRequired(context,
-                                        what: 'add your photo')
+                                    ? () => showSignInRequired(
+                                        context,
+                                        what: 'add your photo',
+                                      )
                                     : provider.isUploadingPhoto
-                                        ? null
-                                        : () => _pickAndUploadPhoto(provider),
+                                    ? null
+                                    : () => _pickAndUploadPhoto(provider),
                                 child: CircleAvatar(
                                   radius: 48.r,
                                   backgroundColor: Colors.white,
@@ -432,16 +463,16 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
                                       : null,
                                   child: profile.avatarUrl == null
                                       ? Text(
-                                    (profile.name?.isNotEmpty == true
-                                        ? profile.name![0]
-                                        : "S")
-                                        .toUpperCase(),
-                                    style: TextStyle(
-                                      fontSize: 30.sp,
-                                      fontWeight: FontWeight.w700,
-                                      color: AppColor.Buttontextcolor,
-                                    ),
-                                  )
+                                          (profile.name?.isNotEmpty == true
+                                                  ? profile.name![0]
+                                                  : "S")
+                                              .toUpperCase(),
+                                          style: TextStyle(
+                                            fontSize: 30.sp,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColor.Buttontextcolor,
+                                          ),
+                                        )
                                       : null,
                                 ),
                               ),
@@ -461,13 +492,18 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
                                     ),
                                     child: provider.isUploadingPhoto
                                         ? Padding(
-                                      padding: EdgeInsets.all(5.w),
-                                      child: const CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: Colors.white,
-                                      ),
-                                    )
-                                        : Icon(Icons.edit, size: 13.sp, color: Colors.white),
+                                            padding: EdgeInsets.all(5.w),
+                                            child:
+                                                const CircularProgressIndicator(
+                                                  strokeWidth: 2,
+                                                  color: Colors.white,
+                                                ),
+                                          )
+                                        : Icon(
+                                            Icons.edit,
+                                            size: 13.sp,
+                                            color: Colors.white,
+                                          ),
                                   ),
                                 ),
                               ),
@@ -478,7 +514,10 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
                             SizedBox(height: 8.h),
                             Text(
                               provider.photoUploadError!,
-                              style: TextStyle(color: Colors.red, fontSize: 11.sp),
+                              style: TextStyle(
+                                color: Colors.red,
+                                fontSize: 11.sp,
+                              ),
                               textAlign: TextAlign.center,
                             ),
                             TextButton(
@@ -509,8 +548,10 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
                               SizedBox(width: 6.w),
                               GestureDetector(
                                 onTap: () => DemoMode.active
-                                    ? showSignInRequired(context,
-                                        what: 'edit your details')
+                                    ? showSignInRequired(
+                                        context,
+                                        what: 'edit your details',
+                                      )
                                     : _openEditProfileDialog(provider),
                                 child: Icon(
                                   Icons.edit_outlined,
@@ -532,7 +573,8 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
                             ),
                           ),
 
-                          if (profile.phone != null && profile.phone!.isNotEmpty) ...[
+                          if (profile.phone != null &&
+                              profile.phone!.isNotEmpty) ...[
                             SizedBox(height: 2.h),
                             Text(
                               profile.phone!,
@@ -572,9 +614,9 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
                           Text(
                             profile.selectedCourse != null
                                 ? (profile.selectedCourseType != null
-                                ? "Currently: ${profile.selectedCourse!.title}"
-                                " — ${profile.selectedCourseType!.title}"
-                                : "Currently: ${profile.selectedCourse!.title}")
+                                      ? "Currently: ${profile.selectedCourse!.title}"
+                                            " — ${profile.selectedCourseType!.title}"
+                                      : "Currently: ${profile.selectedCourse!.title}")
                                 : "No exam selected yet",
                             style: TextStyle(
                               fontSize: 13.sp,
@@ -584,22 +626,29 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
                           ),
                           SizedBox(height: 14.h),
                           Divider(
-                              height: 1,
-                              color: AppColor.Buttontextcolor.withValues(alpha: 0.25)),
+                            height: 1,
+                            color: AppColor.Buttontextcolor.withValues(
+                              alpha: 0.25,
+                            ),
+                          ),
                           SizedBox(height: 6.h),
                           InkWell(
                             onTap: () => DemoMode.active
-                                ? showSignInRequired(context,
-                                    what: 'choose your course')
+                                ? showSignInRequired(
+                                    context,
+                                    what: 'choose your course',
+                                  )
                                 : _changeCourse(context),
                             borderRadius: BorderRadius.circular(10.r),
                             child: Padding(
                               padding: EdgeInsets.symmetric(vertical: 8.h),
                               child: Row(
                                 children: [
-                                  Icon(Icons.swap_horiz_rounded,
-                                      size: 18.sp,
-                                      color: AppColor.Buttontextcolor),
+                                  Icon(
+                                    Icons.swap_horiz_rounded,
+                                    size: 18.sp,
+                                    color: AppColor.Buttontextcolor,
+                                  ),
                                   SizedBox(width: 8.w),
                                   Text(
                                     profile.selectedCourse == null
@@ -612,9 +661,11 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
                                     ),
                                   ),
                                   const Spacer(),
-                                  Icon(Icons.chevron_right_rounded,
-                                      size: 20.sp,
-                                      color: AppColor.Buttontextcolor),
+                                  Icon(
+                                    Icons.chevron_right_rounded,
+                                    size: 20.sp,
+                                    color: AppColor.Buttontextcolor,
+                                  ),
                                 ],
                               ),
                             ),
@@ -636,49 +687,76 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
                           _ProfileMenuItem(
                             label: "Bookmarks",
                             onTap: () => DemoMode.active
-                                ? showSignInRequired(context,
-                                    what: 'keep your bookmarks')
+                                ? showSignInRequired(
+                                    context,
+                                    what: 'keep your bookmarks',
+                                  )
                                 : Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                        builder: (_) => const BookmarksScreen()),
+                                      builder: (_) => const BookmarksScreen(),
+                                    ),
                                   ),
                           ),
                           _menuDivider(),
                           _ProfileMenuItem(
                             label: "Learn more",
-                            onTap: () => Navigator.push(context,
-                                MaterialPageRoute(builder: (_) => const LearnMoreScreen())),
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const LearnMoreScreen(),
+                              ),
+                            ),
                           ),
                           _menuDivider(),
                           _ProfileMenuItem(
                             label: "FAQ",
-                            onTap: () => Navigator.push(context,
-                                MaterialPageRoute(builder: (_) => const FaqScreen())),
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const FaqScreen(),
+                              ),
+                            ),
                           ),
                           _menuDivider(),
                           _ProfileMenuItem(
                             label: "Contact us",
-                            onTap: () => Navigator.push(context,
-                                MaterialPageRoute(builder: (_) => const ContactUsScreen())),
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const ContactUsScreen(),
+                              ),
+                            ),
                           ),
                           _menuDivider(),
                           _ProfileMenuItem(
                             label: "Settings",
-                            onTap: () => Navigator.push(context,
-                                MaterialPageRoute(builder: (_) => const SettingsScreen())),
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const SettingsScreen(),
+                              ),
+                            ),
                           ),
                           _menuDivider(),
                           _ProfileMenuItem(
                             label: "Terms & Conditions",
-                            onTap: () => Navigator.push(context,
-                                MaterialPageRoute(builder: (_) => const TermsScreen())),
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const TermsScreen(),
+                              ),
+                            ),
                           ),
                           _menuDivider(),
                           _ProfileMenuItem(
                             label: "Privacy Policy",
-                            onTap: () => Navigator.push(context,
-                                MaterialPageRoute(builder: (_) => const PrivacyPolicyScreen())),
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const PrivacyPolicyScreen(),
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -707,47 +785,54 @@ class _ProfileScreenState extends State<ProfileScreen> with RefreshOnVisible<Pro
                           child: Text(
                             "Sign in",
                             style: TextStyle(
-                                fontSize: 16.sp, fontWeight: FontWeight.w600),
+                              fontSize: 16.sp,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       )
                     else
-                    Consumer<AuthProvider>(
-                      builder: (context, auth, _) {
-                        return SizedBox(
-                          width: double.infinity,
-                          child: ElevatedButton(
-                            onPressed: auth.isLoggingOut ? null : () => _handleLogout(context),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColor.buttoncolor,
-                              foregroundColor: Colors.grey.shade600,
-                              elevation: 0,
-                              padding: EdgeInsets.symmetric(vertical: 16.h),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(28.r),
+                      Consumer<AuthProvider>(
+                        builder: (context, auth, _) {
+                          return SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton(
+                              onPressed: auth.isLoggingOut
+                                  ? null
+                                  : () => _handleLogout(context),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColor.buttoncolor,
+                                foregroundColor: Colors.grey.shade600,
+                                elevation: 0,
+                                padding: EdgeInsets.symmetric(vertical: 16.h),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(28.r),
+                                ),
                               ),
+                              child: auth.isLoggingOut
+                                  ? SizedBox(
+                                      width: 20.w,
+                                      height: 20.w,
+                                      child: const CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        valueColor:
+                                            AlwaysStoppedAnimation<Color>(
+                                              Colors.grey,
+                                            ),
+                                      ),
+                                    )
+                                  : Text(
+                                      "Log out",
+                                      style: TextStyle(
+                                        fontSize: 16.sp,
+                                        fontWeight: FontWeight.w400,
+                                        color: AppColor.Buttontextcolor,
+                                      ),
+                                    ),
                             ),
-                            child: auth.isLoggingOut
-                                ? SizedBox(
-                              width: 20.w,
-                              height: 20.w,
-                              child: const CircularProgressIndicator(
-                                strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(Colors.grey),
-                              ),
-                            )
-                                : Text(
-                              "Log out",
-                              style: TextStyle(
-                                fontSize: 16.sp,
-                                fontWeight: FontWeight.w400,
-                                color: AppColor.Buttontextcolor,
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
+                          );
+                        },
+                      ),
                   ],
                 ),
               ),
@@ -789,12 +874,14 @@ class _ProfileMenuItem extends StatelessWidget {
                 color: AppColor.Buttontextcolor,
               ),
             ),
-            Icon(Icons.chevron_right_rounded, size: 20.sp, color: AppColor.Buttontextcolor),
+            Icon(
+              Icons.chevron_right_rounded,
+              size: 20.sp,
+              color: AppColor.Buttontextcolor,
+            ),
           ],
         ),
       ),
     );
   }
 }
-
-

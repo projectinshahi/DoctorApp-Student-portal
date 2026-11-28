@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-
 import '../../../services/Auth_services.dart' show LoginRefusedException;
 import '../../../widget/app_loading_screen.dart';
 import 'Sign_in_screen.dart';
@@ -11,7 +10,7 @@ import '../../../widget/login_refused_dialog.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:dr_app/core/constant/app_size.dart';
-import '../../../core/theam /app_color.dart';
+import '../../../core/theam/app_color.dart';
 import '../../../repository/google_sign_in_provider.dart';
 import 'otp_screen.dart';
 
@@ -37,8 +36,9 @@ class _SignupScreenState extends State<SignupScreen> {
     super.dispose();
   }
 
-  void _say(String message) => ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(message)));
+  void _say(String message) => ScaffoldMessenger.of(
+    context,
+  ).showSnackBar(SnackBar(content: Text(message)));
 
   /// Creates the account, then asks for the code the server just emailed.
   Future<void> _register() async {
@@ -101,8 +101,6 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 
-
-
   /// Shared by the Google and Apple buttons: the server's reply, and so
   /// everything after it, is the same for both.
   Future<void> _signIn(
@@ -146,9 +144,7 @@ class _SignupScreenState extends State<SignupScreen> {
       // showing the login screen until some later
       // rebuild — the flicker between signing in and
       // landing on home.
-      await context
-          .read<AuthProvider>()
-          .adoptSession(result);
+      await context.read<AuthProvider>().adoptSession(result);
 
       if (!mounted) return;
       // Left spinning until now on purpose:
@@ -170,20 +166,15 @@ class _SignupScreenState extends State<SignupScreen> {
       // and they cannot try again.
       setState(() => _isSigningIn = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            viewModel.errorMessage ?? 'Sign-in failed',
-          ),
-        ),
+        SnackBar(content: Text(viewModel.errorMessage ?? 'Sign-in failed')),
       );
     }
   }
 
   @override
   Widget build(BuildContext context) {
-
-    final signingIn = _isSigningIn ||
-        context.watch<GoogleSignInIntergration>().isLoading;
+    final signingIn =
+        _isSigningIn || context.watch<GoogleSignInIntergration>().isLoading;
 
     return Stack(
       fit: StackFit.expand,
@@ -221,246 +212,278 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                   child: IntrinsicHeight(
                     child: Column(
-                children: [
-                  // A Spacer, not SizedBox(height: 400.h). A fixed spacer that
-                  // large claims 42% of the design height whatever the screen
-                  // actually is — it overflowed on short devices and left a gap
-                  // on tall ones. This takes whatever is left instead.
-                  const Spacer(),
-
-                  SizedBox(
-                    width: double.infinity,
-                    child: Column(
                       children: [
-                        Container(
+                        // A Spacer, not SizedBox(height: 400.h). A fixed spacer that
+                        // large claims 42% of the design height whatever the screen
+                        // actually is — it overflowed on short devices and left a gap
+                        // on tall ones. This takes whatever is left instead.
+                        const Spacer(),
+
+                        SizedBox(
                           width: double.infinity,
-                          height: 60.h,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12.r),
-                            color: AppColor.Screenbackground,
-                            border: Border.all(
-                              color: Colors.grey.shade300,
-                              width: 1,
-                            ),
-                          ),
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 20.w),
-                            child: TextField(
-                              controller: _emailController,
-                              keyboardType: TextInputType.emailAddress,
-                              autocorrect: false,
-                              textAlign: TextAlign.left,
-                              style: TextStyle(
-                                fontWeight: FontWeight.w300,
-                                fontSize: 16.sp,
-                                letterSpacing: 0,
-                              ),
-                              decoration: InputDecoration(
-                                hintText: "Sign up with E.mail",
-                                hintStyle: TextStyle(
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 16.sp,
-                                  letterSpacing: 0,
-                                ),
-                                border: InputBorder.none,
-                                isCollapsed: true,
-                              ),
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: AppSize.gap.h),
-                        Container(
-                          width: double.infinity,
-                          height: 60.h,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12.r),
-                            color: AppColor.Screenbackground,
-                            border: Border.all(
-                              color: Colors.grey.shade300,
-                              width: 1,
-                            ),
-                          ),
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 20.w),
-                            child: TextField(
-                              controller: _passwordController,
-                              obscureText: _obscurePassword,
-                              textAlign: TextAlign.left,
-                              style: TextStyle(
-                                fontWeight: FontWeight.w300,
-                                fontSize: 16.sp,
-                                letterSpacing: 0,
-                              ),
-                              decoration: InputDecoration(
-                                hintText: "Create a password (8+ characters)",
-                                hintStyle: TextStyle(
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 16.sp,
-                                  letterSpacing: 0,
-                                ),
-                                border: InputBorder.none,
-                                isCollapsed: true,
-                                suffixIcon: IconButton(
-                                  icon: Icon(
-                                    _obscurePassword
-                                        ? Icons.visibility_off
-                                        : Icons.visibility,
+                          child: Column(
+                            children: [
+                              Container(
+                                width: double.infinity,
+                                height: 60.h,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12.r),
+                                  color: AppColor.Screenbackground,
+                                  border: Border.all(
+                                    color: Colors.grey.shade300,
+                                    width: 1,
                                   ),
-                                  onPressed: () => setState(
-                                      () => _obscurePassword = !_obscurePassword),
                                 ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: AppSize.gap.h),
-                        GestureDetector(
-                          onTap: _registering ? null : _register,
-                          child: Container(
-                            width: double.infinity,
-                            height: 60.h,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12.r),
-                              color: AppColor.buttoncolor,
-                            ),
-                            child: Center(
-                              child: _registering
-                                  ? SizedBox(
-                                      width: 22.w,
-                                      height: 22.w,
-                                      child: const CircularProgressIndicator(
-                                        strokeWidth: 2.4,
-                                        valueColor:
-                                            AlwaysStoppedAnimation<Color>(
-                                                Colors.white),
-                                      ),
-                                    )
-                                  : Text(
-                                      "Next",
-                                      style: TextStyle(
-                                        color: AppColor.Buttontextcolor,
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: 15.h,
+                                    horizontal: 20.w,
+                                  ),
+                                  child: TextField(
+                                    controller: _emailController,
+                                    keyboardType: TextInputType.emailAddress,
+                                    autocorrect: false,
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w300,
+                                      fontSize: 16.sp,
+                                      letterSpacing: 0,
+                                    ),
+                                    decoration: InputDecoration(
+                                      hintText: "Sign up with E.mail",
+                                      hintStyle: TextStyle(
                                         fontWeight: FontWeight.w500,
                                         fontSize: 16.sp,
                                         letterSpacing: 0,
                                       ),
+                                      border: InputBorder.none,
+                                      isCollapsed: true,
                                     ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  SizedBox(height: 80.h),
-
-                  SizedBox(height: 18.h),
-
-                  // The rules take whatever the label leaves, rather than two
-                  // fixed 130.w bars that only happened to fit the design width.
-                  // At 130 + 130 + the label this overflowed on any narrower
-                  // screen — iPhone first, because iOS lays the text out wider.
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      const Expanded(
-                        child: Divider(color: Colors.grey, thickness: 0.5),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 8.w),
-                        child: Text(
-                          "Or sign-Up with",
-                          style: TextStyle(
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w500,
-                            color: AppColor.Textcolor,
-                          ),
-                        ),
-                      ),
-                      const Expanded(
-                        child: Divider(color: Colors.grey, thickness: 0.5),
-                      ),
-                    ],
-                  ),
-
-                  SizedBox(height: 40.h),
-
-                  SizedBox(
-                    width: double.infinity,
-                    height: 60.h,
-                    child: Row(
-                      children: [
-                        // ---- GOOGLE SIGN-IN BUTTON ----
-                        Consumer<GoogleSignInIntergration>(
-                          builder: (context, viewModel, child) {
-                            return GestureDetector(
-                              onTap: (viewModel.isLoading || _isSigningIn)
-                                  ? null
-                                  : () => _signIn(viewModel, viewModel.signInWithGoogle),
-                              child: Container(
-                                width: 192.w,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(height: AppSize.gap.h),
+                              Container(
+                                width: double.infinity,
                                 height: 60.h,
                                 decoration: BoxDecoration(
-                                  color: AppColor.buttoncolor,
                                   borderRadius: BorderRadius.circular(12.r),
+                                  color: AppColor.Screenbackground,
+                                  border: Border.all(
+                                    color: Colors.grey.shade300,
+                                    width: 1,
+                                  ),
                                 ),
-                                child: Center(
-                                  child: (viewModel.isLoading || _isSigningIn)
-                                      ? const CircularProgressIndicator()
-                                      : Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Image.asset(
-                                        "asset/icons/googleicon.png",
-                                        height: 24.h,
-                                        width: 24.w,
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: 15.h,
+                                    horizontal: 20.w,
+                                  ),
+                                  child: TextField(
+                                    controller: _passwordController,
+                                    obscureText: _obscurePassword,
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w300,
+                                      fontSize: 16.sp,
+                                      letterSpacing: 0,
+                                    ),
+                                    decoration: InputDecoration(
+                                      hintText:
+                                          "Create a password (8+ characters)",
+                                      hintStyle: TextStyle(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 16.sp,
+                                        letterSpacing: 0,
                                       ),
-                                      SizedBox(width: 10.w),
-                                      Text(
-                                        "Google",
-                                        style: TextStyle(
-                                          color: AppColor.Buttontextcolor,
-                                          fontSize: 16.sp,
-                                          fontWeight: FontWeight.w500,
+                                      border: InputBorder.none,
+                                      isCollapsed: true,
+                                      suffixIcon: IconButton(
+                                        icon: Icon(
+                                          _obscurePassword
+                                              ? Icons.visibility_off
+                                              : Icons.visibility,
+                                        ),
+                                        onPressed: () => setState(
+                                          () => _obscurePassword =
+                                              !_obscurePassword,
                                         ),
                                       ),
-                                    ],
+                                    ),
                                   ),
                                 ),
                               ),
-                            );
-                          },
-                        ),
-
-                        const Spacer(),
-
-                        // ---- APPLE SIGN-IN BUTTON ----
-                        Consumer<GoogleSignInIntergration>(
-                          builder: (context, viewModel, child) {
-                            return GestureDetector(
-                              onTap: (viewModel.isLoading || _isSigningIn)
-                                  ? null
-                                  : () => _signIn(viewModel, viewModel.signInWithApple),
-                              child: Container(
-                                width: 192.w,
-                                height: 60.h,
-                                decoration: BoxDecoration(
-                                  color: AppColor.buttoncolor,
-                                  borderRadius: BorderRadius.circular(12.r),
-                                ),
-                                child: Center(
-                                  child: Image.asset(
-                                    "asset/icons/Appleicon.png",
-                                    height: 34.h,
-                                    width: 88.w,
+                              SizedBox(height: AppSize.gap.h),
+                              GestureDetector(
+                                onTap: _registering ? null : _register,
+                                child: Container(
+                                  width: double.infinity,
+                                  height: 60.h,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(12.r),
+                                    color: AppColor.buttoncolor,
+                                  ),
+                                  child: Center(
+                                    child: _registering
+                                        ? SizedBox(
+                                            width: 22.w,
+                                            height: 22.w,
+                                            child:
+                                                const CircularProgressIndicator(
+                                                  strokeWidth: 2.4,
+                                                  valueColor:
+                                                      AlwaysStoppedAnimation<
+                                                        Color
+                                                      >(Colors.white),
+                                                ),
+                                          )
+                                        : Text(
+                                            "Next",
+                                            style: TextStyle(
+                                              color: AppColor.Buttontextcolor,
+                                              fontWeight: FontWeight.w500,
+                                              fontSize: 16.sp,
+                                              letterSpacing: 0,
+                                            ),
+                                          ),
                                   ),
                                 ),
                               ),
-                            );
-                          },
+                            ],
+                          ),
                         ),
-                      ],
-                    ),
-                  ),
+
+                        SizedBox(height: 80.h),
+
+                        SizedBox(height: 18.h),
+
+                        // The rules take whatever the label leaves, rather than two
+                        // fixed 130.w bars that only happened to fit the design width.
+                        // At 130 + 130 + the label this overflowed on any narrower
+                        // screen — iPhone first, because iOS lays the text out wider.
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            const Expanded(
+                              child: Divider(
+                                color: Colors.grey,
+                                thickness: 0.5,
+                              ),
+                            ),
+                            Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 8.w),
+                              child: Text(
+                                "Or sign-Up with",
+                                style: TextStyle(
+                                  fontSize: 16.sp,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColor.Textcolor,
+                                ),
+                              ),
+                            ),
+                            const Expanded(
+                              child: Divider(
+                                color: Colors.grey,
+                                thickness: 0.5,
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        SizedBox(height: 40.h),
+
+                        SizedBox(
+                          width: double.infinity,
+                          height: 60.h,
+                          child: Row(
+                            children: [
+                              // ---- GOOGLE SIGN-IN BUTTON ----
+                              Consumer<GoogleSignInIntergration>(
+                                builder: (context, viewModel, child) {
+                                  return GestureDetector(
+                                    onTap: (viewModel.isLoading || _isSigningIn)
+                                        ? null
+                                        : () => _signIn(
+                                            viewModel,
+                                            viewModel.signInWithGoogle,
+                                          ),
+                                    child: Container(
+                                      width: 192.w,
+                                      height: 60.h,
+                                      decoration: BoxDecoration(
+                                        color: AppColor.buttoncolor,
+                                        borderRadius: BorderRadius.circular(
+                                          12.r,
+                                        ),
+                                      ),
+                                      child: Center(
+                                        child:
+                                            (viewModel.isLoading ||
+                                                _isSigningIn)
+                                            ? const CircularProgressIndicator()
+                                            : Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                children: [
+                                                  Image.asset(
+                                                    "asset/icons/googleicon.png",
+                                                    height: 24.h,
+                                                    width: 24.w,
+                                                  ),
+                                                  SizedBox(width: 10.w),
+                                                  Text(
+                                                    "Google",
+                                                    style: TextStyle(
+                                                      color: AppColor
+                                                          .Buttontextcolor,
+                                                      fontSize: 16.sp,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+
+                              const Spacer(),
+
+                              // ---- APPLE SIGN-IN BUTTON ----
+                              Consumer<GoogleSignInIntergration>(
+                                builder: (context, viewModel, child) {
+                                  return GestureDetector(
+                                    onTap: (viewModel.isLoading || _isSigningIn)
+                                        ? null
+                                        : () => _signIn(
+                                            viewModel,
+                                            viewModel.signInWithApple,
+                                          ),
+                                    child: Container(
+                                      width: 192.w,
+                                      height: 60.h,
+                                      decoration: BoxDecoration(
+                                        color: AppColor.buttoncolor,
+                                        borderRadius: BorderRadius.circular(
+                                          12.r,
+                                        ),
+                                      ),
+                                      child: Center(
+                                        child: Image.asset(
+                                          "asset/icons/Appleicon.png",
+                                          height: 34.h,
+                                          width: 88.w,
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
                   ),

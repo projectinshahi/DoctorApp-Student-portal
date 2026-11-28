@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../core/theam /app_color.dart';
+import '../../../core/theam/app_color.dart';
 import '../../../widget/app_snackbar.dart';
 
 /// Shared frame, so five screens cannot drift into five different headers.
@@ -30,13 +30,20 @@ class _InfoScaffold extends StatelessWidget {
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.maybePop(context),
-          icon: Icon(Icons.chevron_left_rounded, size: 30.sp, color: Colors.black),
+          icon: Icon(
+            Icons.chevron_left_rounded,
+            size: 30.sp,
+            color: Colors.black,
+          ),
         ),
-        title: Text(title,
-            style: TextStyle(
-                fontSize: 17.sp,
-                fontWeight: FontWeight.w800,
-                color: Colors.black87)),
+        title: Text(
+          title,
+          style: TextStyle(
+            fontSize: 17.sp,
+            fontWeight: FontWeight.w800,
+            color: Colors.black87,
+          ),
+        ),
       ),
       body: ListView(
         padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 28.h),
@@ -53,28 +60,35 @@ class _Panel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        width: double.infinity,
-        padding: EdgeInsets.all(16.w),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(14.r),
-        ),
-        child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start, children: children),
-      );
+    width: double.infinity,
+    padding: EdgeInsets.all(16.w),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(14.r),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: children,
+    ),
+  );
 }
 
-Widget _body(String text) => Text(text,
-    style: TextStyle(fontSize: 13.sp, height: 1.55, color: Colors.grey.shade800));
+Widget _body(String text) => Text(
+  text,
+  style: TextStyle(fontSize: 13.sp, height: 1.55, color: Colors.grey.shade800),
+);
 
 Widget _heading(String text) => Padding(
-      padding: EdgeInsets.only(bottom: 8.h),
-      child: Text(text,
-          style: TextStyle(
-              fontSize: 14.5.sp,
-              fontWeight: FontWeight.w700,
-              color: Colors.black87)),
-    );
+  padding: EdgeInsets.only(bottom: 8.h),
+  child: Text(
+    text,
+    style: TextStyle(
+      fontSize: 14.5.sp,
+      fontWeight: FontWeight.w700,
+      color: Colors.black87,
+    ),
+  ),
+);
 
 // ── Learn more ───────────────────────────────────────────────
 class LearnMoreScreen extends StatelessWidget {
@@ -85,25 +99,29 @@ class LearnMoreScreen extends StatelessWidget {
     return _InfoScaffold(
       title: 'Learn more',
       children: [
-        _Panel(children: [
-          _heading('About Dr. SKM\'s Academy'),
-          _body(
-            'Structured preparation for the Gulf licensing exams — DHA, MOH, '
-            'HAAD, Prometric and NEET-PG — built around video lessons, notes '
-            'and question practice.',
-          ),
-        ]),
+        _Panel(
+          children: [
+            _heading('About Dr. SKM\'s Academy'),
+            _body(
+              'Structured preparation for the Gulf licensing exams — DHA, MOH, '
+              'HAAD, Prometric and NEET-PG — built around video lessons, notes '
+              'and question practice.',
+            ),
+          ],
+        ),
         SizedBox(height: 12.h),
-        _Panel(children: [
-          _heading('How the app is organised'),
-          _body(
-            'Home keeps what you are part-way through, plus the MCQ of the Day.\n\n'
-            'QBank holds the question banks by subject, with your bookmarks.\n\n'
-            'Tests are timed grand tests — one attempt each, so treat them as '
-            'the real thing.\n\n'
-            'AI Videos is the full lesson library for your selected course.',
-          ),
-        ]),
+        _Panel(
+          children: [
+            _heading('How the app is organised'),
+            _body(
+              'Home keeps what you are part-way through, plus the MCQ of the Day.\n\n'
+              'QBank holds the question banks by subject, with your bookmarks.\n\n'
+              'Tests are timed grand tests — one attempt each, so treat them as '
+              'the real thing.\n\n'
+              'AI Videos is the full lesson library for your selected course.',
+            ),
+          ],
+        ),
       ],
     );
   }
@@ -116,30 +134,35 @@ class FaqScreen extends StatelessWidget {
   static const _faqs = <({String q, String a})>[
     (
       q: 'Can I retake a grand test?',
-      a: 'No. Each test allows one attempt, which is what makes the score and '
+      a:
+          'No. Each test allows one attempt, which is what makes the score and '
           'the leaderboard mean anything. The timer starts when you begin and '
           'cannot be paused — it keeps running if you close the app.',
     ),
     (
       q: 'Does my video progress save?',
-      a: 'Yes. Your position is sent to the server every few seconds and when '
+      a:
+          'Yes. Your position is sent to the server every few seconds and when '
           'you leave, so reopening a lesson resumes where you stopped, on any '
           'device signed in to your account.',
     ),
     (
       q: 'When does the MCQ of the Day change?',
-      a: 'At midnight Gulf time. Everyone on your course gets the same ten '
+      a:
+          'At midnight Gulf time. Everyone on your course gets the same ten '
           'questions each day, and finishing keeps your streak going.',
     ),
     (
       q: 'Why can I not take a screenshot?',
-      a: 'Course content is protected. Screenshots and screen recording are '
+      a:
+          'Course content is protected. Screenshots and screen recording are '
           'blocked throughout the app, and playback stops if recording or '
           'screen mirroring is detected.',
     ),
     (
       q: 'What happens to my bookmarks if I change device?',
-      a: 'They follow your account. Bookmarks are stored on the server, not on '
+      a:
+          'They follow your account. Bookmarks are stored on the server, not on '
           'the phone.',
     ),
   ];
@@ -158,13 +181,18 @@ class FaqScreen extends StatelessWidget {
             child: Theme(
               // The default expansion tile draws grey divider lines that cut
               // across the rounded card.
-              data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+              data: Theme.of(
+                context,
+              ).copyWith(dividerColor: Colors.transparent),
               child: ExpansionTile(
-                title: Text(faq.q,
-                    style: TextStyle(
-                        fontSize: 13.5.sp,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.black87)),
+                title: Text(
+                  faq.q,
+                  style: TextStyle(
+                    fontSize: 13.5.sp,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.black87,
+                  ),
+                ),
                 iconColor: AppColor.buttoncolor,
                 collapsedIconColor: Colors.grey.shade600,
                 childrenPadding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 14.h),
@@ -189,11 +217,15 @@ class ContactUsScreen extends StatelessWidget {
     return _InfoScaffold(
       title: 'Contact us',
       children: [
-        _Panel(children: [
-          _heading('We usually reply within one working day'),
-          _body('Tell us your registered email and the course you are on — it '
-              'saves a round trip.'),
-        ]),
+        _Panel(
+          children: [
+            _heading('We usually reply within one working day'),
+            _body(
+              'Tell us your registered email and the course you are on — it '
+              'saves a round trip.',
+            ),
+          ],
+        ),
         SizedBox(height: 12.h),
         // Tapping copies to the clipboard rather than opening a mail or dial
         // app: url_launcher is not a dependency, and Clipboard ships with
@@ -260,20 +292,31 @@ class _ContactRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(label,
-                      style: TextStyle(
-                          fontSize: 11.sp, color: Colors.grey.shade600)),
+                  Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      color: Colors.grey.shade600,
+                    ),
+                  ),
                   SizedBox(height: 2.h),
-                  Text(value,
-                      style: TextStyle(
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.black87)),
+                  Text(
+                    value,
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black87,
+                    ),
+                  ),
                 ],
               ),
             ),
             if (copyable)
-              Icon(Icons.copy_rounded, size: 16.sp, color: Colors.grey.shade400),
+              Icon(
+                Icons.copy_rounded,
+                size: 16.sp,
+                color: Colors.grey.shade400,
+              ),
           ],
         ),
       ),
