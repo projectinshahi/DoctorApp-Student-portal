@@ -63,7 +63,7 @@ void main() {
   test('the token goes to the endpoint the backend exposes', () {
     expect(
       NotificationService.tokenUrl,
-      'https://doctorapp-backend-30gd.onrender.com/api/users/me/fcm-token',
+      'https://doctorapp-backend-4ejp.onrender.com/api/users/me/fcm-token',
     );
     // No id in the path: the server reads the student from the access token,
     // and an id there would let a phone be registered against another

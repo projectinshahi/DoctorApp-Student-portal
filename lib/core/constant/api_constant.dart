@@ -1,6 +1,6 @@
 class ApiConstant {
   /// The backend server. Change this one line to point the app elsewhere.
-  static const String host = 'https://doctorapp-backend-30gd.onrender.com';
+  static const String host = 'https://doctorapp-backend-4ejp.onrender.com';
 
   /// Every endpoint lives under /api: the server answers /api/health, and
   /// /health is a 404.
