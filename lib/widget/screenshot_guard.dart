@@ -12,6 +12,15 @@ import '../core/utils/capture_watch.dart';
 import 'package:no_screenshot/no_screenshot.dart';
 import 'package:no_screenshot/screenshot_snapshot.dart';
 
+/// Master switch for the screenshot / screen-recording block.
+///
+/// TEMPORARILY OFF at the owner's request (2026-12-01). Set back to `true` to
+/// restore FLAG_SECURE / iOS blanking, the screenshot warning banner and the
+/// black recording cover. While `false`, [ScreenshotGuard] just returns its
+/// child, but still starts [CaptureWatch] so the lesson video keeps pausing
+/// during screen recording / mirroring.
+const bool kScreenshotProtectionEnabled = false;
+
 /// Blocks capture app-wide and flashes [message] in the centre of the screen
 /// when the OS tells us a capture was attempted.
 ///
@@ -66,6 +75,12 @@ class _ScreenshotGuardState extends State<ScreenshotGuard>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _capture.start();
+    if (!kScreenshotProtectionEnabled) {
+      // The prevention claim is persisted natively, so a device that ran a
+      // protected build keeps FLAG_SECURE until it is explicitly released.
+      _noScreenshot.screenshotOn();
+      return;
+    }
     _protect();
   }
 
@@ -86,6 +101,7 @@ class _ScreenshotGuardState extends State<ScreenshotGuard>
     // the activity is recreated (rotation, a config change, being restored
     // from the background). Re-assert it on resume or protection quietly
     // lapses on exactly the screens a user would come back to.
+    if (!kScreenshotProtectionEnabled) return;
     if (state == AppLifecycleState.resumed) _protect();
   }
 
@@ -103,12 +119,13 @@ class _ScreenshotGuardState extends State<ScreenshotGuard>
     WidgetsBinding.instance.removeObserver(this);
     _hideTimer?.cancel();
     _events?.cancel();
-    _noScreenshot.stopScreenshotListening();
+    if (kScreenshotProtectionEnabled) _noScreenshot.stopScreenshotListening();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    if (!kScreenshotProtectionEnabled) return widget.child;
     return Stack(
       children: [
         widget.child,
