@@ -284,7 +284,7 @@ Future<void> showRenewPlanDialog(BuildContext context, {int? daysLeft}) async {
         ),
       ),
       content: Text(
-        'Renew on our website to keep your lessons, tests and rapid recall '
+        'Renew on our website to keep your lessons, mock tests and rapid recall '
         'without a break.',
         textAlign: TextAlign.center,
         style: TextStyle(

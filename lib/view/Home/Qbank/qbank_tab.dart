@@ -199,28 +199,33 @@ class _QbankTabState extends State<QbankTab> with RefreshOnVisible<QbankTab> {
                   SizedBox(height: 18.h),
 
                   // ── Bookmarks / Continue MCQs ──
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _ShortcutCard(
-                          icon: Icons.bookmark_border_rounded,
-                          title: "Bookmarks",
-                          // Straight off the provider — every save response
-                          // carries `count`, so this needs no call of its own.
-                          subtitle:
-                              "${context.watch<SavedProvider>().questionCount} saved",
-                          onTap: () => _open(const BookmarksScreen()),
+                  // Stretched to the taller card, so the pair still match
+                  // when one grows.
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: _ShortcutCard(
+                            icon: Icons.bookmark_border_rounded,
+                            title: "Bookmarks",
+                            // Straight off the provider — every save response
+                            // carries `count`, so this needs no call of its own.
+                            subtitle:
+                                "${context.watch<SavedProvider>().questionCount} saved",
+                            onTap: () => _open(const BookmarksScreen()),
+                          ),
                         ),
-                      ),
-                      SizedBox(width: 14.w),
-                      Expanded(
-                        child: _ShortcutCard(
-                          icon: Icons.assignment_outlined,
-                          title: "Continue\nMCQs",
-                          onTap: () => _open(const ContinueMcqsScreen()),
+                        SizedBox(width: 14.w),
+                        Expanded(
+                          child: _ShortcutCard(
+                            icon: Icons.assignment_outlined,
+                            title: "Continue\nMCQs",
+                            onTap: () => _open(const ContinueMcqsScreen()),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
 
                   SizedBox(height: 24.h),
@@ -293,7 +298,10 @@ class _ShortcutCard extends StatelessWidget {
 
   Widget _card() {
     return Container(
-      height: 165.h,
+      // A minimum, not a fixed height: on a short phone with large text the
+      // two-line "Continue MCQs" title ran out of the bottom of a fixed
+      // 165.h. The row above stretches both cards to the taller one.
+      constraints: BoxConstraints(minHeight: 165.h),
       padding: EdgeInsets.all(18.w),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -301,6 +309,8 @@ class _ShortcutCard extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        // Icon at the top, title at the bottom, as the Spacer did.
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Container(
             width: 46.w,
@@ -308,23 +318,32 @@ class _ShortcutCard extends StatelessWidget {
             decoration: const BoxDecoration(color: _kBg, shape: BoxShape.circle),
             child: Icon(icon, size: 22.sp, color: _kPrimary),
           ),
-          const Spacer(),
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 17.sp,
-              fontWeight: FontWeight.w700,
-              color: Colors.black87,
-              height: 1.2,
+          Padding(
+            padding: EdgeInsets.only(top: 10.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 17.sp,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.black87,
+                    height: 1.2,
+                  ),
+                ),
+                if (subtitle != null) ...[
+                  SizedBox(height: 6.h),
+                  Text(
+                    subtitle!,
+                    style:
+                        TextStyle(fontSize: 12.sp, color: Colors.grey.shade600),
+                  ),
+                ],
+              ],
             ),
           ),
-          if (subtitle != null) ...[
-            SizedBox(height: 6.h),
-            Text(
-              subtitle!,
-              style: TextStyle(fontSize: 12.sp, color: Colors.grey.shade600),
-            ),
-          ],
         ],
       ),
     );

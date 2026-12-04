@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'package:dr_app/view/Home/profile/profile_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -216,9 +217,22 @@ class _HomescreenState extends State<Homescreen> with RefreshOnVisible<Homescree
                     // Sized by its content, not a fixed height: the row sits
                     // where it always did (60.h down, clear of the status
                     // bar) with a short green band beneath it.
+                    //
+                    // 60.h is 53px on an iPhone 14 Pro, whose status bar is
+                    // 59px, so it never goes above the status bar plus a
+                    // gap. Not when the expiry strip is above: that strip
+                    // already clears the status bar.
                     Container(
                       width: double.infinity,
-                      padding: EdgeInsets.fromLTRB(20.w, 60.h, 20.w, 28.h),
+                      padding: EdgeInsets.fromLTRB(
+                        20.w,
+                        planDaysLeft != null
+                            ? 60.h
+                            : math.max(60.h,
+                                MediaQuery.viewPaddingOf(context).top + 8),
+                        20.w,
+                        28.h,
+                      ),
                       decoration: BoxDecoration(
                         color: kPrimary,
                         borderRadius: BorderRadius.vertical(bottom: Radius.circular(35.r)),
@@ -731,7 +745,7 @@ class _NoPlanBanner extends StatelessWidget {
                   ),
                   SizedBox(height: 4.h),
                   Text(
-                    'Every lesson, test and recall deck, on our website.',
+                    'Every lesson, mock test and recall deck, on our website.',
                     style: TextStyle(
                         fontSize: 11.5.sp,
                         height: 1.4,
@@ -787,7 +801,16 @@ class _ExpiryStrip extends StatelessWidget {
       child: InkWell(
         onTap: () => openWebsite(context),
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 9.h),
+          // The strip is the first thing in a Scaffold with no app bar, so
+          // it starts at the top edge of the screen. Without the status bar
+          // height on top, the countdown and Renew sat under the clock and
+          // battery icons, on every phone.
+          padding: EdgeInsets.fromLTRB(
+            20.w,
+            9.h + MediaQuery.viewPaddingOf(context).top,
+            20.w,
+            9.h,
+          ),
           child: Row(
             children: [
               Icon(Icons.schedule_rounded, size: 15.sp, color: ink),

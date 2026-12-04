@@ -71,7 +71,7 @@ void main() {
     // nothing the student does afterwards pauses it. That has to be said
     // before they commit, not discovered when they come back.
     expect(
-      find.text('Once you start, the test timer cannot be paused. Continue?'),
+      find.text('Once you start, the mock test timer cannot be paused. Continue?'),
       findsOneWidget,
     );
     expect(find.text('Yes, start'), findsOneWidget);

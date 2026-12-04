@@ -167,10 +167,13 @@ class _Header extends StatelessWidget {
             ),
           ),
           SizedBox(height: 16.h),
-          Row(
+          // Wrap, so the second pill drops to a new line on a narrow screen
+          // with large text rather than running off the edge.
+          Wrap(
+            spacing: 8.w,
+            runSpacing: 8.h,
             children: [
               _Pill(text: '$count points'),
-              SizedBox(width: 8.w),
               _Pill(text: 'Updated ${LegalDetails.lastUpdated}'),
             ],
           ),

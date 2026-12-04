@@ -108,7 +108,7 @@ class TestSummary {
 
   factory TestSummary.fromJson(Map<String, dynamic> json) => TestSummary(
         id: _toInt(json['id']),
-        name: json['name']?.toString() ?? 'Test',
+        name: json['name']?.toString() ?? 'Mock test',
         type: json['type']?.toString() ?? '',
         totalQuestions: _toInt(json['totalQuestions']),
         durationMinutes: _toInt(json['durationMinutes']),
@@ -328,7 +328,7 @@ class TestAttempt {
       attemptId: _toInt(json['attemptId']),
       resumed: json['resumed'] == true,
       testId: _toInt(test['id']),
-      testName: test['name']?.toString() ?? 'Test',
+      testName: test['name']?.toString() ?? 'Mock test',
       totalQuestions: _toInt(test['totalQuestions']),
       durationMinutes: _toInt(test['durationMinutes']),
       marksCorrect: _toDouble(test['marksCorrect']),

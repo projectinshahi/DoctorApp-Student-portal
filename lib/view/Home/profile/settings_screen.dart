@@ -179,7 +179,7 @@ class SettingsScreen extends StatelessWidget {
                       // it the switch is disabled and says so, rather than
                       // flipping on and delivering nothing.
                       subtitle: settings.pushAvailable
-                          ? 'Get notified about new courses, lessons and tests'
+                          ? 'Get notified about new courses, lessons and mock tests'
                           : 'Not available on this device yet',
                       value: settings.pushAvailable && settings.push,
                       onChanged: settings.pushAvailable

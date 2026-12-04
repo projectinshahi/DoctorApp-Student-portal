@@ -36,7 +36,7 @@ Future<void> showSignInRequired(BuildContext context, {String? what}) async {
       content: Text(
         what == null
             ? 'You are looking at a sample. Sign in to open your own course, '
-                  'with your lessons, tests and progress.'
+                  'with your lessons, mock tests and progress.'
             : 'Sign in to $what. What you are seeing now is a sample of the '
                   'app.',
         textAlign: TextAlign.center,

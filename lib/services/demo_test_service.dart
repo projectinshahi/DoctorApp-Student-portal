@@ -6,6 +6,8 @@
 // server, so the list, the timed paper, the result and the leaderboard are
 // the real screens. One free paper on the preview's own topics — the AI
 // videos and Rapid Recall decks — and one premium paper listed locked.
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
 import '../core/demo/demo_content.dart';
 import '../models/quiz_model.dart' show QuizException, QuizErrorKind;
 import '../models/test_model.dart';
@@ -14,7 +16,13 @@ import 'test_service.dart';
 /// The service for whoever is using the app now: the sample while signed
 /// out, the server once signed in.
 TestService testServiceForSession() =>
-    DemoMode.active ? DemoTestService() : TestService();
+    debugTestServiceOverride?.call() ??
+    (DemoMode.active ? DemoTestService() : TestService());
+
+/// Test seam: the Mock Tests screens build their own provider, so a widget
+/// test has no other way to hand them a paper. Never set by the app.
+@visibleForTesting
+TestService Function()? debugTestServiceOverride;
 
 class DemoTestService extends TestService {
   static const int freeTestId = -501;
@@ -161,7 +169,7 @@ class DemoTestService extends TestService {
   Future<TestAttempt> startAttempt(int testId) async {
     if (testId != freeTestId) {
       throw QuizException(
-          QuizErrorKind.locked, 'Sign in to sit the premium tests.');
+          QuizErrorKind.locked, 'Sign in to sit the premium mock tests.');
     }
     // A submitted paper starts over, as a new attempt would.
     if (_submittedAt != null) reset();

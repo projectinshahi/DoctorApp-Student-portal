@@ -25,7 +25,7 @@ class TestInstructionsScreen extends StatelessWidget {
   /// The rules, written from this test's own numbers rather than hardcoded,
   /// so a 200-question paper does not claim to have 10.
   List<String> get _rules => [
-        'This test is one part of ${test.totalQuestions} '
+        'This mock test is one part of ${test.totalQuestions} '
             '${test.totalQuestions == 1 ? 'question' : 'questions'}, allotted '
             '${test.durationMinutes} minutes in a single sitting.',
         'You get one attempt. Once you submit, the paper is closed and the '
@@ -41,7 +41,7 @@ class TestInstructionsScreen extends StatelessWidget {
               'negative marking.',
         'You can move between questions in any order, and change or clear an '
             'answer until you submit.',
-        'When the time runs out the test is submitted automatically with the '
+        'When the time runs out the mock test is submitted automatically with the '
             'answers you have given.',
         'Answers and explanations appear only after you submit.',
       ];
@@ -54,7 +54,7 @@ class TestInstructionsScreen extends StatelessWidget {
       builder: (dialogContext) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
         content: Text(
-          'Once you start, the test timer cannot be paused. Continue?',
+          'Once you start, the mock test timer cannot be paused. Continue?',
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 14.sp, height: 1.45, color: Colors.black87),
         ),

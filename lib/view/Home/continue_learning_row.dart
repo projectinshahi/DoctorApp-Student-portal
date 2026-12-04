@@ -58,29 +58,30 @@ class ContinueLearningRow extends StatelessWidget {
           ),
         ),
         SizedBox(height: 12.h),
-        Row(
-          // Not `stretch`. This Row lives in a scroll view, so its height is
-          // unbounded, and stretch would hand the cards an infinite height
-          // to fill. They set their own 150.h, which is what makes the pair
-          // match anyway.
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (var i = 0; i < items.length; i++) ...[
-              if (i > 0) SizedBox(width: 12.w),
-              Expanded(
-                child: _LearningCard(
-                  item: items[i],
-                  onTap: () => onOpen(items[i].lesson),
+        // Stretched to the taller card, so a pair always matches. Measured
+        // by IntrinsicHeight first: this Row lives in a scroll view, and a
+        // bare stretch would hand the cards an infinite height to fill.
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 0; i < items.length; i++) ...[
+                if (i > 0) SizedBox(width: 12.w),
+                Expanded(
+                  child: _LearningCard(
+                    item: items[i],
+                    onTap: () => onOpen(items[i].lesson),
+                  ),
                 ),
-              ),
+              ],
+              // A single card must not stretch to the full width, or it stops
+              // matching the pair it usually sits in.
+              if (items.length == 1) ...[
+                SizedBox(width: 12.w),
+                const Expanded(child: SizedBox()),
+              ],
             ],
-            // A single card must not stretch to the full width, or it stops
-            // matching the pair it usually sits in.
-            if (items.length == 1) ...[
-              SizedBox(width: 12.w),
-              const Expanded(child: SizedBox()),
-            ],
-          ],
+          ),
         ),
       ],
     );
@@ -100,7 +101,9 @@ class _LearningCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: 150.h,
+        // A minimum, not a fixed height: a two-line title with large text
+        // on a short phone ran out of the bottom of a fixed 150.h.
+        constraints: BoxConstraints(minHeight: 150.h),
         decoration: BoxDecoration(
           // Stays behind the poster: it is what shows while the image loads,
           // if it fails, and on a lesson that has no thumbnail at all.
@@ -112,27 +115,33 @@ class _LearningCard extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
+              // Positioned, so the poster fills the card without its own
+              // aspect ratio deciding how tall the card is.
               if (lesson.thumbnailUrl != null)
-                Image.network(
-                  lesson.thumbnailUrl!,
-                  fit: BoxFit.cover,
-                  // A dead thumbnail must not take the card down with it —
-                  // the green underneath is a perfectly good card.
-                  errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                Positioned.fill(
+                  child: Image.network(
+                    lesson.thumbnailUrl!,
+                    fit: BoxFit.cover,
+                    // A dead thumbnail must not take the card down with it —
+                    // the green underneath is a perfectly good card.
+                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                  ),
                 ),
               // Every poster is a different brightness, and the title and
               // Resume pill are white on all of them. The scrim is what makes
               // that safe rather than lucky.
               if (lesson.thumbnailUrl != null)
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.black.withValues(alpha: 0.25),
-                        Colors.black.withValues(alpha: 0.72),
-                      ],
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.black.withValues(alpha: 0.25),
+                          Colors.black.withValues(alpha: 0.72),
+                        ],
+                      ),
                     ),
                   ),
                 ),

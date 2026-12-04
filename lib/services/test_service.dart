@@ -136,11 +136,11 @@ class TestService {
     }
     if (status == 403) {
       return QuizException(QuizErrorKind.locked,
-          message.isEmpty ? 'This test is not available on your plan.' : message);
+          message.isEmpty ? 'This mock test is not available on your plan.' : message);
     }
     if (status == 404) {
       return QuizException(QuizErrorKind.lessonNotFound,
-          message.isEmpty ? 'This test could not be found.' : message);
+          message.isEmpty ? 'This mock test could not be found.' : message);
     }
     if (status == 409 && (lower.contains('expire') || lower.contains('submit') || lower.contains('time'))) {
       return QuizException(QuizErrorKind.attemptFinished,
@@ -148,7 +148,7 @@ class TestService {
     }
     if (status == 409) {
       return QuizException(QuizErrorKind.noQuestions,
-          message.isEmpty ? 'This test has no questions yet.' : message);
+          message.isEmpty ? 'This mock test has no questions yet.' : message);
     }
 
     return QuizException(QuizErrorKind.network,

@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 
 import '../../../models/daily_quiz_model.dart';
 import '../../../repository/daily_quiz_provider.dart';
+import '../../../services/daily_quiz_service.dart';
 import '../../../widget/question_image.dart';
 import '../../../widget/quiz_loading.dart';
 import 'daily_quiz_result_screen.dart';
@@ -22,14 +23,18 @@ const Color _kAmber = Color(0xFFE8A33D);
 class DailyQuizScreen extends StatelessWidget {
   final int courseId;
 
-  const DailyQuizScreen({super.key, required this.courseId});
+  /// Injected in tests, as on [DailyQuizCard]: the screen owns its provider.
+  final DailyQuizService? service;
+
+  const DailyQuizScreen({super.key, required this.courseId, this.service});
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<DailyQuizProvider>(
       // Creating this is what opens the set. Deliberate: the student tapped
       // the card, which is them choosing to start.
-      create: (_) => DailyQuizProvider(courseId: courseId)..load(),
+      create: (_) =>
+          DailyQuizProvider(courseId: courseId, service: service)..load(),
       child: const _QuizView(),
     );
   }
