@@ -175,7 +175,7 @@ class _TestReviewScreenState extends State<TestReviewScreen> {
       return Center(
         child: Padding(
           padding: EdgeInsets.all(32.w),
-          child: Text('No ${_filter.label.toLowerCase()} questions here.',
+          child: Text(_filter == ReviewFilter.all ? 'No questions here.' : 'No ${_filter.label.toLowerCase()} questions here.',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13.sp, color: Colors.grey.shade600)),
         ),

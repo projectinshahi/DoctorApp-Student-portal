@@ -11,6 +11,8 @@ import '../../../../core/constant/api_constant.dart';
 import '../../../../core/utils/device_id_helper.dart';
 import '../View_model/auth_result_model.dart';
 import '../core/constant/local_storage.dart';
+import 'notification_service.dart';
+import 'refresh_api_services.dart';
 
 class AuthService {
   AuthService();
@@ -222,9 +224,23 @@ class AuthService {
   /// backend's forgot-password branch is merged.
   Future<String?> forgotPassword(String email) async {
     final status = await _postQuietly(ApiConstant.forgotPassword, email);
-    return status == 404
-        ? 'Password reset is not available yet. Please try again later.'
-        : null;
+    if (status == 404) {
+      return 'Password reset is not available yet. Please try again later.';
+    }
+    return _codeRequestProblem(status);
+  }
+
+  /// Why a request for an emailed code was not sent, or null when it was.
+  /// No answer at all, or a 5xx, is a failure too — not "code sent".
+  String? _codeRequestProblem(int? status) {
+    if (status == null) {
+      return 'Could not reach the server. Check your connection and try again.';
+    }
+    if (status == 429) {
+      return 'Too many requests. Please wait a few minutes and try again.';
+    }
+    if (status >= 400) return 'Could not send the code. Please try again.';
+    return null;
   }
 
   /// The right code sets the new password and signs in, like a login.
@@ -233,8 +249,10 @@ class AuthService {
           {"email": email, "code": code, "password": password});
 
   /// The server answers the same whether or not it sent one, and ignores a
-  /// second request inside a minute, so there is nothing to report back.
-  Future<void> resendOtp(String email) => _postQuietly(ApiConstant.resendOtp, email);
+  /// second request inside a minute. What it can still refuse is the request
+  /// itself (rate limit, server error, no connection): returns why, or null.
+  Future<String?> resendOtp(String email) async =>
+      _codeRequestProblem(await _postQuietly(ApiConstant.resendOtp, email));
 
   Future<int?> _postQuietly(String url, String email) async {
     try {
@@ -280,10 +298,53 @@ class AuthService {
     );
   }
 
-  Future<void> signOut() async {
-    await _googleSignIn.signOut();
+  /// Signs this phone out, telling the server first.
+  ///
+  /// Order matters: both server calls need the access token, so they run
+  /// before [LocalStorage.clearAll]. Without /auth/logout the session stayed
+  /// live, and signing in on another phone within the idle window was
+  /// refused with SESSION_ACTIVE_ELSEWHERE.
+  ///
+  /// Both calls are best-effort with a short timeout — a dead network or a
+  /// sleeping server must never keep anyone signed in.
+  ///
+  /// [notifyServer] false skips both calls, for when the server has already
+  /// ended the session (the account was just deleted) and they could only
+  /// answer 401.
+  Future<void> signOut({bool notifyServer = true}) async {
+    if (notifyServer) {
+      // 1. This phone's FCM token, so the next student here does not get this
+      //    one's notifications. Through ApiClient, so an expired access token
+      //    is refreshed here — which also leaves a fresh one for step 2.
+      try {
+        await NotificationService.instance
+            .unregisterToken()
+            .timeout(_signOutStepTimeout);
+      } catch (e) {
+        if (kDebugMode) debugPrint('Sign-out: FCM token not removed: $e');
+      }
+
+      // 2. End the session on the server. Never refreshes: see
+      //    ApiClient.postWithoutRefresh.
+      final response = await ApiClient.postWithoutRefresh(
+        ApiConstant.logout,
+        timeout: _signOutStepTimeout,
+      );
+      if (kDebugMode) {
+        debugPrint('Sign-out: logout ${response?.statusCode ?? 'not sent'}');
+      }
+    }
+
+    // 3. Forget it locally — always, whatever the server said.
+    try {
+      await _googleSignIn.signOut();
+    } catch (e) {
+      if (kDebugMode) debugPrint('Sign-out: Google sign-out failed: $e');
+    }
     await LocalStorage.clearAll();
   }
+
+  static const Duration _signOutStepTimeout = Duration(seconds: 5);
 }
 
 /// A login the server turned away, carrying its reason.

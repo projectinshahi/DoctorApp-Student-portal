@@ -244,7 +244,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
                   _field(
                     controller: _emailController,
-                    hint: 'Enter your Email',
+                    hint: 'Enter your email',
                     keyboardType: TextInputType.emailAddress,
                     enabled: !_codeSent,
                   ),

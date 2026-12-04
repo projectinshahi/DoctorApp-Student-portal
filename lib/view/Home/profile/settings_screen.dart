@@ -174,12 +174,12 @@ class SettingsScreen extends StatelessWidget {
                 _Card(
                   children: [
                     _SwitchRow(
-                      title: 'Push notification',
+                      title: 'Push notifications',
                       // Firebase is set up for Android only. On a phone without
                       // it the switch is disabled and says so, rather than
                       // flipping on and delivering nothing.
                       subtitle: settings.pushAvailable
-                          ? 'Get told when a new course is published'
+                          ? 'Get notified about new courses, lessons and tests'
                           : 'Not available on this device yet',
                       value: settings.pushAvailable && settings.push,
                       onChanged: settings.pushAvailable

@@ -49,7 +49,8 @@ class GoogleSignInIntergration extends ChangeNotifier {
   Future<bool> verifyOtp(String email, String code) =>
       _signIn(() => _authService.verifyOtp(email, code));
 
-  Future<void> resendOtp(String email) => _authService.resendOtp(email);
+  /// Why a new code could not be requested, or null when it was.
+  Future<String?> resendOtp(String email) => _authService.resendOtp(email);
 
   Future<String?> forgotPassword(String email) => _authService.forgotPassword(email);
 

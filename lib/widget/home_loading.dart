@@ -7,8 +7,7 @@
 // disk and paints real content, so this is the rarest loading state in the
 // app and also the first thing a new student ever sees.
 //
-// It mirrors the home screen's own blocks: the green header with its search
-// bar, the welcome card, the MCQ card, then the pair of Continue Learning
+// It mirrors the home screen's own blocks: the green header, the welcome card, the MCQ card, then the pair of Continue Learning
 // cards. The page fills in where it is going to be rather than appearing from
 // behind a spinner.
 import 'package:flutter/material.dart';
@@ -38,7 +37,9 @@ class HomeLoading extends StatelessWidget {
             // grey block would look like a step backwards. ──
             Container(
               width: double.infinity,
-              padding: EdgeInsets.fromLTRB(20.w, 60.h, 20.w, 22.h),
+              // Same box as the real header: 60.h above a 40.h row, 28.h
+              // below it.
+              padding: EdgeInsets.fromLTRB(20.w, 60.h, 20.w, 28.h),
               decoration: BoxDecoration(
                 color: AppColor.buttoncolor,
                 borderRadius: BorderRadius.only(
@@ -46,24 +47,17 @@ class HomeLoading extends StatelessWidget {
                   bottomRight: Radius.circular(28.r),
                 ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  WaveBar(
+              child: SizedBox(
+                height: 40.h,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: WaveBar(
                     width: 120.w,
                     height: 15.h,
                     radius: 8.r,
                     lift: lift(0),
                   ),
-                  SizedBox(height: 18.h),
-                  Container(
-                    height: 46.h,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.9),
-                      borderRadius: BorderRadius.circular(26.r),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
 

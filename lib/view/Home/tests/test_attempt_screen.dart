@@ -585,7 +585,7 @@ class _Footer extends StatelessWidget {
                     : Text(
                         // "Skip" is honest about what Next does on an
                         // unanswered question, and skipping is not penalised.
-                        onlySubmit ? 'SUBMIT' : (answered ? 'NEXT' : 'SKIP'),
+                        onlySubmit ? 'Submit' : (answered ? 'Next' : 'Skip'),
                         style: TextStyle(
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w700,

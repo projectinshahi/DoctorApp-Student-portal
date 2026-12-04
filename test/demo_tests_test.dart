@@ -115,7 +115,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
 
-    expect(find.text('Sample grand test — circulation and genetics'),
+    expect(find.text('Sample mock test — circulation and genetics'),
         findsOneWidget);
     expect(find.text('Full mock exam — 100 questions'), findsOneWidget);
 

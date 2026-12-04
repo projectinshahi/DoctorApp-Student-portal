@@ -134,9 +134,9 @@ class _VideosSubjectsScreenState extends State<VideosSubjectsScreen>
                       padding: EdgeInsets.symmetric(vertical: 44.h),
                       child: Text(
                         chapters.isEmpty
-                            ? 'No subjects published yet.'
+                            ? 'No subjects published yet. Check back soon.'
                             : _query.isEmpty
-                                ? 'No videos in this subject yet.'
+                                ? 'No videos in this subject yet. Check back soon.'
                                 : 'No subjects match "$_query".',
                         textAlign: TextAlign.center,
                         style: TextStyle(

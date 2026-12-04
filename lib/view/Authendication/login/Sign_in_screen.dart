@@ -295,7 +295,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                       letterSpacing: 0,
                                     ),
                                     decoration: InputDecoration(
-                                      hintText: "Enter your Email",
+                                      hintText: "Enter your email",
                                       hintStyle: TextStyle(
                                         fontWeight: FontWeight.w300,
                                         fontSize: 16.sp,
@@ -334,7 +334,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                       letterSpacing: 0,
                                     ),
                                     decoration: InputDecoration(
-                                      hintText: "Enter your Password",
+                                      hintText: "Enter your password",
                                       hintStyle: TextStyle(
                                         fontWeight: FontWeight.w300,
                                         fontSize: 16.sp,
@@ -391,7 +391,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                                       ),
                                                 )
                                               : Text(
-                                                  "Login",
+                                                  "Log in",
                                                   style: TextStyle(
                                                     color: AppColor
                                                         .Buttontextcolor,
@@ -420,7 +420,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               ),
                             ),
                             child: Text(
-                              "Forgot Password",
+                              "Forgot password?",
                               style: TextStyle(
                                 fontWeight: FontWeight.w300,
                                 fontSize: 16.sp,
@@ -450,7 +450,7 @@ class _SignInScreenState extends State<SignInScreen> {
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 8.w),
                               child: Text(
-                                "Or sign-Up with",
+                                "Or continue with",
                                 style: TextStyle(
                                   fontSize: 16.sp,
                                   fontWeight: FontWeight.w500,

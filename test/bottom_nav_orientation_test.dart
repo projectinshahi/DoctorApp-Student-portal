@@ -43,7 +43,7 @@ void main() {
     testWidgets('every label is readable on ${entry.key}', (tester) async {
       await _pump(tester, entry.value);
 
-      for (final label in ['Home', 'QBank', 'Tests', 'AI Videos', 'Recall']) {
+      for (final label in ['Home', 'QBank', 'Mock Tests', 'AI Videos', 'Recall']) {
         expect(find.text(label), findsOneWidget);
       }
 

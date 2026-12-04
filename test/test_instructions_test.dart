@@ -74,8 +74,8 @@ void main() {
       find.text('Once you start, the test timer cannot be paused. Continue?'),
       findsOneWidget,
     );
-    expect(find.text('YES'), findsOneWidget);
-    expect(find.text('No, may be later'), findsOneWidget);
+    expect(find.text('Yes, start'), findsOneWidget);
+    expect(find.text('No, maybe later'), findsOneWidget);
   });
 
   testWidgets('backing out of the confirm does not start the paper',
@@ -84,7 +84,7 @@ void main() {
 
     await tester.tap(find.text('Yes, continue'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('No, may be later'));
+    await tester.tap(find.text('No, maybe later'));
     await tester.pumpAndSettle();
 
     // Still on the instructions, no attempt created.

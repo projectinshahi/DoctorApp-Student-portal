@@ -188,9 +188,9 @@ class _HomescreenState extends State<Homescreen> with RefreshOnVisible<Homescree
       children: [
         Scaffold(
       extendBody: true,
-      // The search field is on this screen, and without this the tab bar
-      // rode up on the keyboard and dropped back down again. A tab bar that
-      // moves is a tab bar people miss.
+      // Without this the tab bar rides up on any keyboard opened over home
+      // and drops back down again. A tab bar that moves is a tab bar people
+      // miss.
       resizeToAvoidBottomInset: false,
       backgroundColor: kBg,
       body: Column(
@@ -213,10 +213,12 @@ class _HomescreenState extends State<Homescreen> with RefreshOnVisible<Homescree
                     // ─────────────────────────────────────────────
                     // Header
                     // ─────────────────────────────────────────────
+                    // Sized by its content, not a fixed height: the row sits
+                    // where it always did (60.h down, clear of the status
+                    // bar) with a short green band beneath it.
                     Container(
                       width: double.infinity,
-                      height: 250.h,
-                      padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 24.h),
+                      padding: EdgeInsets.fromLTRB(20.w, 60.h, 20.w, 28.h),
                       decoration: BoxDecoration(
                         color: kPrimary,
                         borderRadius: BorderRadius.vertical(bottom: Radius.circular(35.r)),
@@ -345,30 +347,6 @@ class _HomescreenState extends State<Homescreen> with RefreshOnVisible<Homescree
                               ],
                             ],
                           ),
-                          SizedBox(height: 32.h),
-                          Container(
-                            width: double.infinity,
-                            height: 50.h,
-                            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(32.r),
-                            ),
-                            child: Row(
-                              children: [
-                                Icon(Icons.search_rounded, color: Colors.grey.shade500, size: 20.sp),
-                                SizedBox(width: 6.w),
-                                Expanded(
-                                  child: Text(
-                                    "Search MCQ IDs, Pearl IDs, topics ....",
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(fontSize: 13.sp, color: Colors.grey.shade500),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
                         ],
                       ),
                     ),
@@ -425,7 +403,7 @@ class _HomescreenState extends State<Homescreen> with RefreshOnVisible<Homescree
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
                                                     Text(
-                                                      "Welcome back $firstName",
+                                                      "Welcome back, $firstName",
                                                       maxLines: 1,
                                                       overflow:
                                                           TextOverflow.ellipsis,
@@ -437,7 +415,7 @@ class _HomescreenState extends State<Homescreen> with RefreshOnVisible<Homescree
                                                     ),
                                                     SizedBox(height: 8.h),
                                                     Text(
-                                                      "Consistency today, success\ntomorrow, Keep going!!",
+                                                      "Consistency today, success\ntomorrow. Keep going!",
                                                       style: TextStyle(
                                                         fontSize: 13.sp,
                                                         color: Colors.grey.shade600,
@@ -452,14 +430,17 @@ class _HomescreenState extends State<Homescreen> with RefreshOnVisible<Homescree
                                           Divider(color: Colors.white, thickness: 1),
                                           // Chapters at 100%, from the server's
                                           // own per-chapter progress.
-                                          Text(
-                                            "${context.watch<SelectionContentProvider>().content?.completedModules ?? 0} Modules completed",
+                                          Builder(builder: (context) {
+                                            final done = context.watch<SelectionContentProvider>().content?.completedModules ?? 0;
+                                            return Text(
+                                            "$done ${done == 1 ? 'module' : 'modules'} completed",
                                             style: TextStyle(
                                               fontSize: 15.sp,
                                               fontWeight: FontWeight.w700,
                                               color: Colors.black,
                                             ),
-                                          ),
+                                          );
+                                          }),
                                         ],
                                       ),
                                     ),
@@ -519,7 +500,7 @@ class _HomescreenState extends State<Homescreen> with RefreshOnVisible<Homescree
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    "Today MCQs",
+                                    "MCQ of the Day",
                                     style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w700, color: Colors.black87),
                                   ),
                                   SizedBox(height: 12.h),

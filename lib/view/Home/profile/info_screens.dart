@@ -116,9 +116,10 @@ class LearnMoreScreen extends StatelessWidget {
             _body(
               'Home keeps what you are part-way through, plus the MCQ of the Day.\n\n'
               'QBank holds the question banks by subject, with your bookmarks.\n\n'
-              'Tests are timed grand tests — one attempt each, so treat them as '
+              'Mock Tests are timed papers — one attempt each, so treat them as '
               'the real thing.\n\n'
-              'AI Videos is the full lesson library for your selected course.',
+              'AI Videos is the full lesson library for your selected course.\n\n'
+              'Recall has the Rapid Recall decks for quick revision.',
             ),
           ],
         ),
@@ -133,7 +134,7 @@ class FaqScreen extends StatelessWidget {
 
   static const _faqs = <({String q, String a})>[
     (
-      q: 'Can I retake a grand test?',
+      q: 'Can I retake a mock test?',
       a:
           'No. Each test allows one attempt, which is what makes the score and '
           'the leaderboard mean anything. The timer starts when you begin and '

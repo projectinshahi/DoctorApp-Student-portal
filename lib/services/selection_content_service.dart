@@ -1,10 +1,11 @@
 // lib/services/selection_content_service.dart
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 
-import '../core/constant/local_storage.dart';
 import '../core/constant/api_constant.dart';
 import '../models/selection_content_model.dart';
+import 'refresh_api_services.dart';
 
 class SelectionContentResult {
   final bool isSuccess;
@@ -30,32 +31,43 @@ class SelectionContentResult {
 class SelectionContentService {
   static const String _baseUrl = ApiConstant.baseUrl;
 
+  /// Goes through [ApiClient] like every other authenticated call. It used to
+  /// run its own /auth/refresh, and at launch it raced the notification feed:
+  /// both saw the expired access token, both sent the same refresh token, the
+  /// server rotated on the first and treated the second as reuse — signing
+  /// the student out. ApiClient shares one in-flight refresh between callers.
   Future<SelectionContentResult> fetchSelectionContent() async {
-    var token = await LocalStorage.getAccessToken();
-
-    if (token == null || token.isEmpty) {
-      return SelectionContentResult.failure('Not logged in. Please log in again.', sessionExpired: true);
+    final http.Response response;
+    try {
+      response = await ApiClient.get('$_baseUrl/users/me/selection/content');
+    } on SessionExpiredException catch (e) {
+      // No token, a dead session, a refused refresh, or a blocked account.
+      // ApiClient has already cleared storage and notified the app.
+      return SelectionContentResult.failure(e.message, sessionExpired: true);
+    } on RefreshUnavailableException catch (e) {
+      // Network trouble during refresh says nothing about the session: keep
+      // the tokens and let the caller show its usual "try again" state.
+      return SelectionContentResult.failure(e.message);
+    } catch (_) {
+      return SelectionContentResult.failure(
+        'Could not reach the server. Check your connection and try again.',
+      );
     }
 
-    var response = await _request(token);
-
-    // ── If the access token expired, try refreshing once, then retry the call ──
+    // Still 401 after ApiClient's refresh-and-retry: the session is over.
     if (response.statusCode == 401) {
-      final refreshed = await _tryRefreshToken();
-      if (!refreshed) {
-        return SelectionContentResult.failure('Your session has ended. Please log in again.', sessionExpired: true);
-      }
-
-      token = await LocalStorage.getAccessToken();
-      response = await _request(token!);
-
-      if (response.statusCode == 401) {
-        return SelectionContentResult.failure('Your session has ended. Please log in again.', sessionExpired: true);
-      }
+      return SelectionContentResult.failure(
+        'Your session has ended. Please log in again.',
+        sessionExpired: true,
+      );
     }
 
-    final data = response.body.isNotEmpty ? jsonDecode(response.body) : {};
-
+    dynamic data;
+    try {
+      data = response.body.isNotEmpty ? jsonDecode(response.body) : {};
+    } catch (_) {
+      data = {};
+    }
 
     if (response.statusCode == 200) {
       return SelectionContentResult.success(
@@ -68,47 +80,5 @@ class SelectionContentService {
         ? (data['error']['message'] ?? 'Failed to load selected course content')
         : 'Failed to load selected course content';
     return SelectionContentResult.failure(message);
-  }
-
-  Future<http.Response> _request(String token) {
-    return http.get(
-      Uri.parse('$_baseUrl/users/me/selection/content'),
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer $token',
-      },
-    );
-  }
-
-  /// Calls the refresh-token endpoint and saves the new tokens on success.
-  /// Returns true if refresh succeeded, false otherwise.
-  Future<bool> _tryRefreshToken() async {
-    final refreshToken = await LocalStorage.getRefreshToken();
-    if (refreshToken == null || refreshToken.isEmpty) return false;
-
-    try {
-      final response = await http.post(
-        Uri.parse('$_baseUrl/auth/refresh'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'refreshToken': refreshToken}),
-      );
-
-      if (response.statusCode != 200) return false;
-
-      final data = jsonDecode(response.body);
-      final newAccessToken = data['accessToken'];
-      final newRefreshToken = data['refreshToken'];
-
-      if (newAccessToken == null) return false;
-
-      await LocalStorage.saveAccessToken(newAccessToken);
-      if (newRefreshToken != null) {
-        await LocalStorage.saveRefreshToken(newRefreshToken);
-      }
-
-      return true;
-    } catch (_) {
-      return false;
-    }
   }
 }

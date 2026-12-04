@@ -150,7 +150,7 @@ class _LessonVideosScreenState extends State<LessonVideosScreen> {
                 padding: EdgeInsets.symmetric(vertical: 40.h),
                 child: Text(
                   _query.isEmpty
-                      ? 'No videos in this subject yet.'
+                      ? 'No videos in this subject yet. Check back soon.'
                       : 'No videos match "$_query".',
                   textAlign: TextAlign.center,
                   style:

@@ -72,7 +72,7 @@ void main() {
     ]);
 
     expect(tester.takeException(), isNull);
-    expect(find.text('Continue Learning'), findsOneWidget);
+    expect(find.text('Continue learning'), findsOneWidget);
     expect(find.text('Cardiology'), findsOneWidget);
     expect(find.text('Obstetrics'), findsOneWidget);
   });
@@ -89,7 +89,7 @@ void main() {
     await _pumpInScrollView(tester, const []);
 
     expect(tester.takeException(), isNull);
-    expect(find.text('Continue Learning'), findsNothing);
+    expect(find.text('Continue learning'), findsNothing);
   });
 
   testWidgets('only the resumed card shows the Resume pill', (tester) async {

@@ -23,6 +23,7 @@ import '../../../widget/app_loading.dart';
 import '../../../widget/learning_plan_dialog.dart';
 import '../../../widget/loading_wave.dart';
 import '../../../widget/app_refresh.dart';
+import '../../../widget/app_snackbar.dart';
 import '../../subjectSelection/select_exam_screen.dart';
 import '../Qbank/qbank_tab.dart';
 import '../Qbank/quiz_screen.dart';
@@ -452,14 +453,14 @@ Future<void> openNotification(
       _push(context, const TestsTab());
 
     case NotificationAction.lesson:
-      final lesson = _lessonById(context, target.id);
-      if (lesson != null) {
+      final lesson = await _openableLesson(context, target.id);
+      if (lesson != null && context.mounted) {
         _push(context, StudentLessonDetailScreen(lesson: lesson));
       }
 
     case NotificationAction.quiz:
-      final lesson = _lessonById(context, target.id);
-      if (lesson != null) {
+      final lesson = await _openableLesson(context, target.id);
+      if (lesson != null && context.mounted) {
         _push(
           context,
           QuizScreen(
@@ -474,6 +475,8 @@ Future<void> openNotification(
     case NotificationAction.rapidRecall:
       if (target.id != null) {
         _push(context, RecallCardsScreen(deckId: target.id!));
+      } else {
+        _say(context, 'This recall deck is no longer available.');
       }
 
     case NotificationAction.questionBank:
@@ -500,6 +503,28 @@ Future<void> openNotification(
 
 void _push(BuildContext context, Widget screen) =>
     Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+
+void _say(BuildContext context, String message) =>
+    showAppSnackBar(context, message, kind: AppMessage.failure);
+
+/// The lesson a row names, when it can be opened. A tap that did nothing
+/// read as a broken row, so a lesson no longer in the course says so, and a
+/// premium one gets the same plan prompt as every other list.
+Future<StudentLessonModel?> _openableLesson(
+  BuildContext context,
+  int? id,
+) async {
+  final lesson = _lessonById(context, id);
+  if (lesson == null) {
+    _say(context, 'This lesson is no longer in your course.');
+    return null;
+  }
+  if (!lesson.isOpen) {
+    await showPlanRequiredDialog(context, lessonTitle: lesson.title);
+    return null;
+  }
+  return lesson;
+}
 
 /// The lesson with this id in the course tree the app already holds. Null
 /// when it is not in the student's course — locked, moved, or unpublished.

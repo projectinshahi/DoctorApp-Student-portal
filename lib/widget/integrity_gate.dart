@@ -41,7 +41,7 @@ class _IntegrityGateState extends State<IntegrityGate> {
           IntegrityVerdict.ok => widget.child,
           IntegrityVerdict.compromised => const _Blocked(
               title: 'This device is not supported',
-              body: 'Dr. SKM’s Academy does not run on rooted or '
+              body: "Dr. SKM's Academy does not run on rooted or "
                   'jailbroken devices, because course content cannot be '
                   'protected on them.\n\nPlease use a standard device.',
             ),

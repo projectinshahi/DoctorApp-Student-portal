@@ -17,7 +17,7 @@ class CourseListGetService {
     final token = await LocalStorage.getAccessToken();
 
     if (token == null || token.isEmpty) {
-      throw Exception('Admin not logged in. Please log in again.');
+      throw Exception('Not logged in. Please log in again.');
     }
 
     final queryParams = <String, String>{

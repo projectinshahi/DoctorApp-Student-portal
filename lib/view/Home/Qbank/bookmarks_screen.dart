@@ -89,7 +89,7 @@ class _BookmarksScreenState extends State<BookmarksScreen>
               style: TextStyle(fontSize: 19.sp, fontWeight: FontWeight.w800, color: Colors.black),
             ),
             Text(
-              'Your saved contents',
+              'Your saved content',
               style: TextStyle(fontSize: 11.5.sp, color: Colors.grey.shade600),
             ),
           ],
@@ -135,7 +135,7 @@ class _BookmarksScreenState extends State<BookmarksScreen>
       final questions = provider.questions;
       if (questions.isEmpty) {
         return AppRefresh.fill(
-            onRefresh: onRefresh, child: _empty('No saved MCQs yet.'));
+            onRefresh: onRefresh, child: _empty('No saved MCQs yet. Tap the bookmark on a question to keep it here.'));
       }
       return AppRefresh(
         onRefresh: onRefresh,
@@ -155,7 +155,7 @@ class _BookmarksScreenState extends State<BookmarksScreen>
       final videos = provider.videos;
       if (videos.isEmpty) {
         return AppRefresh.fill(
-            onRefresh: onRefresh, child: _empty('No saved videos yet.'));
+            onRefresh: onRefresh, child: _empty('No saved videos yet. Tap the bookmark on a video to keep it here.'));
       }
       return AppRefresh(
         onRefresh: onRefresh,
@@ -175,7 +175,7 @@ class _BookmarksScreenState extends State<BookmarksScreen>
         .toList();
     if (lessons.isEmpty) {
       return AppRefresh.fill(
-          onRefresh: onRefresh, child: _empty('Nothing saved here yet.'));
+          onRefresh: onRefresh, child: _empty('Nothing saved here yet. Tap the bookmark on a lesson to keep it here.'));
     }
 
     return AppRefresh(

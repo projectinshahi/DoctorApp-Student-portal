@@ -109,7 +109,7 @@ class TestQuestionPalette extends StatelessWidget {
                   shape:
                       RoundedRectangleBorder(borderRadius: BorderRadius.circular(28.r)),
                 ),
-                child: Text('SUBMIT',
+                child: Text('Submit',
                     style: TextStyle(
                         fontSize: 15.sp,
                         fontWeight: FontWeight.w700,

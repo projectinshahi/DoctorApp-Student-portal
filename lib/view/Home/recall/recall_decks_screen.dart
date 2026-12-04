@@ -97,7 +97,7 @@ class _RecallDecksScreenState extends State<RecallDecksScreen> {
               onRefresh: _refresh,
               child: recall.featureLocked
                   ? const PlanRequiredNotice(feature: 'Rapid Recall')
-                  : const RecallMessage(text: 'No recall cards here yet.'))
+                  : const RecallMessage(text: 'No recall cards here yet. Check back soon.'))
           : AppRefresh(
             onRefresh: _refresh,
             child: ListView(

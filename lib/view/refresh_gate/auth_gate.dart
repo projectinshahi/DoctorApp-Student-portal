@@ -38,6 +38,7 @@ import '../../services/notification_service.dart';
 import '../../repository/selection_content_provider.dart';
 import '../Authendication/login/login_screen.dart';
 import '../Home/notifications/notifications_screen.dart';
+import '../../models/notification_model.dart';
 import '../subjectSelection/select_exam_screen.dart';
 
 /// A sign-in that just happened, as opposed to a session restored at launch.
@@ -206,12 +207,13 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
     });
   }
 
-  /// Where a tapped notification goes: the Notifications screen, with the
-  /// one that was tapped at the top of it.
+  /// Where a tapped notification goes: straight to what it names, with the
+  /// Notifications screen underneath it.
   ///
-  /// The screen is where a student looks for what arrived, and the alert's
-  /// own row still opens what it names — home when it is about the course
-  /// they already have, the picker when it is about another.
+  /// A student who taps "New video lesson" expects the lesson, not a list to
+  /// tap again. The list stays below, so Back lands where a student looks for
+  /// what else arrived. A tap the app cannot route (an announcement, a type
+  /// it has not heard of) stops at the list, as before.
   Future<void> _openFromNotification(Map<String, dynamic> data) async {
     if (_auth?.status != AuthStatus.authenticated) {
       // Tapped before the session was restored. _warmUp picks it up.
@@ -220,9 +222,36 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
     }
 
     final navigatorContext = navigatorKey.currentContext;
-    if (navigatorContext != null) {
-      await NotificationsScreen.open(navigatorContext);
+    if (navigatorContext == null) return;
+
+    // Not awaited: push's future completes when the list is closed.
+    unawaited(NotificationsScreen.open(navigatorContext));
+
+    final item = NotificationItem(
+      id: 0,
+      type: '${data['type'] ?? ''}',
+      title: '',
+      body: '',
+      data: {
+        for (final entry in data.entries) entry.key: '${entry.value}',
+      },
+    );
+    if (targetOf(item).action == NotificationAction.none) return;
+
+    // Lessons are looked up in the course tree, which a cold start has not
+    // fetched yet. Without it every lesson would read as "no longer in your
+    // course".
+    final content = navigatorContext.read<SelectionContentProvider>();
+    if (content.content == null) {
+      try {
+        await content.loadContent();
+      } catch (_) {
+        // The lookup below says so if the lesson still cannot be found.
+      }
     }
+    final current = navigatorKey.currentContext;
+    if (current == null || !current.mounted) return;
+    await openNotification(current, item);
   }
 
   /// Holds the logo animation for [welcomeHold] after a sign-in.
