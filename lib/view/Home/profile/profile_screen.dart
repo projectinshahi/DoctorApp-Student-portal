@@ -881,12 +881,16 @@ class _ProfileMenuItem extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w400,
-                color: AppColor.Buttontextcolor,
+            // Expanded, so a long label wraps beside the chevron instead of
+            // pushing it off a narrow screen with large text.
+            Expanded(
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w400,
+                  color: AppColor.Buttontextcolor,
+                ),
               ),
             ),
             Icon(

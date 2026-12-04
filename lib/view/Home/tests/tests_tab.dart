@@ -95,7 +95,7 @@ class _TestsTabState extends State<TestsTab> with RefreshOnVisible<TestsTab> {
         // "select a course" is telling them to redo something they have
         // already done. build() refetches the moment it lands.
         _loading = content.isLoading;
-        _error = _loading ? null : 'Select a course to see its tests.';
+        _error = _loading ? null : 'Select a course to see its mock tests.';
       });
       return;
     }
@@ -203,9 +203,9 @@ class _TestsTabState extends State<TestsTab> with RefreshOnVisible<TestsTab> {
           ],
           body: TabBarView(
             children: [
-              _list(_pending, emptyText: 'No tests waiting for you right now.'),
+              _list(_pending, emptyText: 'No mock tests waiting for you right now.'),
               _list(_attempted,
-                  emptyText: 'Nothing marked yet. Sit a test and it lands here.'),
+                  emptyText: 'Nothing marked yet. Sit a mock test and it lands here.'),
             ],
           ),
         ),
@@ -568,18 +568,29 @@ class _CompletedCard extends StatelessWidget {
                       valueColor: AlwaysStoppedAnimation<Color>(color),
                     ),
                   ),
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text('$score',
-                          style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w800,
-                              color: color)),
-                      Text('of ${outOf.toStringAsFixed(0)}',
-                          style: TextStyle(
-                              fontSize: 8.5.sp, color: Colors.grey.shade600)),
-                    ],
+                  // Shrunk to fit inside the ring rather than wrapped: a score
+                  // like 187.25, or any score with large text on, is wider
+                  // than the ring and used to break onto a third line and
+                  // spill out of the bottom.
+                  Padding(
+                    padding: const EdgeInsets.all(7),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text('$score',
+                              style: TextStyle(
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.w800,
+                                  color: color)),
+                          Text('of ${outOf.toStringAsFixed(0)}',
+                              style: TextStyle(
+                                  fontSize: 8.5.sp,
+                                  color: Colors.grey.shade600)),
+                        ],
+                      ),
+                    ),
                   ),
                 ],
               ),

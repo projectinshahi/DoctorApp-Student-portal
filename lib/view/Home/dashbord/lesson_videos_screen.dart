@@ -292,7 +292,12 @@ class _VideoRow extends StatelessWidget {
                     ),
                   ],
                   SizedBox(height: 5.h),
-                  Row(
+                  // Wrap, so the chip moves under the view count when large
+                  // text leaves no room beside it.
+                  Wrap(
+                    spacing: 8.w,
+                    runSpacing: 4.h,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       if (part.viewsLabel != null)
                         Text(part.viewsLabel!,
@@ -301,7 +306,6 @@ class _VideoRow extends StatelessWidget {
                       // Both tiers are labelled. A padlock says this
                       // student cannot open it; only the chip says what it
                       // would take, and a row with neither reads as broken.
-                      if (part.viewsLabel != null) SizedBox(width: 8.w),
                       AccessChip(accessType: part.accessType),
                     ],
                   ),

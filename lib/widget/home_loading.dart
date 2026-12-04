@@ -10,6 +10,8 @@
 // It mirrors the home screen's own blocks: the green header, the welcome card, the MCQ card, then the pair of Continue Learning
 // cards. The page fills in where it is going to be rather than appearing from
 // behind a spinner.
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -38,8 +40,13 @@ class HomeLoading extends StatelessWidget {
             Container(
               width: double.infinity,
               // Same box as the real header: 60.h above a 40.h row, 28.h
-              // below it.
-              padding: EdgeInsets.fromLTRB(20.w, 60.h, 20.w, 28.h),
+              // below it — and, like it, never above the status bar.
+              padding: EdgeInsets.fromLTRB(
+                20.w,
+                math.max(60.h, MediaQuery.viewPaddingOf(context).top + 8),
+                20.w,
+                28.h,
+              ),
               decoration: BoxDecoration(
                 color: AppColor.buttoncolor,
                 borderRadius: BorderRadius.only(

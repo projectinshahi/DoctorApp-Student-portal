@@ -66,9 +66,9 @@ class _AttemptViewState extends State<_AttemptView> {
     final leave = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Leave the test?'),
+        title: const Text('Leave the mock test?'),
         content: Text(
-          'Your answers are saved, and you can resume from the tests list. '
+          'Your answers are saved, and you can resume from the mock tests list. '
           'The timer keeps running while you are away.',
           style: TextStyle(fontSize: 13.sp, height: 1.4),
         ),
@@ -92,7 +92,7 @@ class _AttemptViewState extends State<_AttemptView> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Submit this test?'),
+        title: const Text('Submit this mock test?'),
         content: Text(
           skipped > 0
               ? '$skipped of ${provider.totalQuestions} questions are unanswered. '
@@ -266,7 +266,7 @@ class _AttemptViewState extends State<_AttemptView> {
 
     final question = provider.currentQuestion;
     if (question == null) {
-      return const _Message(text: 'This test has no questions yet.');
+      return const _Message(text: 'This mock test has no questions yet.');
     }
 
     return Column(
@@ -350,12 +350,19 @@ class _ProgressStrip extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('${provider.currentIndex + 1} of ${provider.questions.length}',
-                  style: TextStyle(
-                      fontSize: 12.sp, fontWeight: FontWeight.w600, color: Colors.grey.shade700)),
-              Text('Answered ${provider.answeredCount}/${provider.totalQuestions}',
-                  style: TextStyle(
-                      fontSize: 12.sp, fontWeight: FontWeight.w600, color: _kPrimary)),
+              // Flexible: wrap rather than overflow with large text.
+              Flexible(
+                child: Text('${provider.currentIndex + 1} of ${provider.questions.length}',
+                    style: TextStyle(
+                        fontSize: 12.sp, fontWeight: FontWeight.w600, color: Colors.grey.shade700)),
+              ),
+              SizedBox(width: 8.w),
+              Flexible(
+                child: Text('Answered ${provider.answeredCount}/${provider.totalQuestions}',
+                    textAlign: TextAlign.end,
+                    style: TextStyle(
+                        fontSize: 12.sp, fontWeight: FontWeight.w600, color: _kPrimary)),
+              ),
             ],
           ),
           SizedBox(height: 8.h),

@@ -136,7 +136,7 @@ class FaqScreen extends StatelessWidget {
     (
       q: 'Can I retake a mock test?',
       a:
-          'No. Each test allows one attempt, which is what makes the score and '
+          'No. Each mock test allows one attempt, which is what makes the score and '
           'the leaderboard mean anything. The timer starts when you begin and '
           'cannot be paused — it keeps running if you close the app.',
     ),
@@ -174,11 +174,13 @@ class FaqScreen extends StatelessWidget {
       title: 'FAQ',
       children: [
         for (final faq in _faqs) ...[
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(14.r),
-            ),
+          // Material, not a decorated Container: the tile's ink splash is
+          // drawn on the nearest Material, and under an opaque white box it
+          // was painted out of sight — a tap that showed no response.
+          Material(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14.r),
+            clipBehavior: Clip.antiAlias,
             child: Theme(
               // The default expansion tile draws grey divider lines that cut
               // across the rounded card.

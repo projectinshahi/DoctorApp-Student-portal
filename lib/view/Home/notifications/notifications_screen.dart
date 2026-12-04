@@ -88,7 +88,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         child: _Message(
           text:
               feed.errorMessage ??
-              'Nothing yet. New tests, lessons and quizzes for your course '
+              'Nothing yet. New mock tests, lessons and quizzes for your course '
                   'will show up here.',
         ),
       );

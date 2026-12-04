@@ -445,13 +445,21 @@ class _LeaderboardTab extends StatelessWidget {
       children: [
         Padding(
           padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 8.h),
+          // Flexible, so on a narrow phone or with large text the two
+          // labels wrap rather than run off the right edge.
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('${board.totalParticipants} ${board.totalParticipants == 1 ? 'participant' : 'participants'}',
-                  style: TextStyle(fontSize: 12.sp, color: Colors.grey.shade700)),
-              const Spacer(),
-              Text('Score ranks · time breaks ties',
-                  style: TextStyle(fontSize: 11.sp, color: Colors.grey.shade600)),
+              Flexible(
+                child: Text('${board.totalParticipants} ${board.totalParticipants == 1 ? 'participant' : 'participants'}',
+                    style: TextStyle(fontSize: 12.sp, color: Colors.grey.shade700)),
+              ),
+              SizedBox(width: 12.w),
+              Flexible(
+                child: Text('Score ranks · time breaks ties',
+                    textAlign: TextAlign.end,
+                    style: TextStyle(fontSize: 11.sp, color: Colors.grey.shade600)),
+              ),
             ],
           ),
         ),

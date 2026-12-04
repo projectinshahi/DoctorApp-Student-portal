@@ -359,13 +359,20 @@ class _QuestionView extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    "${provider.currentIndex + 1} of $total",
-                    style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600, color: Colors.grey.shade700),
+                  // Flexible: wrap rather than overflow with large text.
+                  Flexible(
+                    child: Text(
+                      "${provider.currentIndex + 1} of $total",
+                      style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600, color: Colors.grey.shade700),
+                    ),
                   ),
-                  Text(
-                    "Attempted ${provider.attemptedCount}/${provider.totalQuestions}",
-                    style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600, color: _kPrimary),
+                  SizedBox(width: 8.w),
+                  Flexible(
+                    child: Text(
+                      "Attempted ${provider.attemptedCount}/${provider.totalQuestions}",
+                      textAlign: TextAlign.end,
+                      style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600, color: _kPrimary),
+                    ),
                   ),
                 ],
               ),
