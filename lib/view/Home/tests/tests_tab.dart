@@ -308,7 +308,7 @@ class _Header extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Tests',
+                  Text('Mock Tests',
                       style: TextStyle(
                           fontSize: 20.sp,
                           fontWeight: FontWeight.w800,

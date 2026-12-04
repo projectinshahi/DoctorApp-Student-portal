@@ -129,7 +129,7 @@ class DemoTestService extends TestService {
   Future<List<TestSummary>> fetchTests(int courseId) async {
     final free = _test(
       id: freeTestId,
-      name: 'Sample grand test — circulation and genetics',
+      name: 'Sample mock test — circulation and genetics',
       questions: _questions.length,
       minutes: _duration,
       premium: false,
@@ -174,7 +174,7 @@ class DemoTestService extends TestService {
       'secondsRemaining': _secondsRemaining(),
       'test': {
         'id': freeTestId,
-        'name': 'Sample grand test — circulation and genetics',
+        'name': 'Sample mock test — circulation and genetics',
         'totalQuestions': _questions.length,
         'durationMinutes': _duration,
         'marksCorrect': _right,

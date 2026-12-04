@@ -158,7 +158,7 @@ class _QbankSubjectsScreenState extends State<QbankSubjectsScreen>
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 32.w),
                   child: Text(
-                    "No MCQ subjects in this topic yet.",
+                    "No MCQ subjects in this topic yet. Check back soon.",
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 13.sp, color: Colors.grey.shade600),
                   ),

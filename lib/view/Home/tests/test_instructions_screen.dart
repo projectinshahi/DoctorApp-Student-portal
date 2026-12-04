@@ -72,7 +72,7 @@ class TestInstructionsScreen extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(26.r)),
               ),
-              child: Text('YES',
+              child: Text('Yes, start',
                   style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700)),
             ),
           ),
@@ -80,7 +80,7 @@ class TestInstructionsScreen extends StatelessWidget {
             width: double.infinity,
             child: TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
-              child: Text('No, may be later',
+              child: Text('No, maybe later',
                   style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w600,

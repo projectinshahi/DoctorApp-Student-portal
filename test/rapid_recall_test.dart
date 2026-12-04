@@ -915,7 +915,7 @@ void main() {
       await _pump(tester, provider, const RecallTopicsScreen());
 
       expect(find.text('No course selected yet.'), findsOneWidget);
-      expect(find.text('No recall cards here yet.'), findsNothing);
+      expect(find.text('No recall cards here yet. Check back soon.'), findsNothing);
     });
   });
 

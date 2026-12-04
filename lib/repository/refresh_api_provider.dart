@@ -238,14 +238,21 @@ class AuthProvider extends ChangeNotifier {
       } catch (_) {}
       throw Exception(message ?? 'Could not delete the account. Try again.');
     }
-    await signOut();
+    await signOut(notifyServer: false);
   }
 
-  Future<void> signOut() async {
+  /// The student's own sign-out (and the end of [deleteAccount]).
+  ///
+  /// [AuthService.signOut] removes the FCM token and ends the session on the
+  /// server before clearing local storage. A session the server ended itself
+  /// (SESSION_ENDED, REFRESH_TOKEN_REUSED, a blocked account) never comes
+  /// through here: ApiClient clears storage and reports it via
+  /// onSessionExpired, so there is no logout call to loop on.
+  Future<void> signOut({bool notifyServer = true}) async {
     _isLoggingOut = true;
     notifyListeners();
 
-    await _authService.signOut();
+    await _authService.signOut(notifyServer: notifyServer);
 
     _status = AuthStatus.unauthenticated;
     _sessionMessage = null;

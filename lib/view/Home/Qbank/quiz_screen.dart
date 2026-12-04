@@ -341,7 +341,7 @@ class _QuestionView extends StatelessWidget {
       primaryLabel = "Saving…";
       onPrimary = null;
     } else if (provider.isLastQuestion) {
-      primaryLabel = "Submit Quiz";
+      primaryLabel = "Submit quiz";
       onPrimary = () => _submitQuiz(context, provider);
     } else {
       primaryLabel = submitted ? "Next" : "Skip";
@@ -1278,7 +1278,7 @@ class _FailureView extends StatelessWidget {
       case QuizErrorKind.noCourseSelected:
         return _EmptyState(
           icon: Icons.school_outlined,
-          title: "Choose your exam first",
+          title: "Choose your course first",
           message: failure.message.isEmpty
               ? "Select a course before opening a lesson."
               : failure.message,

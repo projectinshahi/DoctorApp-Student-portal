@@ -2,6 +2,9 @@ import '../../../widget/app_logo.dart';
 import 'package:dr_app/core/theam/app_color.dart';
 import 'package:dr_app/view/Authendication/login/Sign_in_screen.dart';
 import 'package:dr_app/view/Authendication/login/sign-up_screen.dart';
+import 'package:dr_app/view/Home/profile/privacy_policy_screen.dart';
+import 'package:dr_app/view/Home/profile/terms_screen.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import 'package:provider/provider.dart';
@@ -19,6 +22,27 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  static const _linkStyle = TextStyle(
+    color: Colors.black54,
+    decoration: TextDecoration.underline,
+  );
+
+  late final _termsTap = TapGestureRecognizer()
+    ..onTap = () => _open(const TermsScreen());
+  late final _privacyTap = TapGestureRecognizer()
+    ..onTap = () => _open(const PrivacyPolicyScreen());
+
+  void _open(Widget screen) {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+  }
+
+  @override
+  void dispose() {
+    _termsTap.dispose();
+    _privacyTap.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -135,7 +159,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           );
                         },
                         child: Text(
-                          "Sign up with E.mail",
+                          "Sign up with email",
                           style: TextStyle(
                             fontSize: 16.sp,
                             color: AppColor.Buttontextcolor,
@@ -179,8 +203,25 @@ class _LoginScreenState extends State<LoginScreen> {
 
               SizedBox(height: 25.h),
 
-              Text(
-                "By signing up, you accept to the\nTerms and Conditions and Privacy Policy",
+              // Both documents open from here, the same screens Profile
+              // links to: agreeing to text you cannot open is no agreement.
+              Text.rich(
+                TextSpan(
+                  text: "By signing up, you agree to the\n",
+                  children: [
+                    TextSpan(
+                      text: "Terms & Conditions",
+                      style: _linkStyle,
+                      recognizer: _termsTap,
+                    ),
+                    const TextSpan(text: " and "),
+                    TextSpan(
+                      text: "Privacy Policy",
+                      style: _linkStyle,
+                      recognizer: _privacyTap,
+                    ),
+                  ],
+                ),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14.sp,

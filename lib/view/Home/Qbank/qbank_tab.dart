@@ -113,7 +113,7 @@ class _QbankTabState extends State<QbankTab> with RefreshOnVisible<QbankTab> {
                   style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.w700, color: Colors.black),
                 ),
                 Text(
-                  provider.content?.course?.title ?? "Core clinical subjects for prometric exams",
+                  provider.content?.course?.title ?? "Core clinical subjects for Prometric exams",
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 11.sp, color: Colors.grey.shade600),
@@ -237,7 +237,7 @@ class _QbankTabState extends State<QbankTab> with RefreshOnVisible<QbankTab> {
                       child: Text(
                         _query.isNotEmpty
                             ? "No topics match \"$_query\"."
-                            : "No MCQ topics in your selected course yet.",
+                            : "No MCQ topics in your selected course yet. Check back soon.",
                         style: TextStyle(fontSize: 13.sp, color: Colors.grey.shade600),
                       ),
                     )

@@ -182,6 +182,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                     keyboardType: TextInputType.phone,
                     decoration: InputDecoration(
                       labelText: "Phone",
+                      helperText: "Optional. Include your country code.",
                       filled: true,
                       fillColor: Colors.white,
                       border: OutlineInputBorder(
@@ -389,8 +390,22 @@ class _ProfileScreenState extends State<ProfileScreen>
             }
 
             if (provider.profile == null) {
+              // Says what to do next, not only what went wrong.
               return Center(
-                child: Text(provider.errorMessage ?? 'Failed to load profile'),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      provider.errorMessage ?? 'Failed to load profile',
+                      textAlign: TextAlign.center,
+                    ),
+                    SizedBox(height: 8.h),
+                    TextButton(
+                      onPressed: onRefresh,
+                      child: const Text('Retry'),
+                    ),
+                  ],
+                ),
               );
             }
 
@@ -617,7 +632,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                                       ? "Currently: ${profile.selectedCourse!.title}"
                                             " — ${profile.selectedCourseType!.title}"
                                       : "Currently: ${profile.selectedCourse!.title}")
-                                : "No exam selected yet",
+                                : "No course selected yet",
                             style: TextStyle(
                               fontSize: 13.sp,
                               fontWeight: FontWeight.w400,

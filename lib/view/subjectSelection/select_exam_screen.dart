@@ -186,7 +186,7 @@ class _ExamSelectionScreenState extends State<ExamSelectionScreen> {
               ),
               const TextSpan(
                 text:
-                    '.\n\nHome, QBank, AI Videos and Rapid Recall will '
+                    '.\n\nHome, QBank, Mock Tests, AI Videos and Rapid Recall will '
                     'show the new course.',
               ),
             ],
@@ -335,6 +335,18 @@ class _ExamSelectionScreenState extends State<ExamSelectionScreen> {
           backgroundColor: Colors.transparent,
           elevation: 0,
           automaticallyImplyLeading: false,
+          // Opened to change course, there is somewhere to go back to, and a
+          // screen with no way out but the system gesture reads as a trap.
+          leading: isRootScreen
+              ? null
+              : IconButton(
+                  onPressed: () => Navigator.maybePop(context),
+                  icon: Icon(
+                    Icons.chevron_left_rounded,
+                    size: 30.sp,
+                    color: Colors.black,
+                  ),
+                ),
           title: Text(
             "Your courses",
             style: TextStyle(
@@ -444,7 +456,7 @@ class _ExamSelectionScreenState extends State<ExamSelectionScreen> {
                 onRefresh: () => provider.fetchCourses(),
                 child: Center(
                   child: Text(
-                    "No courses available.",
+                    "No courses available yet. Pull down to refresh.",
                     style: TextStyle(fontSize: 16.sp, color: Colors.grey),
                   ),
                 ),

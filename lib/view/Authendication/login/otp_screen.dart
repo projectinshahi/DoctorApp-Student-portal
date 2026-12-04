@@ -10,6 +10,7 @@ import '../../../core/theam/app_color.dart';
 import '../../../repository/google_sign_in_provider.dart';
 import '../../../repository/refresh_api_provider.dart';
 import '../../../widget/app_loading_screen.dart';
+import '../../../widget/app_snackbar.dart';
 import '../../../widget/login_refused_dialog.dart';
 
 /// The 6-digit code emailed at signup, or at every email login when
@@ -71,18 +72,21 @@ class _OtpScreenState extends State<OtpScreen> {
 
   Future<void> _resend() async {
     final viewModel = context.read<GoogleSignInIntergration>();
-    if (widget.isLogin) {
-      await viewModel.loginWithEmail(widget.email, widget.password!);
-    } else {
-      await viewModel.resendOtp(widget.email);
-    }
+    final String? problem = widget.isLogin
+        ? (await viewModel.loginWithEmail(widget.email, widget.password!))
+            ?.message
+        : await viewModel.resendOtp(widget.email);
     if (!mounted) return;
+    if (problem != null) {
+      // Refused or unreachable: no code is coming, so say why and leave the
+      // button ready to try again rather than promising one.
+      setState(() => _error = problem);
+      return;
+    }
     _codeController.clear();
     setState(() => _error = null);
     _startTimer();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('A new code is on its way.')));
+    showAppSnackBar(context, 'A new code is on its way.');
   }
 
   Future<void> _verify() async {
@@ -312,15 +316,14 @@ class _OtpScreenState extends State<OtpScreen> {
                     ),
                   ),
 
-                  if (widget.isLogin) ...[
-                    SizedBox(height: 12.h),
-                    Text(
-                      "The code expires in 10 minutes. Check your spam folder "
-                      "if you don't see it.",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 13.sp, color: Colors.grey),
-                    ),
-                  ],
+                  // Both codes last 10 minutes (OTP_TTL_MS on the server).
+                  SizedBox(height: 12.h),
+                  Text(
+                    "The code expires in 10 minutes. Check your spam folder "
+                    "if you don't see it.",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 13.sp, color: Colors.grey),
+                  ),
                 ],
               ),
             ),

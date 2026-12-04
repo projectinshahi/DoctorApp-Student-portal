@@ -250,7 +250,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                       letterSpacing: 0,
                                     ),
                                     decoration: InputDecoration(
-                                      hintText: "Sign up with E.mail",
+                                      hintText: "Enter your email",
                                       hintStyle: TextStyle(
                                         fontWeight: FontWeight.w500,
                                         fontSize: 16.sp,
@@ -309,6 +309,21 @@ class _SignupScreenState extends State<SignupScreen> {
                                               !_obscurePassword,
                                         ),
                                       ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              // The hint goes once they type; the rule should
+                              // not wait for an error to reappear.
+                              Padding(
+                                padding: EdgeInsets.only(top: 6.h, left: 4.w),
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    'At least 8 characters. We email a 6-digit code to confirm the address.',
+                                    style: TextStyle(
+                                      fontSize: 12.sp,
+                                      color: Colors.grey,
                                     ),
                                   ),
                                 ),
@@ -373,7 +388,7 @@ class _SignupScreenState extends State<SignupScreen> {
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 8.w),
                               child: Text(
-                                "Or sign-Up with",
+                                "Or sign up with",
                                 style: TextStyle(
                                   fontSize: 16.sp,
                                   fontWeight: FontWeight.w500,

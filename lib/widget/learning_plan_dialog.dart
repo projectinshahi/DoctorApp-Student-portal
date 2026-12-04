@@ -98,7 +98,7 @@ class LearningPlanGate extends StatelessWidget {
 /// The same words and the same way out as the notice on home: a plan is not
 /// something the app can sell, so every road here leads to the website.
 class PlanRequiredNotice extends StatelessWidget {
-  /// What they cannot reach: "Rapid Recall", "Grand Tests".
+  /// What they cannot reach: "Rapid Recall", "Mock Tests".
   final String feature;
 
   const PlanRequiredNotice({super.key, required this.feature});

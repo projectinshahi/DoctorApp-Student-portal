@@ -16,7 +16,7 @@ import 'package:flutter/material.dart';
 import '../core/theam/app_color.dart';
 
 class AppBottomNav extends StatelessWidget {
-  /// 0 Home · 1 QBank · 2 Tests · 3 AI Videos · 4 Recall.
+  /// 0 Home · 1 QBank · 2 Mock Tests · 3 AI Videos · 4 Recall.
   final int currentIndex;
   final ValueChanged<int> onTap;
 
@@ -29,7 +29,7 @@ class AppBottomNav extends StatelessWidget {
   static const List<(IconData, String)> _items = [
     (Icons.home_rounded, 'Home'),
     (Icons.help_outline_rounded, 'QBank'),
-    (Icons.description_outlined, 'Tests'),
+    (Icons.description_outlined, 'Mock Tests'),
     (Icons.play_circle_outline_rounded, 'AI Videos'),
     (Icons.water_drop_outlined, 'Recall'),
   ];

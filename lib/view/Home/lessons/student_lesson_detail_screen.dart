@@ -952,7 +952,7 @@ class _StudentLessonDetailScreenState extends State<StudentLessonDetailScreen> {
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30.r)),
           ),
           icon: Icon(Icons.description_outlined, size: 20.sp),
-          label: Text('View Notes', style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w700)),
+          label: Text('View notes', style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w700)),
         ),
       ),
     );
@@ -1087,7 +1087,7 @@ class _StudentLessonDetailScreenState extends State<StudentLessonDetailScreen> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30.r)),
                 ),
                 icon: Icon(Icons.play_arrow_rounded, size: 20.sp),
-                label: Text('Start Quiz', style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w700)),
+                label: Text('Start quiz', style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w700)),
               ),
             ),
           ],
@@ -1276,7 +1276,7 @@ class _StudentLessonDetailScreenState extends State<StudentLessonDetailScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          isVideoAvailable ? _lesson.title : 'Lesson Details',
+          isVideoAvailable ? _lesson.title : 'Lesson details',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(color: Colors.black87, fontSize: 16.sp, fontWeight: FontWeight.w700),

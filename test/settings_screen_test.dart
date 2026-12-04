@@ -94,7 +94,7 @@ void main() {
       expect(find.text(label), findsOneWidget, reason: label);
     }
     for (final row in [
-      'Push notification',
+      'Push notifications',
       'Daily study reminder',
       'Sound effect',
       'Usage analytics',
@@ -110,7 +110,7 @@ void main() {
       (tester) async {
     await _pump(tester);
 
-    expect(_switchFor(tester, 'Push notification').value, isTrue);
+    expect(_switchFor(tester, 'Push notifications').value, isTrue);
     expect(_switchFor(tester, 'Daily study reminder').value, isFalse);
     expect(_switchFor(tester, 'Sound effect').value, isFalse);
     // Consent a student has not given is never the default.
@@ -152,11 +152,11 @@ void main() {
     final notifications = FakeNotifications();
     await _pump(tester, notifications: notifications);
 
-    await tester.tap(find.byWidget(_switchFor(tester, 'Push notification')));
+    await tester.tap(find.byWidget(_switchFor(tester, 'Push notifications')));
     await tester.pumpAndSettle();
 
     expect(notifications.calls, ['unsubscribe', 'unregister']);
-    expect(_switchFor(tester, 'Push notification').value, isFalse);
+    expect(_switchFor(tester, 'Push notifications').value, isFalse);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool(SettingsKeys.pushNotifications), isFalse);
   });
@@ -175,7 +175,7 @@ void main() {
       (tester) async {
     await _pump(tester, notifications: FakeNotifications()..available = false);
 
-    final push = _switchFor(tester, 'Push notification');
+    final push = _switchFor(tester, 'Push notifications');
     expect(push.onChanged, isNull);
     expect(push.value, isFalse);
     expect(find.text('Not available on this device yet'), findsWidgets);
@@ -190,7 +190,7 @@ void main() {
     });
     await _pump(tester);
 
-    expect(_switchFor(tester, 'Push notification').value, isFalse);
+    expect(_switchFor(tester, 'Push notifications').value, isFalse);
     expect(_switchFor(tester, 'Daily study reminder').value, isTrue);
     expect(_switchFor(tester, 'Sound effect').value, isTrue);
     expect(find.text('7:30 AM'), findsOneWidget);

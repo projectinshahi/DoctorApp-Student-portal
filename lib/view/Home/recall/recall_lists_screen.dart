@@ -118,7 +118,7 @@ class _RecallTopicsScreenState extends State<RecallTopicsScreen>
     } else if (topics.isEmpty) {
       body = AppRefresh.fill(
           onRefresh: onRefresh,
-          child: const RecallMessage(text: 'No recall cards here yet.'));
+          child: const RecallMessage(text: 'No recall cards here yet. Check back soon.'));
     } else {
       final topic = _current(topics);
       final lessons = recall.lessonsIn(topic.id);

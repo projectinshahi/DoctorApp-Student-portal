@@ -357,7 +357,15 @@ class NotificationService {
     try {
       // Server first: after deleteToken() the value is gone, and the row would
       // be left behind against the student who just signed out.
-      final token = await FirebaseMessaging.instance.getToken();
+      //
+      // Only while signed in: the DELETE needs the access token. AuthService
+      // .signOut() calls this before clearing storage; the second call, from
+      // SettingsProvider.clearForSignOut() after the sign-out, has nothing
+      // to authenticate with and only deletes the local token.
+      final accessToken = await LocalStorage.getAccessToken();
+      final token = accessToken == null || accessToken.isEmpty
+          ? null
+          : await FirebaseMessaging.instance.getToken();
       if (token != null) {
         // In the query string because ApiClient.delete sends no body.
         await ApiClient.delete('$tokenUrl?token=${Uri.encodeComponent(token)}');

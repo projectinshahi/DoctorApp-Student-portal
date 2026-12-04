@@ -141,7 +141,7 @@ class _ResultTab extends StatelessWidget {
               ),
             ),
             icon: Icon(Icons.fact_check_outlined, size: 19.sp),
-            label: Text('REVIEW ANSWERS',
+            label: Text('Review answers',
                 style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w700,
@@ -447,7 +447,7 @@ class _LeaderboardTab extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 8.h),
           child: Row(
             children: [
-              Text('${board.totalParticipants} participants',
+              Text('${board.totalParticipants} ${board.totalParticipants == 1 ? 'participant' : 'participants'}',
                   style: TextStyle(fontSize: 12.sp, color: Colors.grey.shade700)),
               const Spacer(),
               Text('Score ranks · time breaks ties',

@@ -1,6 +1,11 @@
 import 'dart:convert';
+import 'dart:io';
 
+import 'package:dr_app/services/refresh_api_services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// The decision the API client makes on an auth failure.
 ///
@@ -113,6 +118,119 @@ void main() {
       const message = 'You were signed out because your account was accessed '
           'on another device.';
       expect(bannerFor(hadToken: true, serverMessage: message), message);
+    });
+  });
+
+  // These drive the real ApiClient through an injected http client: an API
+  // call answers 401 INVALID_TOKEN (expired access token), and /refresh
+  // answers whatever the case needs.
+  group('a failed /refresh only signs out on a definitive answer', () {
+    const apiUrl = 'https://example.test/api/thing';
+    late List<String?> expiredWith;
+    late int refreshCalls;
+
+    setUp(() {
+      SharedPreferences.setMockInitialValues({
+        'access_token': 'old-access',
+        'refresh_token': 'old-refresh',
+      });
+      expiredWith = [];
+      refreshCalls = 0;
+      ApiClient.onSessionExpired = expiredWith.add;
+    });
+
+    tearDown(() {
+      ApiClient.httpClient = null;
+      ApiClient.onSessionExpired = null;
+    });
+
+    /// [onRefresh] answers /refresh; the API call answers 401 to the old
+    /// token and 200 to anything else.
+    void install(Future<http.Response> Function() onRefresh) {
+      ApiClient.httpClient = MockClient((req) async {
+        if (req.url.path.endsWith('/auth/refresh')) {
+          refreshCalls++;
+          return onRefresh();
+        }
+        if (req.headers['Authorization'] == 'Bearer old-access') {
+          return http.Response(_err('INVALID_TOKEN'), 401);
+        }
+        return http.Response('{"ok":true}', 200);
+      });
+    }
+
+    Future<String?> storedRefreshToken() async =>
+        (await SharedPreferences.getInstance()).getString('refresh_token');
+
+    test('a 500 from /refresh keeps the session', () async {
+      install(() async => http.Response(_err('INTERNAL'), 500));
+
+      await expectLater(ApiClient.get(apiUrl),
+          throwsA(isA<RefreshUnavailableException>()));
+      expect(expiredWith, isEmpty);
+      expect(await storedRefreshToken(), 'old-refresh');
+    });
+
+    test('a gateway 502 page (not JSON) keeps the session', () async {
+      install(() async => http.Response('<html>Bad Gateway</html>', 502));
+
+      await expectLater(ApiClient.get(apiUrl),
+          throwsA(isA<RefreshUnavailableException>()));
+      expect(expiredWith, isEmpty);
+      expect(await storedRefreshToken(), 'old-refresh');
+    });
+
+    test('a network error during /refresh keeps the session', () async {
+      install(() async => throw const SocketException('no route to host'));
+
+      final error = await ApiClient.get(apiUrl).then<Object?>(
+          (_) => null,
+          onError: (Object e) => e);
+      expect(error, isA<RefreshUnavailableException>());
+      // Not a SessionExpiredException: services map that to "signed out".
+      expect(error, isNot(isA<SessionExpiredException>()));
+      expect(expiredWith, isEmpty);
+      expect(await storedRefreshToken(), 'old-refresh');
+    });
+
+    test('after a failed refresh the next request refreshes again', () async {
+      var fail = true;
+      install(() async => fail
+          ? http.Response('', 503)
+          : http.Response(
+              jsonEncode({'accessToken': 'new-access', 'refreshToken': 'new-refresh'}),
+              200));
+
+      await expectLater(ApiClient.get(apiUrl),
+          throwsA(isA<RefreshUnavailableException>()));
+      fail = false;
+
+      final response = await ApiClient.get(apiUrl);
+      expect(response.statusCode, 200);
+      expect(refreshCalls, 2);
+      expect(expiredWith, isEmpty);
+      expect(await storedRefreshToken(), 'new-refresh');
+    });
+
+    test('parallel 401s share one refresh', () async {
+      install(() async => http.Response(
+          jsonEncode({'accessToken': 'new-access', 'refreshToken': 'new-refresh'}),
+          200));
+
+      final results = await Future.wait(
+          [ApiClient.get(apiUrl), ApiClient.get(apiUrl), ApiClient.get(apiUrl)]);
+      expect(results.map((r) => r.statusCode), everyElement(200));
+      expect(refreshCalls, 1);
+    });
+
+    test('a 401 from /refresh signs out with the timed-out message', () async {
+      install(() async => http.Response(
+          _err('INVALID_REFRESH_TOKEN', 'Invalid or expired refresh token'), 401));
+
+      await expectLater(
+          ApiClient.get(apiUrl), throwsA(isA<SessionExpiredException>()));
+      expect(expiredWith, [ApiClient.timedOutMessage]);
+      expect(await storedRefreshToken(), isNull);
     });
   });
 }
