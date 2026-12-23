@@ -15,7 +15,7 @@ class ProfileService {
   Future<ProfileModel> getProfile() async {
     final token = await LocalStorage.getAccessToken();
     if (token == null || token.isEmpty) {
-      throw Exception('Not logged in. Please log in again.');
+      throw Exception('Not signed in. Please sign in again.');
     }
 
     final response = await ApiClient.get(_profileUrl);
@@ -40,7 +40,7 @@ class ProfileService {
   }) async {
     final token = await LocalStorage.getAccessToken();
     if (token == null || token.isEmpty) {
-      throw Exception('Not logged in. Please log in again.');
+      throw Exception('Not signed in. Please sign in again.');
     }
 
     final body = <String, dynamic>{};
@@ -64,7 +64,7 @@ class ProfileService {
   Future<String> uploadAvatar(File imageFile) async {
     final token = await LocalStorage.getAccessToken();
     if (token == null || token.isEmpty) {
-      throw Exception('Not logged in. Please log in again.');
+      throw Exception('Not signed in. Please sign in again.');
     }
 
     // Step 1: get a signed signature from our backend

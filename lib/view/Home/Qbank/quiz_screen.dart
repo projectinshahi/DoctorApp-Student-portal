@@ -11,6 +11,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/constant/local_storage.dart';
+import '../../../core/theam/app_color.dart';
+import '../../../core/utils/marks_label.dart';
 import '../../../models/quiz_model.dart';
 import '../../../repository/quiz_provider.dart';
 import '../../../repository/saved_provider.dart';
@@ -438,11 +440,11 @@ class _QuestionView extends StatelessWidget {
                 SizedBox(height: 10.h),
                 Row(
                   children: [
-                    _MarkPill(text: "+${_trimNumber(question.marksCorrect)}", color: _kPrimary),
+                    _MarkPill(text: marksLabel(question.marksCorrect, plus: true), color: _kPrimary),
                     if (question.marksIncorrect != 0) ...[
                       SizedBox(width: 8.w),
                       // A genuine negative — printed as sent, never absolute.
-                      _MarkPill(text: _trimNumber(question.marksIncorrect), color: Colors.orange.shade800),
+                      _MarkPill(text: marksLabel(question.marksIncorrect), color: Colors.orange.shade800),
                     ],
                     if (question.difficulty != null && question.difficulty!.isNotEmpty) ...[
                       const Spacer(),
@@ -522,49 +524,54 @@ class _QuestionView extends StatelessWidget {
           ),
 
         // ── Previous / Submit / Next ──
-        Padding(
-          padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 20.h),
-          child: Row(
-            children: [
-              if (provider.currentIndex > 0) ...[
+        // SafeArea: the app is edge-to-edge, so the body runs under the
+        // system navigation; the 20 is measured from above it (§5.8).
+        SafeArea(
+          top: false,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 20.h),
+            child: Row(
+              children: [
+                if (provider.currentIndex > 0) ...[
+                  Expanded(
+                    child: SizedBox(
+                      height: 50.h,
+                      child: OutlinedButton(
+                        onPressed: provider.previous,
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: _kPrimary,
+                          side: const BorderSide(color: _kPrimary),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30.r)),
+                        ),
+                        child: Text("Previous", style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600)),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 12.w),
+                ],
                 Expanded(
                   child: SizedBox(
                     height: 50.h,
-                    child: OutlinedButton(
-                      onPressed: provider.previous,
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: _kPrimary,
-                        side: const BorderSide(color: _kPrimary),
+                    child: ElevatedButton(
+                      onPressed: onPrimary,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: _kPrimary,
+                        foregroundColor: Colors.white,
+                        elevation: 0,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30.r)),
                       ),
-                      child: Text("Previous", style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600)),
+                      child: (provider.isSubmitting || checking)
+                          ? SizedBox(
+                              width: 20.w,
+                              height: 20.w,
+                              child: const CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                            )
+                          : Text(primaryLabel, style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700)),
                     ),
                   ),
                 ),
-                SizedBox(width: 12.w),
               ],
-              Expanded(
-                child: SizedBox(
-                  height: 50.h,
-                  child: ElevatedButton(
-                    onPressed: onPrimary,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: _kPrimary,
-                      foregroundColor: Colors.white,
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30.r)),
-                    ),
-                    child: (provider.isSubmitting || checking)
-                        ? SizedBox(
-                            width: 20.w,
-                            height: 20.w,
-                            child: const CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                          )
-                        : Text(primaryLabel, style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700)),
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ],
@@ -617,7 +624,7 @@ class _FeedbackCard extends StatelessWidget {
     final IconData icon;
     final String title;
     if (result.isCorrect) {
-      color = _kPrimary;
+      color = AppColor.correct;
       icon = Icons.check_circle_rounded;
       title = "Correct";
     } else if (result.isSkipped) {
@@ -642,7 +649,7 @@ class _FeedbackCard extends StatelessWidget {
       // 0 and must not read like a penalty.
       trailing: result.answered
           ? Text(
-              "${_trimNumber(result.marksAwarded)} marks",
+              marksLabel(result.marksAwarded, plus: true),
               style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700, color: color),
             )
           : null,
@@ -658,12 +665,12 @@ class _FeedbackCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.check_circle_rounded, size: 15.sp, color: _kPrimary),
+              Icon(Icons.check_circle_rounded, size: 15.sp, color: AppColor.correct),
               SizedBox(width: 6.w),
               Expanded(
                 child: Text(
                   correct.optionText,
-                  style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: _kPrimary, height: 1.4),
+                  style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: AppColor.correct, height: 1.4),
                 ),
               ),
             ],
@@ -766,7 +773,9 @@ class _OptionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color accent;
     if (verdict == true) {
-      accent = _kPrimary;
+      // Revealed right answer: the semantic green, not the brand olive the
+      // unrevealed pick below still uses.
+      accent = AppColor.correct;
     } else if (verdict == false) {
       accent = Colors.red.shade600;
     } else {
@@ -782,7 +791,11 @@ class _OptionTile extends StatelessWidget {
         width: double.infinity,
         padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
         decoration: BoxDecoration(
-          color: highlighted ? accent.withOpacity(0.14) : Colors.white,
+          color: verdict == true
+              ? AppColor.correctBg
+              : highlighted
+                  ? accent.withOpacity(0.14)
+                  : Colors.white,
           borderRadius: BorderRadius.circular(30.r),
           border: Border.all(
             color: highlighted ? accent : Colors.transparent,
@@ -864,7 +877,7 @@ class _MarkPill extends StatelessWidget {
         borderRadius: BorderRadius.circular(10.r),
       ),
       child: Text(
-        "$text marks",
+        text,
         style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.w700, color: color),
       ),
     );
@@ -1023,7 +1036,7 @@ class _ReviewQuestionCard extends StatelessWidget {
     final IconData headerIcon;
     final String headerLabel;
     if (outcome.isCorrect) {
-      headerColor = _kPrimary;
+      headerColor = AppColor.correct;
       headerIcon = Icons.check_circle_rounded;
       headerLabel = "Correct";
     } else if (outcome.isSkipped) {
@@ -1071,7 +1084,7 @@ class _ReviewQuestionCard extends StatelessWidget {
               // as a penalty.
               if (outcome.answered)
                 Text(
-                  "${_trimNumber(outcome.marksAwarded)} marks",
+                  marksLabel(outcome.marksAwarded, plus: true),
                   style: TextStyle(fontSize: 11.5.sp, fontWeight: FontWeight.w700, color: headerColor),
                 ),
               SizedBox(width: 4.w),
@@ -1329,7 +1342,7 @@ class _FailureView extends StatelessWidget {
         return _EmptyState(
           icon: Icons.lock_clock_outlined,
           title: "Session ended",
-          message: failure.message.isEmpty ? "Please log in again." : failure.message,
+          message: failure.message.isEmpty ? "Please sign in again." : failure.message,
           actionLabel: "Go back",
           onAction: () => Navigator.maybePop(context),
         );

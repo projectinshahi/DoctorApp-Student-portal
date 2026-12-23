@@ -31,12 +31,12 @@ void main() {
       'Your account details',
       'What you do while learning',
       'Your subscription',
-      'Email we send you',
+      'Email and notifications',
       'Who else sees it',
       'Comments are public',
       'How it is protected',
       'How long we keep it',
-      'Younger students, and changes',
+      'Analytics, younger students, changes',
     ];
 
     // Scrolled to, not just queried: a ListView only builds what is near the
@@ -56,10 +56,13 @@ void main() {
     await _pump(tester, const PrivacyPolicyScreen());
 
     for (final promise in [
-      'never reach us',          // card details stay with Razorpay
+      'never reach us',          // no card details in the app
       'do not sell',             // no data sale
-      'No marketing',            // the four transactional emails only
-      'no self-service delete',  // stated rather than hidden
+      'No marketing',            // verification-code emails only
+      'Settings → Delete account', // in-app deletion (store requirement)
+      'stays off unless',        // analytics is opt-in
+      'push token',              // FCM token disclosed
+      'identifier for the device', // device id disclosed
     ]) {
       final finder = find.textContaining(promise);
       await tester.scrollUntilVisible(finder, 300,
@@ -110,12 +113,26 @@ void main() {
     expect(find.textContaining('SAS LMS'), findsNothing);
   });
 
-  testWidgets('the draft banner shows while details are placeholders',
+  testWidgets('the details are filled in, so no draft banner',
       (tester) async {
     await _pump(tester, const PrivacyPolicyScreen());
 
-    expect(LegalDetails.isIncomplete, isTrue);
-    expect(find.textContaining('still to be filled in'), findsOneWidget);
+    expect(LegalDetails.isIncomplete, isFalse);
+    expect(find.byType(LegalDraftBanner), findsNothing);
+    expect(find.textContaining('still to be filled in'), findsNothing);
+  });
+
+  testWidgets('links to the public copy of the policy', (tester) async {
+    await _pump(tester, const PrivacyPolicyScreen());
+
+    expect(
+        tester.widget<LegalScaffold>(find.byType(LegalScaffold)).onlineUrl,
+        'https://drskmacademy.com/privacy-policy');
+    final link =
+        find.text('View online: https://drskmacademy.com/privacy-policy');
+    await tester.scrollUntilVisible(link, 400,
+        scrollable: find.byType(Scrollable).first);
+    expect(link, findsOneWidget);
   });
 
   testWidgets('lays out on a short phone', (tester) async {

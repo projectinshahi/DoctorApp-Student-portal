@@ -87,33 +87,37 @@ class TestQuestionPalette extends StatelessWidget {
               ),
             ),
           ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 20.h),
-            child: SizedBox(
-              width: double.infinity,
-              height: 50.h,
-              child: ElevatedButton(
-                onPressed: provider.isSubmitting
-                    ? null
-                    : () async {
-                        // Close the navigator first: the confirm dialog and
-                        // the result screen both belong to the paper.
-                        Navigator.maybePop(context);
-                        await onSubmit();
-                      },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _kPrimary,
-                  foregroundColor: Colors.white,
-                  disabledBackgroundColor: _kPrimary.withValues(alpha: 0.5),
-                  elevation: 0,
-                  shape:
-                      RoundedRectangleBorder(borderRadius: BorderRadius.circular(28.r)),
+          // Above the system navigation, which the page is drawn under (§5.8).
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 20.h),
+              child: SizedBox(
+                width: double.infinity,
+                height: 50.h,
+                child: ElevatedButton(
+                  onPressed: provider.isSubmitting
+                      ? null
+                      : () async {
+                          // Close the navigator first: the confirm dialog and
+                          // the result screen both belong to the paper.
+                          Navigator.maybePop(context);
+                          await onSubmit();
+                        },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: _kPrimary,
+                    foregroundColor: Colors.white,
+                    disabledBackgroundColor: _kPrimary.withValues(alpha: 0.5),
+                    elevation: 0,
+                    shape:
+                        RoundedRectangleBorder(borderRadius: BorderRadius.circular(28.r)),
+                  ),
+                  child: Text('Submit',
+                      style: TextStyle(
+                          fontSize: 15.sp,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.5)),
                 ),
-                child: Text('Submit',
-                    style: TextStyle(
-                        fontSize: 15.sp,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.5)),
               ),
             ),
           ),

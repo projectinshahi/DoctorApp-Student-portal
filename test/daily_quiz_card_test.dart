@@ -169,7 +169,7 @@ void main() {
     expect(find.text('Incorrect'), findsOneWidget);
     expect(find.textContaining('multifactorial; the others'), findsOneWidget);
     // Negative marks print as sent — never "--0.5".
-    expect(find.text('-0.5'), findsOneWidget);
+    expect(find.text('-0.5 marks'), findsOneWidget);
   });
 
   testWidgets('a right answer reveals Correct and the marks gained',
@@ -180,7 +180,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Correct'), findsOneWidget);
-    expect(find.text('+2.0'), findsOneWidget);
+    expect(find.text('+2 marks'), findsOneWidget);
   });
 
   testWidgets('the options lock once answered — re-answering is a 409',

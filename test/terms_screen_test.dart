@@ -81,14 +81,15 @@ void main() {
     }
   });
 
-  testWidgets('the draft banner shows while details are placeholders',
+  testWidgets('the details are filled in, so no draft banner',
       (tester) async {
     await _pump(tester);
 
     // It is driven by the values themselves, so it cannot be left up after
     // they are filled, or forgotten while they are not.
-    expect(LegalDetails.isIncomplete, isTrue);
-    expect(find.textContaining('still to be filled in'), findsOneWidget);
+    expect(LegalDetails.isIncomplete, isFalse);
+    expect(find.byType(LegalDraftBanner), findsNothing);
+    expect(find.textContaining('Updated 22 December 2026'), findsOneWidget);
   });
 
   testWidgets('the app is named as students know it', (tester) async {
@@ -107,7 +108,15 @@ void main() {
 
   test('completeness is decided by the values, not a flag', () {
     // A hand-set boolean would drift from the content it describes.
-    expect(LegalDetails.companyName.startsWith('['), isTrue);
-    expect(LegalDetails.isIncomplete, isTrue);
+    for (final value in [
+      LegalDetails.companyName,
+      LegalDetails.supportEmail,
+      LegalDetails.privacyEmail,
+      LegalDetails.website,
+      LegalDetails.lastUpdated,
+    ]) {
+      expect(value.startsWith('['), isFalse, reason: value);
+    }
+    expect(LegalDetails.isIncomplete, isFalse);
   });
 }

@@ -200,7 +200,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   );
                                 },
                                 child: Text(
-                                  "Already have an account? Log in",
+                                  "Already have an account? Sign in",
                                   style: TextStyle(
                                     fontSize: 16.sp,
                                     color: AppColor.Buttontextcolor,

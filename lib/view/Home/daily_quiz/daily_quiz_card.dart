@@ -29,6 +29,8 @@ import '../../../core/demo/demo_content.dart';
 import '../../../widget/sign_in_required.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../core/theam/app_color.dart';
+import '../../../core/utils/marks_label.dart';
 import '../../../models/daily_quiz_model.dart';
 import '../../../repository/daily_quiz_provider.dart';
 import '../../../services/daily_quiz_service.dart';
@@ -359,7 +361,7 @@ class _Option extends StatelessWidget {
     // guessing green or red before the server rules would be a lie half the
     // time.
     final accent = isCorrect
-        ? _kPrimary
+        ? AppColor.correct
         : isWrongPick
             ? _kRed
             : pending
@@ -371,7 +373,11 @@ class _Option extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 13.w, vertical: 13.h),
         decoration: BoxDecoration(
-          color: accent == null ? Colors.white : accent.withValues(alpha: 0.07),
+          color: accent == null
+              ? Colors.white
+              : isCorrect
+                  ? AppColor.correctBg
+                  : accent.withValues(alpha: 0.07),
           borderRadius: BorderRadius.circular(28.r),
           border: Border.all(
             // Hairline until answered, then the verdict colour.
@@ -446,7 +452,7 @@ class _Option extends StatelessWidget {
               ),
             ),
             if (isCorrect)
-              Icon(Icons.check_circle_rounded, size: 17.sp, color: _kPrimary)
+              Icon(Icons.check_circle_rounded, size: 17.sp, color: AppColor.correct)
             else if (isWrongPick)
               Icon(Icons.cancel_rounded, size: 17.sp, color: _kRed),
           ],
@@ -466,7 +472,7 @@ class _Reveal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = answer.isCorrect ? _kPrimary : _kRed;
+    final color = answer.isCorrect ? AppColor.correct : _kRed;
 
     return Container(
       width: double.infinity,
@@ -495,14 +501,12 @@ class _Reveal extends StatelessWidget {
               const Spacer(),
               Text(
                 // Negative marks print as sent — never "--0.5".
-                answer.marksAwarded > 0
-                    ? '+${answer.marksAwarded}'
-                    : '${answer.marksAwarded}',
+                marksLabel(answer.marksAwarded, plus: true),
                 style: TextStyle(
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w700,
                     color: answer.marksAwarded > 0
-                        ? _kPrimary
+                        ? AppColor.correct
                         : answer.marksAwarded < 0
                             ? _kRed
                             : Colors.grey.shade600),

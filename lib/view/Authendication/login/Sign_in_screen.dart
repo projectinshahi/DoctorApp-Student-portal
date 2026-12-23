@@ -391,7 +391,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                                       ),
                                                 )
                                               : Text(
-                                                  "Log in",
+                                                  "Sign in",
                                                   style: TextStyle(
                                                     color: AppColor
                                                         .Buttontextcolor,

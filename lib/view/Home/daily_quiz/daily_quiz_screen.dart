@@ -8,6 +8,8 @@ import '../../../services/quiz_sounds.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/theam/app_color.dart';
+import '../../../core/utils/marks_label.dart';
 import '../../../models/daily_quiz_model.dart';
 import '../../../repository/daily_quiz_provider.dart';
 import '../../../services/daily_quiz_service.dart';
@@ -293,24 +295,22 @@ class _QuestionBody extends StatelessWidget {
                             ? Icons.check_circle_rounded
                             : Icons.cancel_rounded,
                         size: 17.sp,
-                        color: answer.isCorrect ? _kPrimary : _kRed),
+                        color: answer.isCorrect ? AppColor.correct : _kRed),
                     SizedBox(width: 6.w),
                     Text(answer.isCorrect ? 'Correct' : 'Incorrect',
                         style: TextStyle(
                             fontSize: 13.sp,
                             fontWeight: FontWeight.w700,
-                            color: answer.isCorrect ? _kPrimary : _kRed)),
+                            color: answer.isCorrect ? AppColor.correct : _kRed)),
                     const Spacer(),
                     Text(
                       // Negative marks render as sent — never "--0.5".
-                      answer.marksAwarded > 0
-                          ? '+${answer.marksAwarded}'
-                          : '${answer.marksAwarded}',
+                      marksLabel(answer.marksAwarded, plus: true),
                       style: TextStyle(
                           fontSize: 13.sp,
                           fontWeight: FontWeight.w700,
                           color: answer.marksAwarded > 0
-                              ? _kPrimary
+                              ? AppColor.correct
                               : answer.marksAwarded < 0
                                   ? _kRed
                                   : Colors.grey.shade600),
@@ -365,7 +365,7 @@ class _OptionTile extends StatelessWidget {
         revealed && option.id == selectedId && option.id != correctId;
 
     final border = isCorrect
-        ? _kPrimary
+        ? AppColor.correct
         : isWrongPick
             ? _kRed
             : pending
@@ -375,7 +375,7 @@ class _OptionTile extends StatelessWidget {
                 ? _kPrimary
                 : Colors.transparent;
     final fill = isCorrect
-        ? _kPrimary.withValues(alpha: 0.08)
+        ? AppColor.correctBg
         : isWrongPick
             ? _kRed.withValues(alpha: 0.07)
             : pending
@@ -397,7 +397,7 @@ class _OptionTile extends StatelessWidget {
             CircleAvatar(
               radius: 14.r,
               backgroundColor: isCorrect
-                  ? _kPrimary
+                  ? AppColor.correct
                   : isWrongPick
                       ? _kRed
                       : pending
@@ -456,63 +456,70 @@ class _Footer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The white bar runs on under the system navigation (the app is
+    // edge-to-edge); SafeArea keeps its buttons above it (§5.8).
     return Container(
-      padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 18.h),
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border(top: BorderSide(color: Colors.grey.shade200)),
       ),
-      child: Row(
-        children: [
-          if (provider.currentIndex > 0) ...[
-            Expanded(
-              child: SizedBox(
-                height: 46.h,
-                child: OutlinedButton(
-                  onPressed: provider.previous,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: _kPrimary,
-                    side: const BorderSide(color: _kPrimary),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(26.r)),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 18.h),
+          child: Row(
+            children: [
+              if (provider.currentIndex > 0) ...[
+                Expanded(
+                  child: SizedBox(
+                    height: 46.h,
+                    child: OutlinedButton(
+                      onPressed: provider.previous,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: _kPrimary,
+                        side: const BorderSide(color: _kPrimary),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(26.r)),
+                      ),
+                      child: Text('Previous',
+                          style: TextStyle(
+                              fontSize: 13.sp, fontWeight: FontWeight.w600)),
+                    ),
                   ),
-                  child: Text('Previous',
-                      style: TextStyle(
-                          fontSize: 13.sp, fontWeight: FontWeight.w600)),
+                ),
+                SizedBox(width: 12.w),
+              ],
+              Expanded(
+                child: SizedBox(
+                  height: 46.h,
+                  child: ElevatedButton(
+                    onPressed: provider.isSubmitting
+                        ? null
+                        : (provider.isLast ? onFinish : provider.next),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: _kPrimary,
+                      foregroundColor: Colors.white,
+                      disabledBackgroundColor: _kPrimary.withValues(alpha: 0.5),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(26.r)),
+                    ),
+                    child: provider.isSubmitting
+                        ? SizedBox(
+                            width: 16.w,
+                            height: 16.w,
+                            child: const CircularProgressIndicator(
+                                strokeWidth: 2, color: Colors.white),
+                          )
+                        : Text(provider.isLast ? 'Finish' : 'Next',
+                            style: TextStyle(
+                                fontSize: 13.sp, fontWeight: FontWeight.w700)),
+                  ),
                 ),
               ),
-            ),
-            SizedBox(width: 12.w),
-          ],
-          Expanded(
-            child: SizedBox(
-              height: 46.h,
-              child: ElevatedButton(
-                onPressed: provider.isSubmitting
-                    ? null
-                    : (provider.isLast ? onFinish : provider.next),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _kPrimary,
-                  foregroundColor: Colors.white,
-                  disabledBackgroundColor: _kPrimary.withValues(alpha: 0.5),
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(26.r)),
-                ),
-                child: provider.isSubmitting
-                    ? SizedBox(
-                        width: 16.w,
-                        height: 16.w,
-                        child: const CircularProgressIndicator(
-                            strokeWidth: 2, color: Colors.white),
-                      )
-                    : Text(provider.isLast ? 'Finish' : 'Next',
-                        style: TextStyle(
-                            fontSize: 13.sp, fontWeight: FontWeight.w700)),
-              ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

@@ -108,13 +108,35 @@ import 'settings_screen_test.dart' show FakeNotifications;
 
 class Variant {
   final String name;
+
+  /// In physical pixels, as the phone reports it.
   final Size size;
   final double textScale;
 
-  /// Bottom inset, as when the keyboard is open.
+  /// Physical pixels per logical pixel.
+  final double dpr;
+
+  /// Bottom inset, as when the keyboard is open, in logical pixels.
   final double keyboard;
 
-  const Variant(this.name, this.size, {this.textScale = 1, this.keyboard = 0});
+  /// The status bar / notch, in logical pixels.
+  final double statusBar;
+
+  /// The system navigation at the bottom, in logical pixels: an iPhone home
+  /// indicator (34), an Android gesture bar (about 24) or Android's three
+  /// buttons (48). The app is edge-to-edge (main.dart, and forced on Android
+  /// 15+), so pages are drawn under it and must keep their controls above.
+  final double navBar;
+
+  const Variant(
+    this.name,
+    this.size, {
+    this.textScale = 1,
+    this.dpr = 1,
+    this.keyboard = 0,
+    this.statusBar = 44,
+    this.navBar = 34,
+  });
 }
 
 /// The portrait phones, small to large, then large accessibility text on a
@@ -130,6 +152,12 @@ const phones = <Variant>[
   // Small phones are where people turn the text up.
   Variant('320x568 text x1.3', Size(320, 568), textScale: 1.3),
   Variant('360x640 text x1.5', Size(360, 640), textScale: 1.5),
+  // The phone the cut-off Skip button was reported on: 1080x2400 at 2.75,
+  // edge-to-edge, with each kind of Android system navigation.
+  Variant('1080x2400 @2.75 gesture nav', Size(1080, 2400),
+      dpr: 2.75, statusBar: 24, navBar: 24),
+  Variant('1080x2400 @2.75 3-button nav', Size(1080, 2400),
+      dpr: 2.75, statusBar: 24, navBar: 48),
 ];
 
 /// The app is locked to portrait; only fullscreen video turns. The test paper
@@ -265,6 +293,9 @@ Map<String, dynamic> _chapter(int id) => {
           'type': 'video',
           'accessType': 'premium',
           'locked': true,
+          // A teacher's lesson, so the video tab shows both sections and
+          // its "AI Videos | Videos" switch is measured too.
+          'videoSource': 'teacher',
           'lastPositionSeconds': 0,
         },
         {
@@ -796,18 +827,25 @@ Future<void> checkScreen(
   bool scroll = true,
   String? shows,
 }) async {
+  // Everything the engine reports is in physical pixels.
   tester.view.physicalSize = v.size;
-  tester.view.devicePixelRatio = 1.0;
-  tester.view.viewInsets = FakeViewPadding(bottom: v.keyboard);
-  // A notch and a home indicator, as on any phone made after 2017.
-  tester.view.padding = const FakeViewPadding(top: 44, bottom: 34);
-  tester.view.viewPadding = const FakeViewPadding(top: 44, bottom: 34);
+  tester.view.devicePixelRatio = v.dpr;
+  tester.view.viewInsets = FakeViewPadding(bottom: v.keyboard * v.dpr);
+  // The status bar and the system navigation, as a real phone reports them:
+  // viewPadding is always the bars; padding is what the keyboard leaves of
+  // them, since the keyboard covers the navigation while it is up.
+  tester.view.viewPadding =
+      FakeViewPadding(top: v.statusBar * v.dpr, bottom: v.navBar * v.dpr);
+  tester.view.padding = FakeViewPadding(
+      top: v.statusBar * v.dpr,
+      bottom: (v.navBar - v.keyboard).clamp(0, v.navBar) * v.dpr);
   tester.platformDispatcher.textScaleFactorTestValue = v.textScale;
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
   // Described as they happen: the tree they point into is gone by the end.
   final errors = <String>[];
+  final bottomProblems = <String>[];
   final previous = FlutterError.onError;
   FlutterError.onError = (d) {
     if (!_ignorable(d)) errors.add(_describe(d));
@@ -839,12 +877,14 @@ Future<void> checkScreen(
           reason: "the screen never showed its data");
     }
     if (scroll) await _scrollEverything(tester);
+    bottomProblems.addAll(bottomActionsBehindInset(tester));
     if (interact != null) {
       await interact(tester);
       for (var i = 0; i < 4; i++) {
         await tester.pump(const Duration(milliseconds: 300));
       }
       if (scroll) await _scrollEverything(tester);
+      bottomProblems.addAll(bottomActionsBehindInset(tester));
     }
   } finally {
     // Unmount, so timers stop and providers dispose, before the binding
@@ -859,6 +899,105 @@ Future<void> checkScreen(
     isEmpty,
     reason: '${errors.length} layout error(s) at ${v.name}',
   );
+  expect(
+    bottomProblems,
+    isEmpty,
+    reason: 'controls behind the system navigation or keyboard at ${v.name}',
+  );
+}
+
+/// Buttons and the tab bar that reach into the system navigation (or under
+/// the keyboard) at the bottom of the screen, described for a failure.
+///
+/// The app is edge-to-edge (main.dart, and forced by Android 15+), so a
+/// Scaffold body runs to the bottom edge of the glass. A Skip button laid out
+/// "20 from the bottom" of it sits behind the gesture bar or the three nav
+/// buttons: cut off, and hard to tap. Every button on screen is checked —
+/// the ones anchored to the bottom, and the ones at the end of a list or a
+/// sheet, which _scrollEverything has just scrolled into place. A button a
+/// list can still scroll up is reachable and is skipped.
+List<String> bottomActionsBehindInset(WidgetTester tester) {
+  final view = tester.view;
+  final screen = view.physicalSize / view.devicePixelRatio;
+  final nav = view.padding.bottom / view.devicePixelRatio;
+  final keyboard = view.viewInsets.bottom / view.devicePixelRatio;
+  final inset = nav > keyboard ? nav : keyboard;
+  final limit = screen.height - inset;
+
+  final actions = find.byWidgetPredicate((w) =>
+      w is ButtonStyleButton ||
+      w is IconButton ||
+      w is FloatingActionButton ||
+      w is AppBottomNav);
+
+  final problems = <String>[];
+  for (final element in actions.evaluate()) {
+    // The tab bar pads itself up out of the inset, so the widget reaches the
+    // bottom edge on purpose; what must clear the inset is the visible bar —
+    // its row of tabs.
+    final box = element.widget is AppBottomNav
+        ? find
+            .descendant(
+                of: find.byElementPredicate((e) => e == element),
+                matching: find.byType(Row))
+            .evaluate()
+            .firstOrNull
+            ?.renderObject
+        : element.renderObject;
+    if (box is! RenderBox || !box.attached || !box.hasSize) continue;
+    final rect = box.localToGlobal(Offset.zero) & box.size;
+    // Off the glass altogether: another page of a PageView, a row a list
+    // built ahead, a sheet on its way in.
+    if (rect.bottom <= 0 ||
+        rect.top >= screen.height ||
+        rect.right <= 0 ||
+        rect.left >= screen.width) {
+      continue;
+    }
+    if (rect.bottom <= limit + 0.5) continue;
+
+    // Inside a list that can still scroll it up: reachable.
+    var canScrollUp = false;
+    element.visitAncestorElements((a) {
+      if (a is StatefulElement && a.state is ScrollableState) {
+        final p = (a.state as ScrollableState).position;
+        if (p.axis == Axis.vertical &&
+            p.hasContentDimensions &&
+            p.pixels < p.maxScrollExtent - 0.5) {
+          canScrollUp = true;
+          return false;
+        }
+      }
+      return true;
+    });
+    if (canScrollUp) continue;
+
+    problems.add('"${_labelOf(element)}" ends at '
+        '${rect.bottom.toStringAsFixed(1)}, below '
+        '${limit.toStringAsFixed(1)} (screen ${screen.height.toStringAsFixed(1)}'
+        ' - inset ${inset.toStringAsFixed(1)})');
+  }
+  return problems;
+}
+
+/// The first text or tooltip inside a button, to name it in a failure.
+String _labelOf(Element element) {
+  if (element.widget is AppBottomNav) return 'AppBottomNav';
+  String? found;
+  void visit(Element e) {
+    if (found != null) return;
+    final w = e.widget;
+    if (w is Text && w.data != null) {
+      found = w.data;
+    } else if (w is Tooltip && w.message != null) {
+      found = w.message;
+    } else {
+      e.visitChildren(visit);
+    }
+  }
+
+  element.visitChildren(visit);
+  return found ?? element.widget.runtimeType.toString();
 }
 
 /// Every scrollable to its far end, a few times over, so lazily built rows
@@ -968,11 +1107,13 @@ final cases = <Case>[
     interact: (tester) async {
       // The plan ends in 3 days, so the strip is up, at the very top of a
       // screen with no app bar. It must start below the status bar.
-      final renew = find.text('Renew');
-      expect(renew, findsOneWidget);
+      final countdown = find.text('Your plan ends in 3 days');
+      expect(countdown, findsOneWidget);
       final statusBar = tester.view.viewPadding.top / tester.view.devicePixelRatio;
-      expect(tester.getTopLeft(renew).dy, greaterThanOrEqualTo(statusBar),
-          reason: 'Renew is under the status bar');
+      expect(tester.getTopLeft(countdown).dy, greaterThanOrEqualTo(statusBar),
+          reason: 'the countdown is under the status bar');
+      // A store build (the default) has no Renew on it.
+      expect(find.text('Renew'), findsNothing);
     },
   ),
   Case(

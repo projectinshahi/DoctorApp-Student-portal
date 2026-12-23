@@ -168,37 +168,41 @@ class TestInstructionsScreen extends StatelessWidget {
               ],
             ),
           ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(24.w, 0, 24.w, 24.h),
-            child: Column(
-              children: [
-                SizedBox(
-                  width: double.infinity,
-                  height: 50.h,
-                  child: ElevatedButton(
-                    onPressed: () => _start(context),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: _kPrimary,
-                      foregroundColor: Colors.white,
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(28.r)),
+          // Above the system navigation, which the page is drawn under (§5.8).
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(24.w, 0, 24.w, 24.h),
+              child: Column(
+                children: [
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50.h,
+                    child: ElevatedButton(
+                      onPressed: () => _start(context),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: _kPrimary,
+                        foregroundColor: Colors.white,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(28.r)),
+                      ),
+                      child: Text('Yes, continue',
+                          style:
+                              TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w700)),
                     ),
-                    child: Text('Yes, continue',
-                        style:
-                            TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w700)),
                   ),
-                ),
-                SizedBox(height: 6.h),
-                TextButton(
-                  onPressed: () => Navigator.maybePop(context),
-                  child: Text('No, exit',
-                      style: TextStyle(
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.w700,
-                          color: _kPrimary)),
-                ),
-              ],
+                  SizedBox(height: 6.h),
+                  TextButton(
+                    onPressed: () => Navigator.maybePop(context),
+                    child: Text('No, exit',
+                        style: TextStyle(
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w700,
+                            color: _kPrimary)),
+                  ),
+                ],
+              ),
             ),
           ),
         ],

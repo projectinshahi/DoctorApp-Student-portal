@@ -543,65 +543,72 @@ class _Footer extends StatelessWidget {
     // At zero, and on the last question, forward is submit.
     final onlySubmit = provider.isTimeUp || provider.isLastQuestion;
 
+    // The white bar runs on under the system navigation (the app is
+    // edge-to-edge); SafeArea keeps its buttons above it (§5.8).
     return Container(
-      padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 16.h),
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border(top: BorderSide(color: Colors.grey.shade200)),
       ),
-      child: Row(
-        children: [
-          IconButton(
-            onPressed: onOpenPalette,
-            tooltip: 'All questions',
-            icon: Icon(Icons.menu_rounded, size: 24.sp, color: Colors.grey.shade800),
-          ),
-          IconButton(
-            onPressed:
-                question == null ? null : () => provider.toggleMark(question.id),
-            tooltip: marked ? 'Unmark' : 'Mark for review',
-            icon: Icon(
-              marked ? Icons.star_rounded : Icons.star_border_rounded,
-              size: 24.sp,
-              color: marked ? const Color(0xFFE8A33D) : Colors.grey.shade600,
-            ),
-          ),
-          SizedBox(width: 6.w),
-          Expanded(
-            child: SizedBox(
-              height: 46.h,
-              child: ElevatedButton(
-                onPressed: provider.isSubmitting
-                    ? null
-                    : (onlySubmit ? onSubmit : provider.next),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _kPrimary,
-                  foregroundColor: Colors.white,
-                  disabledBackgroundColor: _kPrimary.withValues(alpha: 0.5),
-                  elevation: 0,
-                  shape:
-                      RoundedRectangleBorder(borderRadius: BorderRadius.circular(26.r)),
-                ),
-                child: provider.isSubmitting
-                    ? SizedBox(
-                        width: 18.w,
-                        height: 18.w,
-                        child: const CircularProgressIndicator(
-                            strokeWidth: 2, color: Colors.white),
-                      )
-                    : Text(
-                        // "Skip" is honest about what Next does on an
-                        // unanswered question, and skipping is not penalised.
-                        onlySubmit ? 'Submit' : (answered ? 'Next' : 'Skip'),
-                        style: TextStyle(
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.5),
-                      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 16.h),
+          child: Row(
+            children: [
+              IconButton(
+                onPressed: onOpenPalette,
+                tooltip: 'All questions',
+                icon: Icon(Icons.menu_rounded, size: 24.sp, color: Colors.grey.shade800),
               ),
-            ),
+              IconButton(
+                onPressed:
+                    question == null ? null : () => provider.toggleMark(question.id),
+                tooltip: marked ? 'Unmark' : 'Mark for review',
+                icon: Icon(
+                  marked ? Icons.star_rounded : Icons.star_border_rounded,
+                  size: 24.sp,
+                  color: marked ? const Color(0xFFE8A33D) : Colors.grey.shade600,
+                ),
+              ),
+              SizedBox(width: 6.w),
+              Expanded(
+                child: SizedBox(
+                  height: 46.h,
+                  child: ElevatedButton(
+                    onPressed: provider.isSubmitting
+                        ? null
+                        : (onlySubmit ? onSubmit : provider.next),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: _kPrimary,
+                      foregroundColor: Colors.white,
+                      disabledBackgroundColor: _kPrimary.withValues(alpha: 0.5),
+                      elevation: 0,
+                      shape:
+                          RoundedRectangleBorder(borderRadius: BorderRadius.circular(26.r)),
+                    ),
+                    child: provider.isSubmitting
+                        ? SizedBox(
+                            width: 18.w,
+                            height: 18.w,
+                            child: const CircularProgressIndicator(
+                                strokeWidth: 2, color: Colors.white),
+                          )
+                        : Text(
+                            // "Skip" is honest about what Next does on an
+                            // unanswered question, and skipping is not penalised.
+                            onlySubmit ? 'Submit' : (answered ? 'Next' : 'Skip'),
+                            style: TextStyle(
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 0.5),
+                          ),
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

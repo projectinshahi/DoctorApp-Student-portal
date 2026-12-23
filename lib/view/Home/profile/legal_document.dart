@@ -16,8 +16,10 @@
 // different times.
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/theam/app_color.dart';
+import '../../../widget/app_snackbar.dart';
 import 'legal_text.dart';
 
 /// One point. An icon, a heading, and two or three lines — a point that needs
@@ -48,6 +50,10 @@ class LegalScaffold extends StatelessWidget {
   /// Support or privacy — a privacy request may need to reach someone else.
   final String contactEmail;
 
+  /// Where the same document is published on the website, if it is. Shown
+  /// as a tappable row in the contact block.
+  final String? onlineUrl;
+
   const LegalScaffold({
     super.key,
     required this.title,
@@ -55,6 +61,7 @@ class LegalScaffold extends StatelessWidget {
     required this.points,
     required this.closing,
     required this.contactEmail,
+    this.onlineUrl,
   });
 
   @override
@@ -100,7 +107,7 @@ class LegalScaffold extends StatelessWidget {
                 SizedBox(height: 22.h),
                 _Agreement(text: closing),
                 SizedBox(height: 14.h),
-                _Contact(email: contactEmail),
+                _Contact(email: contactEmail, onlineUrl: onlineUrl),
               ],
             ),
           ),
@@ -312,8 +319,9 @@ class _Agreement extends StatelessWidget {
 
 class _Contact extends StatelessWidget {
   final String email;
+  final String? onlineUrl;
 
-  const _Contact({required this.email});
+  const _Contact({required this.email, this.onlineUrl});
 
   @override
   Widget build(BuildContext context) {
@@ -345,10 +353,65 @@ class _Contact extends StatelessWidget {
             icon: Icons.language_rounded,
             value: LegalDetails.website,
           ),
+          if (onlineUrl != null) _OnlineRow(url: onlineUrl!),
         ],
       ),
     );
   }
+}
+
+/// "View online: `url`", opened in the phone's browser. Not the shared
+/// openWebsite helper: that one's failure message talks about plans, and
+/// this has nothing to do with buying anything.
+class _OnlineRow extends StatelessWidget {
+  final String url;
+
+  const _OnlineRow({required this.url});
+
+  Future<void> _open(BuildContext context) async {
+    var opened = false;
+    try {
+      opened = await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {}
+    if (!opened && context.mounted) {
+      showAppSnackBar(
+        context,
+        'Could not open the browser. Visit $url to read it online.',
+        kind: AppMessage.failure,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: () => _open(context),
+    borderRadius: BorderRadius.circular(8.r),
+    child: Padding(
+      padding: EdgeInsets.only(bottom: 11.h),
+      child: Row(
+        children: [
+          Icon(Icons.open_in_new_rounded,
+              size: 16.sp, color: AppColor.buttoncolor),
+          SizedBox(width: 11.w),
+          Expanded(
+            child: Text(
+              'View online: $url',
+              style: TextStyle(
+                fontSize: 13.sp,
+                color: AppColor.buttoncolor,
+                fontWeight: FontWeight.w600,
+                decoration: TextDecoration.underline,
+                decorationColor: AppColor.buttoncolor,
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 class _ContactRow extends StatelessWidget {
@@ -419,6 +482,7 @@ class LegalDraftBanner extends StatelessWidget {
           SizedBox(width: 9.w),
           Expanded(
             child: Text(
+              // Only reachable while LegalDetails.isIncomplete is true.
               'The company name, contact details and date are still to be '
               'filled in before release.',
               style: TextStyle(

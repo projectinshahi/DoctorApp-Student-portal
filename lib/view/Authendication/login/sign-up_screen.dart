@@ -87,7 +87,7 @@ class _SignupScreenState extends State<SignupScreen> {
           MaterialPageRoute(
             builder: (_) => SignInScreen(
               initialEmail: email,
-              notice: 'This email already has an account. Log in here.',
+              notice: 'This email already has an account. Sign in here.',
             ),
           ),
         );

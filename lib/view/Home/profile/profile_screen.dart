@@ -300,7 +300,7 @@ class _ProfileScreenState extends State<ProfileScreen>
         ),
         icon: Icon(Icons.logout_rounded, size: 30.sp, color: _kDanger),
         title: Text(
-          "Log out?",
+          "Sign out?",
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 17.sp,
@@ -333,7 +333,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                 ),
               ),
               child: Text(
-                "Log out",
+                "Sign out",
                 style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700),
               ),
             ),
@@ -837,7 +837,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                                       ),
                                     )
                                   : Text(
-                                      "Log out",
+                                      "Sign out",
                                       style: TextStyle(
                                         fontSize: 16.sp,
                                         fontWeight: FontWeight.w400,

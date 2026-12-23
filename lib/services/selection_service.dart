@@ -15,7 +15,7 @@ class SelectionService {
     final token = await LocalStorage.getAccessToken();
 
     if (token == null || token.isEmpty) {
-      throw Exception('Not logged in. Please log in again.');
+      throw Exception('Not signed in. Please sign in again.');
     }
 
     final body = <String, dynamic>{};

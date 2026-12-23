@@ -370,7 +370,9 @@ enum NotificationAction {
   rapidRecall,
   questionBank,
 
-  /// A plan about to run out: the renewal prompt, which leads to the website.
+  /// A plan about to run out: the renewal prompt, which leads to the website
+  /// in a direct build and is plain status in a store build
+  /// (store_policy.dart).
   subscription,
 
   /// An announcement, or a type this app has not heard of: stay put.
@@ -485,7 +487,8 @@ Future<void> openNotification(
     case NotificationAction.subscription:
       // Stays on this screen. Renewing happens on the website like every
       // other purchase, so a plans screen in between would be a step whose
-      // only button is the same link.
+      // only button is the same link. In a store build the prompt has no
+      // link at all, only the days left and an OK (showRenewPlanDialog).
       //
       // The days are read from the plan as it stands now, not from the row: a
       // reminder left unread for three days would otherwise still say three

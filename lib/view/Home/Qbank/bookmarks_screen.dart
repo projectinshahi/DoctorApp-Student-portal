@@ -8,6 +8,7 @@ import '../../../widget/app_refresh.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/theam/app_color.dart';
 import '../../../models/saved_model.dart';
 import '../../../repository/saved_provider.dart';
 import '../../../widget/app_loading.dart';
@@ -506,7 +507,7 @@ class _OptionRow extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
       decoration: BoxDecoration(
-        color: correct ? _kCard : Colors.white,
+        color: correct ? AppColor.correctBg : Colors.white,
         borderRadius: BorderRadius.circular(30.r),
       ),
       child: Row(
@@ -531,7 +532,7 @@ class _OptionRow extends StatelessWidget {
             ),
           ),
           if (correct) ...[
-            Icon(Icons.check_circle_rounded, size: 18.sp, color: _kPrimary),
+            Icon(Icons.check_circle_rounded, size: 18.sp, color: AppColor.correct),
             SizedBox(width: 6.w),
           ],
         ],

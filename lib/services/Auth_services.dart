@@ -58,7 +58,7 @@ class AuthService {
     if (_isIosUnconfigured) {
       throw Exception(
         'Google sign-in is not set up for iOS yet. Use email sign-in, or add '
-        'the iOS OAuth client id to AuthService._iosClientId.',
+        'the iOS OAuth client ID to AuthService._iosClientId.',
       );
     }
 

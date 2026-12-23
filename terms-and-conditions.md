@@ -2,8 +2,8 @@
 
 **Dr. SKM's Academy**
 
-Effective date: `[Date]`
-Last updated: `[Date]`
+Effective date: 22 December 2026
+Last updated: 22 December 2026
 
 Welcome to Dr. SKM's Academy. These terms explain what you agree to when you
 create an account and learn with us. They are short on purpose — every point
@@ -114,6 +114,6 @@ these Terms & Conditions.**
 
 | | |
 |---|---|
-| Company | `[Company Name]` |
-| Email | `[Support Email]` |
-| Website | `[Website]` |
+| Company | Dr. SKM's Academy |
+| Email | contact@drskmacademy.com |
+| Website | https://drskmacademy.com |

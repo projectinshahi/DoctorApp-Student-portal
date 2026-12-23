@@ -4,6 +4,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../core/theam/app_color.dart';
+import '../../../core/utils/marks_label.dart';
 import '../../../models/daily_quiz_model.dart';
 
 const Color _kPrimary = Color(0xFF87986B);
@@ -158,7 +160,7 @@ class _ReviewCard extends StatelessWidget {
     final (verdict, color) = !row.answered
         ? ('Skipped', Colors.grey.shade600)
         : row.isCorrect
-            ? ('Correct', _kPrimary)
+            ? ('Correct', AppColor.correct)
             : ('Wrong', _kRed);
 
     return Container(
@@ -193,14 +195,12 @@ class _ReviewCard extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                row.marksAwarded > 0
-                    ? '+${row.marksAwarded}'
-                    : '${row.marksAwarded}',
+                marksLabel(row.marksAwarded, plus: true),
                 style: TextStyle(
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w700,
                     color: row.marksAwarded > 0
-                        ? _kPrimary
+                        ? AppColor.correct
                         : row.marksAwarded < 0
                             ? _kRed
                             : Colors.grey.shade600),
@@ -258,7 +258,7 @@ class _OptionLine extends StatelessWidget {
     final isTheirs = row.answered && option.id == row.selectedOptionId;
 
     final color = isCorrect
-        ? _kPrimary
+        ? AppColor.correct
         : isTheirs
             ? _kRed
             : Colors.grey.shade700;

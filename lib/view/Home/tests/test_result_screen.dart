@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/theam/app_color.dart';
 import '../../../models/test_model.dart';
 import '../../../repository/test_provider.dart';
 import '../../../widget/loading_wave.dart';
@@ -185,7 +186,7 @@ class _ResultTab extends StatelessWidget {
                     color: const Color(0xFFFAF8E8),
                     borderRadius: BorderRadius.circular(20.r),
                   ),
-                  child: Text('${_percentile(me.rank, total)} Percentile',
+                  child: Text('${_percentile(me.rank, total)} percentile',
                       style: TextStyle(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w600,
@@ -200,7 +201,7 @@ class _ResultTab extends StatelessWidget {
                       value: result.correctCount,
                       total: result.totalQuestions,
                       label: 'Correct',
-                      color: _kPrimary),
+                      color: AppColor.correct),
                   _Gauge(
                       value: result.wrongCount,
                       total: result.totalQuestions,

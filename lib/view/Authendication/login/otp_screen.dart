@@ -173,7 +173,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 children: [
                   Text(
                     widget.isLogin
-                        ? 'Enter your login code'
+                        ? 'Enter your sign-in code'
                         : 'Verify your email',
                     style: TextStyle(
                       fontSize: 24.sp,
@@ -289,7 +289,7 @@ class _OtpScreenState extends State<OtpScreen> {
                       ),
                       alignment: Alignment.center,
                       child: Text(
-                        widget.isLogin ? 'Verify and log in' : 'Verify',
+                        widget.isLogin ? 'Verify and sign in' : 'Verify',
                         style: TextStyle(
                           color: AppColor.Buttontextcolor,
                           fontWeight: FontWeight.w500,

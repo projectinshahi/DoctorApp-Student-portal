@@ -131,7 +131,7 @@ class ApiClient {
       // "Please log in to continue" on the login screen the student had
       // chosen to go to.
       _handleSessionExpired(null);
-      throw SessionExpiredException("Not logged in");
+      throw SessionExpiredException("Not signed in");
     }
 
     final startedAt = DateTime.now();
@@ -252,7 +252,7 @@ class ApiClient {
     final refreshToken = await LocalStorage.getRefreshToken();
 
     if (refreshToken == null) {
-      throw SessionExpiredException("No refresh token found. Please log in again.");
+      throw SessionExpiredException("No refresh token found. Please sign in again.");
     }
 
     final http.Response response;
@@ -300,7 +300,7 @@ class ApiClient {
     if (response.statusCode == 401 || response.statusCode == 400) {
       await LocalStorage.clearAll();
       throw SessionExpiredException(
-        _errorMessage(response) ?? "Session expired. Please log in again.",
+        _errorMessage(response) ?? "Session expired. Please sign in again.",
       );
     }
 

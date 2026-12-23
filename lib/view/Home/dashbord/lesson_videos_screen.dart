@@ -126,7 +126,7 @@ class _LessonVideosScreenState extends State<LessonVideosScreen> {
                     color: Colors.black87)),
             Text(
               '${lesson.videoParts.length} '
-              '${lesson.videoParts.length == 1 ? 'Video' : 'Videos'}',
+              '${lesson.videoParts.length == 1 ? 'video' : 'videos'}',
               style: TextStyle(fontSize: 11.5.sp, color: Colors.grey.shade600),
             ),
           ],

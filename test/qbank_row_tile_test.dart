@@ -213,7 +213,7 @@ void main() {
     expect(find.text('Premium'), findsNothing);
   });
 
-  testWidgets('a padlocked quiz says why, and offers the website',
+  testWidgets('a padlocked quiz says why, with no way to the website',
       (tester) async {
     // The server answers a locked lesson with 403 "Subscribe to unlock it",
     // so the quiz screen is never opened: the student gets the reason here.
@@ -232,7 +232,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Your learning plan is not active'), findsOneWidget);
-    expect(find.textContaining('Cardiology is premium'), findsOneWidget);
-    expect(find.text('Explore plans'), findsOneWidget);
+    // A store build (the default) may not send anyone off to pay.
+    expect(find.text("Cardiology isn't included in your current plan."),
+        findsOneWidget);
+    expect(find.text('Explore plans'), findsNothing);
+    expect(find.textContaining('website'), findsNothing);
+    expect(find.text('OK'), findsOneWidget);
   });
 }

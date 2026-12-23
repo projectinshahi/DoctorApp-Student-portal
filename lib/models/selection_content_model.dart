@@ -366,6 +366,12 @@ class StudentLessonModel {
   /// nobody has played since duration reporting started.
   final int? durationSeconds;
 
+  /// Who made the lesson's videos: `ai` or `teacher`. The video tab lists
+  /// them as two sections, "AI Videos" and "Videos" (teacher's). A server that
+  /// does not send it yet means `ai`, which is what every lesson was before
+  /// the split.
+  final String videoSource;
+
   StudentLessonModel({
     required this.id,
     required this.title,
@@ -393,6 +399,7 @@ class StudentLessonModel {
     this.completed = false,
     this.watchedPercent,
     this.durationSeconds,
+    this.videoSource = 'ai',
   });
 
   /// Patches a row in place after a progress write, so the tick appears while
@@ -434,6 +441,7 @@ class StudentLessonModel {
         completed: completed == true || this.completed,
         watchedPercent: watchedPercent ?? this.watchedPercent,
         durationSeconds: durationSeconds ?? this.durationSeconds,
+        videoSource: videoSource,
       );
 
   static List<RequiredPlanModel> _readPlans(dynamic raw) {
@@ -507,10 +515,14 @@ class StudentLessonModel {
       watchedPercent: _toIntOrNull(json['watchedPercent']),
       durationSeconds: _toIntOrNull(json['durationSeconds']),
       isSaved: json['isSaved'] == true,
+      videoSource: json['videoSource'] == 'teacher' ? 'teacher' : 'ai',
     );
   }
 
   bool get isQuiz => type == 'quiz';
+
+  /// Listed under "Videos" (teacher's) rather than "AI Videos".
+  bool get isTeacherLesson => videoSource == 'teacher';
 
   bool get hasVideo => videoUrl != null && videoUrl!.isNotEmpty;
   bool get hasNote => noteUrl != null && noteUrl!.isNotEmpty;

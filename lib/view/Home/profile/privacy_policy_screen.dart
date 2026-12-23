@@ -25,6 +25,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
       subtitle: 'What $app stores about you, why it stores it, and who else '
           'ever sees it.',
       contactEmail: LegalDetails.privacyEmail,
+      onlineUrl: LegalDetails.privacyPolicyUrl,
       closing: 'By creating an account or continuing to use $app, you agree '
           'to your information being handled as described here.',
       points: [
@@ -34,7 +35,9 @@ class PrivacyPolicyScreen extends StatelessWidget {
           body: 'Your email address, password, display name, contact number '
               'and profile photo. If you sign in with Google or Apple, we '
               'receive the email address on that account and use it to '
-              'identify you — an existing account is linked, not duplicated.',
+              'identify you — an existing account is linked, not duplicated. '
+              'We also keep an identifier for the device you sign in on, so '
+              'only one device is signed in at a time.',
         ),
         LegalPoint(
           icon: Icons.insights_outlined,
@@ -48,25 +51,27 @@ class PrivacyPolicyScreen extends StatelessWidget {
         LegalPoint(
           icon: Icons.receipt_long_outlined,
           title: 'Your subscription',
-          body: 'Which plan you are on, when it starts and expires, and the '
-              'reference and status of each payment. Card and bank details go '
-              'straight to Razorpay — they never reach us and we never store '
-              'them.',
+          body: 'Which plan you are on and when it starts and expires. Plans '
+              'are not sold in this app, so the app never asks for card or '
+              'bank details — they never reach us through it.',
         ),
         LegalPoint(
           icon: Icons.mail_outline_rounded,
-          title: 'Email we send you',
-          body: 'Four kinds only: a registration confirmation, a password '
-              'reset link, a payment confirmation, and a reminder before your '
-              'subscription expires. No marketing.',
+          title: 'Email and notifications',
+          body: 'Email only for one-time verification codes: signing up, '
+              'signing in and resetting your password. No marketing. If you '
+              'allow notifications, we keep a push token for your device to '
+              'send course alerts and subscription reminders.',
         ),
         LegalPoint(
           icon: Icons.hub_outlined,
           title: 'Who else sees it',
-          body: 'Only the services that run the platform — sign-in, the '
-              'Razorpay payment gateway, the cloud that hosts and streams '
-              'video, and our email provider. We do not sell your '
-              'information, and we do not share it for advertising.',
+          body: 'Only the services that run the platform: Google and Apple '
+              'for sign-in, Google Firebase for push notifications and '
+              'optional analytics, Cloudinary and YouTube for videos, notes '
+              'and photos, '
+              'Resend for email, and Render for our servers and database. We '
+              'do not sell your information or share it for advertising.',
         ),
         LegalPoint(
           icon: Icons.forum_outlined,
@@ -87,18 +92,19 @@ class PrivacyPolicyScreen extends StatelessWidget {
         LegalPoint(
           icon: Icons.schedule_outlined,
           title: 'How long we keep it',
-          body: 'For as long as your account exists. A deactivated account '
-              'loses access immediately while its progress, scores and '
-              'payment records are retained. There is no self-service delete '
-              'yet — email us and we will handle the request.',
+          body: 'For as long as your account exists. You can delete it '
+              'yourself in Settings → Delete account, which removes your '
+              'profile, progress, saved items and subscription for good. A '
+              'deactivated account loses access but its records are kept.',
         ),
         LegalPoint(
           icon: Icons.family_restroom_outlined,
-          title: 'Younger students, and changes',
-          body: 'This is an educational app, and a student below the age of '
-              'consent in their country should use it with a parent or '
-              'guardian involved. If this policy changes, the current version '
-              'always lives on this screen.',
+          title: 'Analytics, younger students, changes',
+          body: 'Usage analytics stays off unless you switch it on in '
+              'Settings, and never includes your name, email or anything you '
+              'type. A student below the age of consent should use the app '
+              'with a parent or guardian involved. The current version of '
+              'this policy always lives on this screen.',
         ),
       ],
     );

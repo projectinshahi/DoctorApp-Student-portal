@@ -3,6 +3,7 @@ import 'package:dr_app/models/selection_content_model.dart';
 import 'package:dr_app/widget/learning_plan_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:dr_app/core/config/store_policy.dart';
 import 'package:dr_app/core/utils/website.dart';
 import 'package:dr_app/repository/refresh_api_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -117,8 +118,10 @@ void main() {
       await tester.pump();
     }
 
-    testWidgets('says what is wrong and where plans are bought',
+    testWidgets('direct build: says what is wrong and where plans are bought',
         (tester) async {
+      debugShowWebPurchaseOverride = true;
+      addTearDown(() => debugShowWebPurchaseOverride = null);
       await pump(tester);
 
       expect(find.text('Your learning plan is not active'), findsOneWidget);
@@ -142,7 +145,9 @@ void main() {
       );
     });
 
-    testWidgets('Explore plans opens the website', (tester) async {
+    testWidgets('direct build: Explore plans opens the website', (tester) async {
+      debugShowWebPurchaseOverride = true;
+      addTearDown(() => debugShowWebPurchaseOverride = null);
       final original = launchWebsite;
       Uri? opened;
       launchWebsite = (url) async {
@@ -156,6 +161,22 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(opened.toString(), websiteUrl);
+    });
+
+    testWidgets('store build (the default): no plans, no website, a refresh',
+        (tester) async {
+      // Play Store / App Store: no call to buy outside the app.
+      expect(kShowWebPurchase, isFalse,
+          reason: 'a build without --dart-define must be store-safe');
+      await pump(tester);
+
+      expect(find.text('Your learning plan is not active'), findsOneWidget);
+      expect(find.text('Explore plans'), findsNothing);
+      expect(find.textContaining('website'), findsNothing);
+      expect(find.textContaining('paid'), findsNothing);
+      expect(find.textContaining('not included in your current plan'),
+          findsOneWidget);
+      expect(find.text('Refresh'), findsOneWidget);
     });
 
     testWidgets('has no way to close it', (tester) async {
@@ -220,6 +241,51 @@ void main() {
 
       await tester.tap(find.byIcon(Icons.close_rounded));
       expect(closed, isTrue);
+    });
+  });
+
+  group('plan dialogs in a store build (the default)', () {
+    Future<void> open(WidgetTester tester,
+        Future<void> Function(BuildContext) show) async {
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(440, 956),
+          builder: (context, _) => MaterialApp(
+            home: Builder(
+              builder: (context) => TextButton(
+                onPressed: () => show(context),
+                child: const Text('tap'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('tap'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a locked item: not in the plan, and only OK', (tester) async {
+      await open(tester,
+          (c) => showPlanRequiredDialog(c, lessonTitle: 'Cardiology'));
+
+      expect(find.text("Cardiology isn't included in your current plan."),
+          findsOneWidget);
+      expect(find.text('Explore plans'), findsNothing);
+      expect(find.textContaining('website'), findsNothing);
+
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+    });
+
+    testWidgets('a plan ending: the days left, no Renew', (tester) async {
+      await open(tester, (c) => showRenewPlanDialog(c, daysLeft: 3));
+
+      expect(find.text('Your plan ends in 3 days'), findsOneWidget);
+      expect(find.text('Explore plans'), findsNothing);
+      expect(find.textContaining('Renew'), findsNothing);
+      expect(find.textContaining('website'), findsNothing);
+      expect(find.text('OK'), findsOneWidget);
     });
   });
 

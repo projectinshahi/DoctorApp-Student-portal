@@ -24,11 +24,11 @@ void main() {
           email: 'student@example.test', password: 'secret123', isLogin: true),
     );
 
-    expect(find.text('Enter your login code'), findsOneWidget);
+    expect(find.text('Enter your sign-in code'), findsOneWidget);
     expect(find.textContaining('student@example.test', findRichText: true),
         findsOneWidget);
     expect(find.text('Not you? Change email'), findsOneWidget);
-    expect(find.text('Verify and log in'), findsOneWidget);
+    expect(find.text('Verify and sign in'), findsOneWidget);
     expect(find.textContaining('expires in 10 minutes'), findsOneWidget);
   });
 

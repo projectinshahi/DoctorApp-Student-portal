@@ -1,6 +1,12 @@
 import 'package:dr_app/models/selection_content_model.dart';
+import 'package:dr_app/repository/selection_content_provider.dart';
+import 'package:dr_app/services/selection_content_service.dart';
 import 'package:dr_app/view/Home/dashbord/videos_subjects_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// What the video section lists under a chapter.
 ///
@@ -16,7 +22,7 @@ StudentChapterModel _chapter(List<Map<String, dynamic>> lessons) =>
     });
 
 Map<String, dynamic> _video(int id,
-        {bool completed = false, bool locked = false}) =>
+        {bool completed = false, bool locked = false, String? source}) =>
     {
       'id': id,
       'title': 'Video $id',
@@ -24,7 +30,45 @@ Map<String, dynamic> _video(int id,
       'locked': locked,
       'completed': completed,
       if (!locked) 'videoUrl': 'https://cdn.test/$id.mp4',
+      'videoSource': ?source,
     };
+
+StudentChapterModel _chapterNamed(
+        int id, String title, List<Map<String, dynamic>> lessons) =>
+    StudentChapterModel.fromJson({
+      'id': id,
+      'title': title,
+      'progress': {'completedLessons': 0, 'totalLessons': lessons.length},
+      'lessons': lessons,
+    });
+
+/// Answers the content fetch with [result], or fails when it is null.
+class _Service extends SelectionContentService {
+  final SelectionContentModel? result;
+  _Service(this.result);
+
+  @override
+  Future<SelectionContentResult> fetchSelectionContent() async =>
+      result == null
+          ? SelectionContentResult.failure('No internet connection.')
+          : SelectionContentResult.success(result);
+}
+
+Future<void> _pump(WidgetTester tester, SelectionContentModel? tree) async {
+  await tester.pumpWidget(
+    ChangeNotifierProvider(
+      create: (_) => SelectionContentProvider(service: _Service(tree)),
+      child: ScreenUtilInit(
+        designSize: const Size(440, 956),
+        builder: (context, child) =>
+            const MaterialApp(home: VideosSubjectsScreen()),
+      ),
+    ),
+  );
+  for (var i = 0; i < 5; i++) {
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+}
 
 Map<String, dynamic> _quiz(int id) =>
     {'id': id, 'title': 'Quiz $id', 'type': 'quiz', 'questionCount': 20};
@@ -99,6 +143,147 @@ void main() {
       });
 
       expect(VideosSubjectsScreen.videoCount(subject), 1);
+    });
+  });
+
+  group('AI Videos and Teacher\'s lessons', () {
+    test('a lesson without a videoSource is an AI video', () {
+      final lesson = StudentLessonModel.fromJson(_video(1));
+      expect(lesson.videoSource, 'ai');
+      expect(lesson.isTeacherLesson, isFalse);
+      expect(VideoSection.ai.holds(lesson), isTrue);
+      expect(VideoSection.teacher.holds(lesson), isFalse);
+    });
+
+    test('subjectsIn splits a chapter by section', () {
+      final chapter = _chapter([
+        _video(1),
+        _video(2, source: 'teacher'),
+        _video(3, source: 'ai'),
+        _quiz(4),
+      ]);
+
+      expect(VideosSubjectsScreen.subjectsIn(chapter), hasLength(3));
+      expect(
+          VideosSubjectsScreen.subjectsIn(chapter, section: VideoSection.ai)
+              .map((l) => l.id),
+          [1, 3]);
+      expect(
+          VideosSubjectsScreen.subjectsIn(chapter,
+                  section: VideoSection.teacher)
+              .map((l) => l.id),
+          [2]);
+    });
+
+    test('only sections with content are offered, and only their chapters',
+        () {
+      final cardio = _chapterNamed(1, 'Cardio', [_video(1)]);
+      final neuro = _chapterNamed(2, 'Neuro', [_video(2, source: 'teacher')]);
+      final quizzes = _chapterNamed(3, 'Quizzes only', [_quiz(3)]);
+      final all = [cardio, neuro, quizzes];
+
+      expect(VideosSubjectsScreen.sectionsWithContent(all),
+          [VideoSection.ai, VideoSection.teacher]);
+      expect(VideosSubjectsScreen.chaptersIn(all, VideoSection.ai), [cardio]);
+      expect(
+          VideosSubjectsScreen.chaptersIn(all, VideoSection.teacher), [neuro]);
+
+      expect(VideosSubjectsScreen.sectionsWithContent([cardio, quizzes]),
+          [VideoSection.ai]);
+      expect(VideosSubjectsScreen.sectionsWithContent([neuro]),
+          [VideoSection.teacher]);
+      expect(VideosSubjectsScreen.sectionsWithContent([quizzes]), isEmpty);
+    });
+  });
+
+  group('the video tab', () {
+    setUp(() => SharedPreferences.setMockInitialValues({}));
+
+    testWidgets('both sections: a switch, AI Videos first', (tester) async {
+      await _pump(
+        tester,
+        SelectionContentModel(chapters: [
+          _chapterNamed(1, 'Cardio', [_video(1)]),
+          _chapterNamed(2, 'Neuro', [_video(2, source: 'teacher')]),
+        ]),
+      );
+
+      expect(find.text('AI Videos'), findsOneWidget);
+      // "Videos" twice: the screen title, and the teacher's section in the
+      // switch (the one with the school icon).
+      expect(find.text('Videos'), findsNWidgets(2));
+      expect(
+        find.descendant(of: find.byType(AppBar), matching: find.text('Videos')),
+        findsOneWidget,
+      );
+      expect(find.byIcon(Icons.school_outlined), findsOneWidget);
+      expect(find.text('Video 1'), findsOneWidget);
+      expect(find.text('Neuro'), findsNothing);
+
+      await tester.tap(find.byIcon(Icons.school_outlined));
+      await tester.pump();
+
+      expect(find.text('Video 2'), findsOneWidget);
+      expect(find.text('Neuro'), findsOneWidget);
+      expect(find.text('Video 1'), findsNothing);
+      expect(find.text('Cardio'), findsNothing);
+    });
+
+    testWidgets('only teacher lessons: no switch, the section is the screen',
+        (tester) async {
+      await _pump(
+        tester,
+        SelectionContentModel(chapters: [
+          _chapterNamed(1, 'Cardio', [_quiz(1)]),
+          _chapterNamed(2, 'Neuro', [_video(2, source: 'teacher')]),
+        ]),
+      );
+
+      // The title names it; there is nothing to switch to.
+      expect(
+        find.descendant(of: find.byType(AppBar), matching: find.text('Videos')),
+        findsOneWidget,
+      );
+      expect(find.byIcon(Icons.school_outlined), findsNothing); // no switch
+      expect(find.text('AI Videos'), findsNothing);
+      expect(find.text('Video 2'), findsOneWidget);
+      expect(find.text('Cardio'), findsNothing);
+    });
+
+    testWidgets('only AI videos: no switch', (tester) async {
+      await _pump(
+        tester,
+        SelectionContentModel(chapters: [
+          _chapterNamed(1, 'Cardio', [_video(1)]),
+        ]),
+      );
+
+      expect(find.text('AI Videos'), findsOneWidget); // the title
+      expect(find.text('Videos'), findsNothing);
+      expect(find.byIcon(Icons.school_outlined), findsNothing); // no switch
+      expect(find.text('Video 1'), findsOneWidget);
+    });
+
+    testWidgets('neither: an empty state, no sections', (tester) async {
+      await _pump(
+        tester,
+        SelectionContentModel(chapters: [
+          _chapterNamed(1, 'Cardio', [_quiz(1)]),
+        ]),
+      );
+
+      expect(find.text('No videos yet'), findsOneWidget);
+      expect(find.text('AI Videos'), findsNothing);
+      expect(find.byIcon(Icons.school_outlined), findsNothing); // no switch
+      expect(find.text('Cardio'), findsNothing);
+    });
+
+    testWidgets('a failed first load says so and offers a retry',
+        (tester) async {
+      await _pump(tester, null);
+
+      expect(find.text("Couldn't load videos"), findsOneWidget);
+      expect(find.text('Try again'), findsOneWidget);
     });
   });
 }

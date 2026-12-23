@@ -279,7 +279,7 @@ class _StudentLessonDetailScreenState extends State<StudentLessonDetailScreen> {
       if (isRateLimited && _videoRetryCount < _maxVideoRetries) {
         _videoRetryCount++;
         final delaySeconds = _videoRetryCount * 2;
-        setState(() => _error = 'Video server is busy - retrying in $delaySeconds s...');
+        setState(() => _error = 'Video server is busy — retrying in ${delaySeconds}s…');
         await Future.delayed(Duration(seconds: delaySeconds));
         if (!mounted) return;
         _initVideo(isRetry: true);

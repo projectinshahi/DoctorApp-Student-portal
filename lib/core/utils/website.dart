@@ -5,6 +5,9 @@
 // Subscriptions are not sold in the app: every "explore plans" and every
 // "subscribe" opens this in the phone's browser, so there is one definition
 // of where that is.
+//
+// Only in a direct build: a store build never calls this (no buy or renew
+// prompts in Play Store / App Store builds, see core/config/store_policy.dart).
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';

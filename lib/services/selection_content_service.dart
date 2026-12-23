@@ -57,7 +57,7 @@ class SelectionContentService {
     // Still 401 after ApiClient's refresh-and-retry: the session is over.
     if (response.statusCode == 401) {
       return SelectionContentResult.failure(
-        'Your session has ended. Please log in again.',
+        'Your session has ended. Please sign in again.',
         sessionExpired: true,
       );
     }

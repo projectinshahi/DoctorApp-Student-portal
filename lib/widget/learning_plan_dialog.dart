@@ -20,6 +20,7 @@ import '../repository/refresh_api_provider.dart';
 import '../repository/selection_content_provider.dart';
 import '../core/theam/app_color.dart';
 import '../models/selection_content_model.dart';
+import '../core/config/store_policy.dart';
 import '../core/utils/website.dart';
 
 /// True when the student's course needs a plan and they do not have one.
@@ -96,7 +97,9 @@ class LearningPlanGate extends StatelessWidget {
 /// of the list, because there is no list to show.
 ///
 /// The same words and the same way out as the notice on home: a plan is not
-/// something the app can sell, so every road here leads to the website.
+/// something the app can sell, so every road here leads to the website — in a
+/// direct build. A store build says only that it is not in the plan
+/// ([showWebPurchase]).
 class PlanRequiredNotice extends StatelessWidget {
   /// What they cannot reach: "Rapid Recall", "Mock Tests".
   final String feature;
@@ -135,35 +138,43 @@ class PlanRequiredNotice extends StatelessWidget {
                 color: const Color(0xFF1F2418),
               ),
             ),
-            SizedBox(height: 9.h),
-            Text(
-              'Plans are bought on our website, and your access appears here '
-              'straight after.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 13.sp,
-                height: 1.55,
-                color: Colors.grey.shade700,
-              ),
-            ),
-            SizedBox(height: 20.h),
-            ElevatedButton.icon(
-              onPressed: () => openWebsite(context),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColor.buttoncolor,
-                foregroundColor: Colors.white,
-                elevation: 0,
-                padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 13.h),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14.r),
+            if (showWebPurchase) ...[
+              SizedBox(height: 9.h),
+              Text(
+                'Plans are bought on our website, and your access appears here '
+                'straight after.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  height: 1.55,
+                  color: Colors.grey.shade700,
                 ),
               ),
-              icon: Icon(Icons.open_in_new_rounded, size: 17.sp),
-              label: Text(
-                'Explore plans',
-                style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700),
+              SizedBox(height: 20.h),
+              ElevatedButton.icon(
+                onPressed: () => openWebsite(context),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColor.buttoncolor,
+                  foregroundColor: Colors.white,
+                  elevation: 0,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 22.w,
+                    vertical: 13.h,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14.r),
+                  ),
+                ),
+                icon: Icon(Icons.open_in_new_rounded, size: 17.sp),
+                label: Text(
+                  'Explore plans',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
-            ),
+            ],
           ],
         ),
       ),
@@ -207,7 +218,11 @@ Future<void> showPlanRequiredDialog(
         ),
       ),
       content: Text(
-        lessonTitle == null || lessonTitle.isEmpty
+        !showWebPurchase
+            ? (lessonTitle == null || lessonTitle.isEmpty
+                  ? "This isn't included in your current plan."
+                  : "$lessonTitle isn't included in your current plan.")
+            : lessonTitle == null || lessonTitle.isEmpty
             ? 'This one is premium. Plans are bought on our website, and your '
                   'access appears here straight after.'
             : '$lessonTitle is premium. Plans are bought on our website, and '
@@ -220,34 +235,7 @@ Future<void> showPlanRequiredDialog(
         ),
       ),
       actionsAlignment: MainAxisAlignment.center,
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, false),
-          child: Text(
-            'Not now',
-            style: TextStyle(
-              fontSize: 13.sp,
-              color: Colors.black.withValues(alpha: 0.6),
-            ),
-          ),
-        ),
-        ElevatedButton(
-          onPressed: () => Navigator.pop(dialogContext, true),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AppColor.buttoncolor,
-            foregroundColor: Colors.white,
-            elevation: 0,
-            padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 12.h),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(22.r),
-            ),
-          ),
-          child: Text(
-            'Explore plans',
-            style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700),
-          ),
-        ),
-      ],
+      actions: _planDialogActions(dialogContext),
     ),
   );
 
@@ -284,8 +272,10 @@ Future<void> showRenewPlanDialog(BuildContext context, {int? daysLeft}) async {
         ),
       ),
       content: Text(
-        'Renew on our website to keep your lessons, mock tests and rapid recall '
-        'without a break.',
+        showWebPurchase
+            ? 'Renew on our website to keep your lessons, mock tests and '
+                  'Rapid Recall without a break.'
+            : 'Your lessons, mock tests and Rapid Recall stay open until then.',
         textAlign: TextAlign.center,
         style: TextStyle(
           fontSize: 13.sp,
@@ -294,38 +284,51 @@ Future<void> showRenewPlanDialog(BuildContext context, {int? daysLeft}) async {
         ),
       ),
       actionsAlignment: MainAxisAlignment.center,
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, false),
-          child: Text(
-            'Not now',
-            style: TextStyle(
-              fontSize: 13.sp,
-              color: Colors.black.withValues(alpha: 0.6),
-            ),
-          ),
-        ),
-        ElevatedButton(
-          onPressed: () => Navigator.pop(dialogContext, true),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AppColor.buttoncolor,
-            foregroundColor: Colors.white,
-            elevation: 0,
-            padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 12.h),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(22.r),
-            ),
-          ),
-          child: Text(
-            'Explore plans',
-            style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700),
-          ),
-        ),
-      ],
+      actions: _planDialogActions(dialogContext),
     ),
   );
 
   if (renew == true && context.mounted) await openWebsite(context);
+}
+
+/// The buttons under both plan dialogs: "Not now" and "Explore plans" (which
+/// pops true, and the caller opens the website) in a direct build; a single
+/// "OK" in a store build, which must not send anyone off to pay.
+List<Widget> _planDialogActions(BuildContext dialogContext) {
+  final dismiss = TextButton(
+    onPressed: () => Navigator.pop(dialogContext, false),
+    child: Text(
+      showWebPurchase ? 'Not now' : 'OK',
+      style: TextStyle(
+        fontSize: 13.sp,
+        color: showWebPurchase
+            ? Colors.black.withValues(alpha: 0.6)
+            : AppColor.buttoncolor,
+        fontWeight: showWebPurchase ? null : FontWeight.w700,
+      ),
+    ),
+  );
+  if (!showWebPurchase) return [dismiss];
+
+  return [
+    dismiss,
+    ElevatedButton(
+      onPressed: () => Navigator.pop(dialogContext, true),
+      style: ElevatedButton.styleFrom(
+        backgroundColor: AppColor.buttoncolor,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 12.h),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(22.r),
+        ),
+      ),
+      child: Text(
+        'Explore plans',
+        style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700),
+      ),
+    ),
+  ];
 }
 
 /// Asks again until the server says the plan is active, or the tries run out.
@@ -501,9 +504,13 @@ class _LearningPlanCardState extends State<LearningPlanCard>
           ),
           SizedBox(height: 12.h),
           Text(
-            'The free lessons and questions in your course are open — close '
-            'this to use them. Everything marked premium unlocks with a plan, '
-            'bought on our website.',
+            showWebPurchase
+                ? 'The free lessons and questions in your course are open — '
+                      'close this to use them. Everything marked premium '
+                      'unlocks with a plan, bought on our website.'
+                : 'The free lessons and questions in your course are open — '
+                      'close this to use them. Premium items are not included '
+                      'in your current plan.',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 13.sp,
@@ -516,9 +523,12 @@ class _LearningPlanCardState extends State<LearningPlanCard>
             width: double.infinity,
             height: 52.h,
             child: ElevatedButton.icon(
-              // Bought on the website, never in the app.
+              // Bought on the website, never in the app. A store build may
+              // not point there, so its one button looks the plan up again.
               onPressed: _checking
                   ? null
+                  : !showWebPurchase
+                  ? () => _recheck()
                   : () {
                       _wentToBuy = true;
                       openWebsite(context);
@@ -531,9 +541,14 @@ class _LearningPlanCardState extends State<LearningPlanCard>
                   borderRadius: BorderRadius.circular(14.r),
                 ),
               ),
-              icon: Icon(Icons.open_in_new_rounded, size: 18.sp),
+              icon: Icon(
+                showWebPurchase
+                    ? Icons.open_in_new_rounded
+                    : Icons.refresh_rounded,
+                size: 18.sp,
+              ),
               label: Text(
-                'Explore plans',
+                showWebPurchase ? 'Explore plans' : 'Refresh',
                 style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w700),
               ),
             ),
@@ -555,7 +570,9 @@ class _LearningPlanCardState extends State<LearningPlanCard>
                   ),
                   SizedBox(width: 10.w),
                   Text(
-                    'Checking your payment…',
+                    showWebPurchase
+                        ? 'Checking your payment…'
+                        : 'Checking your plan…',
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w600,
@@ -565,7 +582,7 @@ class _LearningPlanCardState extends State<LearningPlanCard>
                 ],
               ),
             )
-          else
+          else if (showWebPurchase)
             TextButton(
               onPressed: () => _recheck(attempts: 5),
               child: Text(
@@ -583,9 +600,12 @@ class _LearningPlanCardState extends State<LearningPlanCard>
             Padding(
               padding: EdgeInsets.only(bottom: 4.h),
               child: Text(
-                'No plan on this account yet. A payment can take a minute to '
-                'come through — or it may have been made with a different '
-                'email address.',
+                showWebPurchase
+                    ? 'No plan on this account yet. A payment can take a '
+                          'minute to come through — or it may have been made '
+                          'with a different email address.'
+                    : 'No plan on this account yet. If you have one, it may '
+                          'be on a different email address.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 11.5.sp,

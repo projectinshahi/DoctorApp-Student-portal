@@ -28,6 +28,7 @@ import '../../widget/home_loading.dart';
 import '../../widget/learning_plan_dialog.dart';
 import '../../widget/app_bottom_nav.dart';
 import '../../core/utils/refresh_on_visible.dart';
+import '../../core/config/store_policy.dart';
 import '../../core/utils/website.dart';
 import '../../core/demo/demo_content.dart';
 import '../../widget/sign_in_required.dart';
@@ -488,7 +489,11 @@ class _HomescreenState extends State<Homescreen> with RefreshOnVisible<Homescree
                             SizedBox(height: 22.h),
                           ],
 
-                          if (planInactive && _gateDismissed) ...[
+                          // An offer to buy: direct builds only, never a
+                          // store build (store_policy.dart).
+                          if (planInactive &&
+                              _gateDismissed &&
+                              showWebPurchase) ...[
                             const _NoPlanBanner(),
                             SizedBox(height: 22.h),
                           ],
@@ -781,8 +786,9 @@ const Color _kStripTint = Color(0x1F87986B);
 /// "Your plan ends in 6 days" — the countdown, for the last stretch of a
 /// subscription.
 ///
-/// Renewing happens on the website like every other purchase, so the whole
-/// strip is the tap that opens it.
+/// Renewing happens on the website like every other purchase, so in a direct
+/// build the whole strip is the tap that opens it. A store build shows the
+/// countdown alone: no Renew, and not tappable (store_policy.dart).
 class _ExpiryStrip extends StatelessWidget {
   final int days;
 
@@ -799,7 +805,7 @@ class _ExpiryStrip extends StatelessWidget {
     return Material(
       color: tint,
       child: InkWell(
-        onTap: () => openWebsite(context),
+        onTap: showWebPurchase ? () => openWebsite(context) : null,
         child: Padding(
           // The strip is the first thing in a Scaffold with no app bar, so
           // it starts at the top edge of the screen. Without the status bar
@@ -825,15 +831,17 @@ class _ExpiryStrip extends StatelessWidget {
                       fontSize: 12.sp, fontWeight: FontWeight.w600, color: ink),
                 ),
               ),
-              Text('Renew',
-                  style: TextStyle(
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w800,
-                      decoration: TextDecoration.underline,
-                      decorationColor: ink,
-                      color: ink)),
-              SizedBox(width: 2.w),
-              Icon(Icons.chevron_right_rounded, size: 16.sp, color: ink),
+              if (showWebPurchase) ...[
+                Text('Renew',
+                    style: TextStyle(
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w800,
+                        decoration: TextDecoration.underline,
+                        decorationColor: ink,
+                        color: ink)),
+                SizedBox(width: 2.w),
+                Icon(Icons.chevron_right_rounded, size: 16.sp, color: ink),
+              ],
             ],
           ),
         ),

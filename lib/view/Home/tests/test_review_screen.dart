@@ -11,6 +11,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../widget/question_image.dart';
 
+import '../../../core/theam/app_color.dart';
+import '../../../core/utils/marks_label.dart';
 import '../../../models/test_model.dart';
 
 const Color _kPrimary = Color(0xFF87986B);
@@ -216,7 +218,7 @@ class _ReviewCardState extends State<_ReviewCard> {
     final (verdict, color) = !result.answered
         ? ('Skipped', Colors.grey.shade600)
         : result.isCorrect
-            ? ('Correct', _kPrimary)
+            ? ('Correct', AppColor.correct)
             : ('Wrong', _kWrong);
 
     return GestureDetector(
@@ -278,22 +280,20 @@ class _ReviewCardState extends State<_ReviewCard> {
                 label: 'You chose',
                 value: result.answered ? result.selectedOption ?? '—' : 'Not answered',
                 color: result.answered
-                    ? (result.isCorrect ? _kPrimary : _kWrong)
+                    ? (result.isCorrect ? AppColor.correct : _kWrong)
                     : Colors.grey.shade600,
               ),
               SizedBox(height: 6.h),
               _AnswerLine(
                   label: 'Correct',
                   value: result.correctOption ?? '—',
-                  color: _kPrimary),
+                  color: AppColor.correct),
               SizedBox(height: 6.h),
               _AnswerLine(
                 label: 'Marks',
-                value: result.marksAwarded > 0
-                    ? '+${result.marksAwarded}'
-                    : '${result.marksAwarded}',
+                value: marksLabel(result.marksAwarded, plus: true),
                 color: result.marksAwarded > 0
-                    ? _kPrimary
+                    ? AppColor.correct
                     : result.marksAwarded < 0
                         ? _kWrong
                         : Colors.grey.shade600,

@@ -259,7 +259,7 @@ class _QbankTabState extends State<QbankTab> with RefreshOnVisible<QbankTab> {
                         return QbankRowTile(
                           icon: Icons.menu_book_rounded,
                           title: topic.title,
-                          subtitle: "$subjectCount ${subjectCount == 1 ? 'Subject' : 'Subjects'}",
+                          subtitle: "$subjectCount ${subjectCount == 1 ? 'subject' : 'subjects'}",
                           onTap: () => _open(QbankSubjectsScreen(chapter: topic)),
                         );
                       },

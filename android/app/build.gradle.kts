@@ -1,9 +1,10 @@
 import java.util.Properties
 import java.io.FileInputStream
 
-// The release signing key, kept out of the repository. Without it a release
-// build falls back to the debug key, which installs fine but can never be
-// updated by a properly signed one — Android refuses a key change.
+// The release (upload) signing key, kept out of the repository: android/key.properties
+// points at android/upload-keystore.jks (both git-ignored). A release build
+// without it fails (see the check at the bottom) instead of quietly using the
+// debug key, which Play rejects. Debug builds don't need it.
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
@@ -31,7 +32,6 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.keerthana.dr_app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -52,14 +52,23 @@ android {
 
     buildTypes {
         release {
-            // The upload key when key.properties is present, the debug key when
-            // it is not — so a checkout without the secret still builds.
-            signingConfig = if (keystorePropertiesFile.exists()) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
-            }
+            signingConfig = signingConfigs.getByName("release")
         }
+    }
+}
+
+// Stop any release build early, with a clear message, when the signing key is
+// missing. Only release tasks are checked, so debug builds still work.
+gradle.taskGraph.whenReady {
+    val releaseTask = Regex("^(assemble|bundle|package|sign)Release.*")
+    if (!keystorePropertiesFile.exists() &&
+        allTasks.any { it.project == project && releaseTask.matches(it.name) }
+    ) {
+        throw GradleException(
+            "Release signing key not found: ${keystorePropertiesFile.absolutePath} is missing. " +
+                "Create android/key.properties (storePassword, keyPassword, keyAlias, storeFile) " +
+                "pointing at the upload keystore. See docs/ARCHITECTURE.md (student app release signing)."
+        )
     }
 }
 
