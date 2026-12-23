@@ -14,12 +14,12 @@ import 'package:no_screenshot/screenshot_snapshot.dart';
 
 /// Master switch for the screenshot / screen-recording block.
 ///
-/// TEMPORARILY OFF at the owner's request (2026-12-01). Set back to `true` to
-/// restore FLAG_SECURE / iOS blanking, the screenshot warning banner and the
-/// black recording cover. While `false`, [ScreenshotGuard] just returns its
-/// child, but still starts [CaptureWatch] so the lesson video keeps pausing
-/// during screen recording / mirroring.
-const bool kScreenshotProtectionEnabled = false;
+/// ON since 2026-12-23 (owner approved). It had been off for testing since
+/// 2026-12-01. While `true`: FLAG_SECURE / iOS blanking, the screenshot
+/// warning banner and the black recording cover are active. If `false`,
+/// [ScreenshotGuard] just returns its child, but still starts [CaptureWatch]
+/// so the lesson video keeps pausing during screen recording / mirroring.
+const bool kScreenshotProtectionEnabled = true;
 
 /// Blocks capture app-wide and flashes [message] in the centre of the screen
 /// when the OS tells us a capture was attempted.
