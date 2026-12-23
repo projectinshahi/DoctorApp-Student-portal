@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:272943468173:android:eb01848bec1cd9ac691cc4",
+        "android_client_info": {
+          "package_name": "com.drskmsacademy.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDyFV8dKZuWHszhPhDkY-p9QMwtEvHnSSw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:272943468173:android:18745b3e315ff8b0691cc4",
         "android_client_info": {
           "package_name": "com.keerthana.dr_app"
