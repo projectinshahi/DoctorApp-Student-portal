@@ -249,6 +249,14 @@ void main() {
       expect(locked.kind, QuizErrorKind.locked);
       expect(locked.requiredPlans.single.price, 600);
 
+      // What the backend sends today: the word "locked" is what tells it from
+      // the wrong course when no plan is listed.
+      final bare = QuizService.mapError(403, {
+        'error': {'message': 'This lesson is locked.'},
+      });
+      expect(bare.kind, QuizErrorKind.locked);
+      expect(bare.message, 'This lesson is locked.');
+
       expect(
         QuizService.mapError(403, {
           'error': {'message': 'Not your course'},

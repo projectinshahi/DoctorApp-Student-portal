@@ -47,10 +47,10 @@ class TermsScreen extends StatelessWidget {
         LegalPoint(
           icon: Icons.credit_card_outlined,
           title: 'Subscriptions and payment',
-          body: 'Monthly and yearly plans are paid through Razorpay, and a '
-              'plan starts once the payment is confirmed. Renewal is yours to '
-              'start — nothing is billed automatically. Refunds are handled '
-              'through the payment gateway, outside the app.',
+          body: 'Plans are monthly or yearly, and a plan starts once the '
+              'payment is confirmed. Renewal is yours to start — nothing is '
+              'billed automatically. Refunds are handled through the payment '
+              'gateway, outside the app.',
         ),
         LegalPoint(
           icon: Icons.timer_outlined,

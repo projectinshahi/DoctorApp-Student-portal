@@ -226,7 +226,7 @@ class QuizService {
       if (plans.isNotEmpty || lower.contains('locked') || lower.contains('subscribe')) {
         return QuizException(
           QuizErrorKind.locked,
-          message.isEmpty ? 'This lesson is locked. Subscribe to unlock it.' : message,
+          message.isEmpty ? 'This lesson is locked.' : message,
           requiredPlans: plans,
         );
       }

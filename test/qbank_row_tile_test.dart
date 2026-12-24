@@ -215,7 +215,7 @@ void main() {
 
   testWidgets('a padlocked quiz says why, with no way to the website',
       (tester) async {
-    // The server answers a locked lesson with 403 "Subscribe to unlock it",
+    // The server answers a locked lesson with 403 "This lesson is locked.",
     // so the quiz screen is never opened: the student gets the reason here.
     await _pump(
       tester,

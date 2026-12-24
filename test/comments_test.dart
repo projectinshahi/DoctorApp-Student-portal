@@ -204,7 +204,7 @@ void main() {
       );
       expect(
         CommentService.mapError(
-                403, {'message': 'This lesson is locked. Subscribe to view.'})
+                403, {'message': 'This lesson is locked.'})
             .kind,
         CommentErrorKind.locked,
       );

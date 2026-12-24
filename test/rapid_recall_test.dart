@@ -982,7 +982,7 @@ void main() {
       await provider.loadDeck(4);
 
       expect(provider.deckNeedsPlan(4), isTrue);
-      expect(provider.deckError(4), contains('Subscribe'));
+      expect(provider.deckError(4), contains('This deck is locked.'));
     });
 
     test('a network failure is not a paywall', () async {
@@ -1000,7 +1000,7 @@ class _LockedDeckService extends RapidRecallService {
   @override
   Future<RapidRecallDeck> fetchDeck(int id) async => throw QuizException(
         QuizErrorKind.locked,
-        'Rapid Recall is part of a subscription. Subscribe to open this deck.',
+        'This deck is locked. Rapid Recall is not included in your current plan.',
       );
 }
 

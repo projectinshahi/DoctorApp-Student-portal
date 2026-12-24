@@ -59,13 +59,26 @@ void main() {
       'watched 90% of it',                  // video completion
       'runs on our server',                 // server-enforced timer
       'best attempt counts',                // leaderboard
-      'Razorpay',                           // payment gateway
+      'starts once the payment is confirmed', // when a plan begins
+      'nothing is billed automatically',    // no auto-renewal
+      'Refunds are handled through the payment gateway', // refund route
       'reviewed afterwards',                // post-moderation
     ]) {
       final finder = find.textContaining(rule);
       await tester.scrollUntilVisible(finder, 300,
           scrollable: find.byType(Scrollable).first);
       expect(finder, findsWidgets, reason: rule);
+    }
+  });
+
+  testWidgets('no outside payment company is named', (tester) async {
+    // Store builds may not point at another way to pay (store_policy.dart).
+    await _pump(tester);
+
+    final scaffold = tester.widget<LegalScaffold>(find.byType(LegalScaffold));
+    for (final point in scaffold.points) {
+      expect(point.body.toLowerCase(), isNot(contains('razorpay')),
+          reason: point.title);
     }
   });
 

@@ -84,8 +84,8 @@ class _QbankSubjectsScreenState extends State<QbankSubjectsScreen>
     bool retake = false,
   }) async {
     // A padlock is answered here, not by the quiz screen. The server refuses
-    // a locked lesson with a 403 — "This lesson is locked. Subscribe to
-    // unlock it." — so opening it only to fail is a screen the student has no
+    // a locked lesson with a 403 — "This lesson is
+    // locked." — so opening it only to fail is a screen the student has no
     // reason to see. A free lesson comes back unlocked and goes straight in.
     // A free subject opens for anybody, signed in or not — that is what free
     // means, and a sample nobody can open is a screenshot. Premium still

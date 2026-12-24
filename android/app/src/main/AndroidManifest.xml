@@ -7,6 +7,12 @@
          and can get the app rejected. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove"/>
+    <!-- Firebase Analytics merges these in. The app shows no ads and never
+         reads the advertising ID, so strip them (and see
+         google_analytics_adid_collection_enabled below). -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove"/>
     <!-- Puts the daily study reminder back after the phone restarts; a
          scheduled notification is otherwise forgotten on reboot. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
@@ -22,6 +28,10 @@
              it on at launch, so nothing is sent before that choice is read. -->
         <meta-data
             android:name="firebase_analytics_collection_enabled"
+            android:value="false" />
+        <!-- Even with analytics on, never collect the advertising ID. -->
+        <meta-data
+            android:name="google_analytics_adid_collection_enabled"
             android:value="false" />
         <!-- Course alerts arriving while the app is closed use the same
              channel the backend names, so a student can mute them alone. -->
